@@ -200,9 +200,21 @@
 }
 
 @media (max-width: 800px) {
-  .join-skills,
+  .join-skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
   .join-steps {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .join-heading {
+    flex-direction: column;
+    gap: 2px;
   }
 }
 

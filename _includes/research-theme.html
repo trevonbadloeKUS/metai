@@ -7,8 +7,13 @@
 {% assign theme_tags = include.tags | split: ", " %}
 <div class="research-theme" {% if include.flip %}data-flip{% endif %}>
   <div class="research-theme-text">
-    <h2>{{ include.title }}</h2>
-    {{ include.text | markdownify }}
+    <h2>{% if include.title_ko %}<span class="en">{{ include.title }}</span><span class="ko" lang="ko">{{ include.title_ko }}</span>{% else %}{{ include.title }}{% endif %}</h2>
+    {% if include.text_ko %}
+      <div class="en">{{ include.text | markdownify }}</div>
+      <div class="ko" lang="ko">{{ include.text_ko | markdownify }}</div>
+    {% else %}
+      {{ include.text | markdownify }}
+    {% endif %}
 
     <div class="research-theme-topics" aria-label="Related topics">
       {% for tag in theme_tags %}
@@ -19,7 +24,7 @@
     {% assign shown = 0 %}
     {% assign cites = site.data.citations | sort: "date" | reverse %}
     <div class="research-theme-latest">
-      <span class="research-theme-label">Latest papers</span>
+      <span class="research-theme-label"><span class="en">Latest papers</span><span class="ko" lang="ko">최근 논문</span></span>
       <ul>
       {% for c in cites %}
         {% if shown >= 2 %}{% break %}{% endif %}

@@ -1,13 +1,16 @@
 ---
 title: Publications
 nav:
+  ko: 논문
   order: 2
   tooltip: Published work
 ---
 
 {% include page-title.html
   title="Publications"
+  title_ko="논문"
   text="Journal articles, reviews and book chapters from the lab."
+  text_ko="연구실의 학술지 논문, 리뷰 논문 및 저서(챕터)입니다."
   link=site.data.types.google-scholar.link
   link_text="Google Scholar"
   link_icon="fa-brands fa-google-scholar"

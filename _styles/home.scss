@@ -441,3 +441,61 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* home: metrics strip under the hero */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: min(900px, calc(100% - 32px));
+  margin: 28px auto 0 !important;
+  border: 1px solid var(--light-gray);
+  border-radius: 14px;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 10px;
+}
+
+.metric + .metric {
+  border-left: 1px solid var(--light-gray);
+}
+
+.metric-num {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.metric-label {
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+}
+
+.metrics-note {
+  margin: 8px 0 0;
+  font-size: 0.75em;
+  color: var(--gray);
+  text-align: center !important;
+}
+
+@media (max-width: 600px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric:nth-child(3) {
+    border-left: 0;
+  }
+  .metric:nth-child(n + 3) {
+    border-top: 1px solid var(--light-gray);
+  }
+}

@@ -1,5 +1,19 @@
 <head>
   <meta charset="utf-8">
+  <script>
+    // English / Korean toggle: apply the saved choice before the page draws
+    (function () {
+      var lang = "en";
+      try { lang = localStorage.getItem("metai-lang") || "en"; } catch (e) {}
+      document.documentElement.dataset.lang = lang;
+    })();
+    function metaiToggleLang() {
+      var next = document.documentElement.dataset.lang === "ko" ? "en" : "ko";
+      document.documentElement.dataset.lang = next;
+      document.documentElement.lang = next;
+      try { localStorage.setItem("metai-lang", next); } catch (e) {}
+    }
+  </script>
   {% include analytics.html %}
   {% include verification.html %}
   {% include meta.html %}

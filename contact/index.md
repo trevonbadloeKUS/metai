@@ -1,11 +1,12 @@
 ---
 title: Contact
 nav:
+  ko: 오시는 길
   order: 7
   tooltip: Address & contact details
 ---
 
-{% include page-title.html title="Contact" text="Find us at Korea University Sejong Campus." %}
+{% include page-title.html title="Contact" title_ko="오시는 길" text="Find us at Korea University Sejong Campus." text_ko="고려대학교 세종캠퍼스 과학기술1관 301호에 있습니다." %}
 
 <div class="contact-layout">
   <div class="contact-map">
@@ -13,13 +14,13 @@ nav:
   </div>
 
   <div class="contact-card">
-    <h2>Trevon Badloe</h2>
-    <p class="contact-card-sub">MetAI Lab · Department of Electronics and Information Engineering</p>
+    <h2><span class="en">Trevon Badloe</span><span class="ko" lang="ko">Trevon Badloe 교수</span></h2>
+    <p class="contact-card-sub"><span class="en">MetAI Lab · Department of Electronics and Information Engineering</span><span class="ko" lang="ko">MetAI Lab · 전자및정보공학과</span></p>
 
     <div class="contact-row">
       <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
       <div>
-        <p>Room 301, Science and Technology Building 1<br>Korea University Sejong Campus<br>2511 Sejong-ro, Sejong-si 30019, Republic of Korea</p>
+        <p class="en">Room 301, Science and Technology Building 1<br>Korea University Sejong Campus<br>2511 Sejong-ro, Sejong-si 30019, Republic of Korea</p>
         <p lang="ko" class="contact-ko">[30019] 세종특별자치시 세종로 2511 고려대학교 세종캠퍼스 과학기술1관 301호</p>
       </div>
     </div>
@@ -36,9 +37,9 @@ nav:
 
     <div class="contact-actions contact-card-actions">
       <a href="https://maps.google.com/?q=Science+and+Technology+Building+1,+Korea+University+Sejong+Campus" target="_blank" rel="noopener noreferrer" class="action-btn page-title-action">
-        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Directions
+        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> <span class="en">Directions</span><span class="ko" lang="ko">길찾기</span>
       </a>
-      <a href="{{ '/joinus/' | relative_url }}" class="action-btn action-btn-primary">Join the lab</a>
+      <a href="{{ '/joinus/' | relative_url }}" class="action-btn action-btn-primary"><span class="en">Join the lab</span><span class="ko" lang="ko">연구실 지원</span></a>
     </div>
   </div>
 </div>

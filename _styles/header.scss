@@ -233,3 +233,40 @@ nav > a.nav-cta.active {
 
 
 }
+
+/* English / Korean toggle */
+html:not([data-lang="ko"]) .ko,
+html[data-lang="ko"] .en {
+  display: none !important;
+}
+
+.lang-toggle {
+  order: 2;
+  margin-left: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--heading);
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.lang-toggle:hover {
+  border-color: var(--header_accent);
+  color: var(--header_accent);
+}
+
+@media (max-width: $collapse) {
+  .lang-toggle {
+    order: 0;
+    margin-left: auto;
+  }
+
+  .lang-toggle + #nav-toggle + .hamburger {
+    margin-left: 6px;
+  }
+}

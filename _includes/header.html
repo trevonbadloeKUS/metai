@@ -36,6 +36,11 @@
     {% endif %}
   </a>
 
+  <!-- English / Korean toggle -->
+  <button type="button" class="lang-toggle" onclick="metaiToggleLang()" aria-label="Switch language / 언어 변경" data-tooltip="한국어 / English">
+    <span class="en" lang="ko">한국어</span><span class="ko">EN</span>
+  </button>
+
   <!-- Hamburger Menu Toggle -->
   <input type="checkbox" id="nav-toggle">
   <label for="nav-toggle" class="hamburger"></label>
@@ -52,7 +57,7 @@
           data-tooltip="{{ current_page.nav.tooltip }}"
           class="{% if current_page.nav.highlight %}nav-cta {% endif %}{% if page.url == current_page.dir or page.url contains current_page.dir %}active{% endif %}"
           >
-          {{ current_page.title }}
+          {% if current_page.nav.ko %}<span class="en">{{ current_page.title }}</span><span class="ko" lang="ko">{{ current_page.nav.ko }}</span>{% else %}{{ current_page.title }}{% endif %}
         </a>
       {% endif %}
     {% endfor %}

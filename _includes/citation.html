@@ -19,7 +19,8 @@
         aria-label="{{ citation.title | default: "citation link" }}"
       >
         <img
-          src="{{ citation.image | relative_url }}"
+          {% assign thumb = site.data.paper_thumbs[citation.id] %}
+          src="{{ thumb | default: citation.image | relative_url }}"
           alt="{{ citation.title | default: "citation image" }}"
           loading="lazy"
           referrerpolicy="no-referrer"
@@ -66,12 +67,13 @@
       {% assign pub_name = citation.publisher | default: "" | replace: "&amp;", "&" | strip %}
       {% assign pub_short = site.data.journal_abbrev[pub_name] | default: pub_name %}
       {% assign pub_year = citation.date | date: "%Y" %}
+      {% assign cite_doi = citation.id | remove_first: "doi:" %}
       {% capture cite_line -%}
         {{ pub_short }}
-        {%- if citation.volume %}, {{ citation.volume }}{% if citation.issue %} ({{ citation.issue }}){% endif %}{% endif %}
-        {%- if citation.page -%}
-          {%- if citation.volume %}; {% else %}, {% endif -%}
-          {%- if citation.type == "book chapter" %}pp. {% endif %}{{ citation.page }}
+        {%- if citation.volume %}, {{ citation.volume }}{% if citation.issue %} ({{ citation.issue }}){% endif %}
+          {%- if citation.page %}; {% if citation.type == "book chapter" %}pp. {% endif %}{{ citation.page }}{% endif %}
+        {%- elsif citation.type == "book chapter" and citation.page %}, pp. {{ citation.page }}
+        {%- elsif citation.id contains "doi:" %}, DOI: {{ cite_doi }}
         {%- endif %} ({{ pub_year }})
       {%- endcapture %}
       {% assign cite_line = cite_line | strip_newlines | strip %}

@@ -106,6 +106,12 @@ footer .icon {
 }
 
 @media (max-width: 700px) {
+  .footer-divider {
+    display: none;
+  }
+  .footer-brand {
+    gap: 14px 24px;
+  }
   .footer-cols {
     grid-template-columns: 1fr;
   }
