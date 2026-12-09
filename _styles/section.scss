@@ -186,3 +186,45 @@ main > section:nth-of-type(even) {
 .research-theme-topics .research-theme-label {
   display: inline;
 }
+
+/* publications: jump to a year */
+.year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.year-jump-label {
+  margin-right: 6px;
+  font-size: 0.85em;
+  color: var(--dark-gray);
+}
+
+.year-jump a {
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--light-gray);
+  background: var(--background);
+  font-size: 0.85em;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.year-jump a span {
+  margin-left: 2px;
+  color: var(--gray);
+  font-size: 0.85em;
+}
+
+.year-jump a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* leave room for the sticky header when jumping to a year */
+h3[id] {
+  scroll-margin-top: 110px;
+}

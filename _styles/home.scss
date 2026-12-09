@@ -327,3 +327,117 @@
 #research {
   scroll-margin-top: 100px;
 }
+
+/* home: card sections below the hero */
+.home-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.home-block-head h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.home-more {
+  font-weight: 600;
+  font-size: 0.92em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-more i {
+  font-size: 0.85em;
+  transition: transform var(--transition);
+}
+
+.home-more:hover i {
+  transform: translateX(3px);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--light-gray);
+  background: var(--background);
+  color: var(--text) !important;
+  text-decoration: none !important;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.home-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.home-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-card-media-pub {
+  background: #ffffff;
+}
+
+.home-card-media-pub img {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.home-card-body {
+  padding: 14px 16px 18px;
+  text-align: left;
+}
+
+.home-card-date {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.home-card-body h3 {
+  margin: 0;
+  font-size: 1.02em;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.home-card-body p {
+  margin: 6px 0 0;
+  font-size: 0.9em;
+  color: var(--dark-gray);
+  text-align: left !important;
+}
+
+@media (max-width: 800px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}

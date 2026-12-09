@@ -37,3 +37,57 @@
   text-align: left;
   font-weight: var(--regular);
 }
+/* talks list badges */
+.talk-item {
+  margin-bottom: 8px;
+}
+
+.talk-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+
+.talk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: var(--semi-bold);
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--light-gray);
+  color: var(--dark-gray);
+}
+
+.talk-badge-invited {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.talk-badge-seminar {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.talk-badge-role {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.talk-badge-award {
+  background: #f5e6b8;
+  color: #6b4e00;
+}
+
+.talk-presenter {
+  display: block;
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--dark-gray);
+}

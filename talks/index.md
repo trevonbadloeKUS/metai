@@ -98,7 +98,7 @@ locations.forEach(function(location) {
   <!-- 3. Start Ordered List with 'reversed' and calculated 'start' index -->
   <ol reversed start="{{ current_count }}">
     {% for talk in year_group.items %}
-      {% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter %}
+      {% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter type=talk.type %}
     {% endfor %}
   </ol>
 
@@ -122,7 +122,7 @@ locations.forEach(function(location) {
 
 <ol reversed start="{{ current_count }}">
 {% for talk in year_group.items %}
-{% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter %}
+{% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter type=talk.type %}
 {% endfor %}
 </ol>
 

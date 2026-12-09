@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
         img.dataset.fallbackYear = (pub.date || '').slice(0, 4);
         img.dataset.fallback = '/images/fallback.svg';
         img.onerror = () => (window.metaiFallback ? window.metaiFallback(img) : (img.src = img.dataset.fallback));
+        img.referrerPolicy = 'no-referrer';
         img.src = pub.image || '';
         img.style.width = '100%';
         img.style.height = '100%';

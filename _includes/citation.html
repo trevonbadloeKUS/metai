@@ -22,6 +22,7 @@
           src="{{ citation.image | relative_url }}"
           alt="{{ citation.title | default: "citation image" }}"
           loading="lazy"
+          referrerpolicy="no-referrer"
           data-fallback-label="{{ citation.publisher | replace: "&amp;", "&" | escape }}"
           data-fallback-year="{{ citation.date | date: "%Y" }}"
           {% include fallback.html %}
@@ -62,19 +63,23 @@
         {% endfor %}
       </div>
 
-      <div class="citation-details">
-        
-        <span class="citation-publisher">
-          {{- citation.publisher | default: "[no publisher info]" -}}
-        </span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">
-          {{- citation.date | default: "[no date info]" | date: "%d %b %Y" -}}
-        </span>
-        &nbsp;·&nbsp;
-        <span class="citation-id">
-          {{- citation.id | default: "[no id info]" -}}
-        </span>
+      {% assign pub_name = citation.publisher | default: "" | replace: "&amp;", "&" | strip %}
+      {% assign pub_short = site.data.journal_abbrev[pub_name] | default: pub_name %}
+      {% assign pub_year = citation.date | date: "%Y" %}
+      {% capture cite_line -%}
+        {{ pub_short }}
+        {%- if citation.volume %}, {{ citation.volume }}{% if citation.issue %} ({{ citation.issue }}){% endif %}{% endif %}
+        {%- if citation.page -%}
+          {%- if citation.volume %}; {% else %}, {% endif -%}
+          {%- if citation.type == "book chapter" %}pp. {% endif %}{{ citation.page }}
+        {%- endif %} ({{ pub_year }})
+      {%- endcapture %}
+      {% assign cite_line = cite_line | strip_newlines | strip %}
+      <div class="citation-details" data-doi="{{ citation.id }}">
+        <span class="citation-line">{{ cite_line }}</span>
+        <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation" data-tooltip="Copy">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        </button>
       </div>
 
       {% if citation.type != "book chapter" %}

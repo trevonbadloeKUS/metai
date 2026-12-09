@@ -45,96 +45,81 @@
 <!-- section break -->
 {% include section.html %}
 
-<div class="feature" id="news-events" data-flip>
-  <div class="feature-image">
-      <div class="swiper-container-news">
-        <div class="swiper-wrapper swiper-wrapper-news">
-          <!-- Swiper slides for News & Events will be populated here by JavaScript -->
-        </div>
-      <div class="swiper-pagination"></div>
-    </div>
+<div class="home-block">
+  <div class="home-block-head">
+    <h2>What we do</h2>
+    <a class="home-more" href="{{ '/research/' | relative_url }}">Our research <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
-  <div class="feature-text">
-    <p class="feature-title"> News & Events</p>
-    <div id="news-text">
-      <!-- News text will be updated here by JavaScript -->
-    </div>
-    {%
-    include button.html
-    link="news"
-    text="See all news & events"
-    %}
+  <div class="home-grid">
+    <a class="home-card" href="{{ '/research/' | relative_url }}">
+      <div class="home-card-media"><img src="{{ '/images/research/metaphotonics.png' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="home-card-body">
+        <h3>Metaphotonics</h3>
+        <p>Pushing the boundaries of light with optical metamaterials engineered with nature-defying properties.</p>
+      </div>
+    </a>
+    <a class="home-card" href="{{ '/research/' | relative_url }}">
+      <div class="home-card-media"><img src="{{ '/images/research/ai-meta.png' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="home-card-body">
+        <h3>AI for Metaphotonics</h3>
+        <p>State-of-the-art AI for the inverse design and enhancement of metaphotonic systems.</p>
+      </div>
+    </a>
+    <a class="home-card" href="{{ '/research/' | relative_url }}">
+      <div class="home-card-media"><img src="{{ '/images/research/meta-ai.png' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="home-card-body">
+        <h3>Metaphotonics for AI</h3>
+        <p>Boosting the potential of AI with metaphotonics for optical computing and sensing.</p>
+      </div>
+    </a>
   </div>
 </div>
 
-<script id="news-data" type="application/json">
-    [
+{% include section.html %}
+
+<div class="home-block">
+  <div class="home-block-head">
+    <h2>Latest news</h2>
+    <a class="home-more" href="{{ '/news/' | relative_url }}">All news <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <div class="home-grid">
     {% for post in site.posts limit: 3 %}
-      {
-        "title": "{{ post.title | escape }}",
-        "image": "{{ post.image | relative_url }}",
-        "link": "{{ post.url | relative_url }}",
-        "date": "{{ post.date }}"
-      }{% if forloop.last == false %},{% endif %}
+      <a class="home-card" href="{{ post.url | relative_url }}">
+        <div class="home-card-media">
+          <img src="{{ post.image | relative_url }}" alt="" loading="lazy" {% include fallback.html %}>
+        </div>
+        <div class="home-card-body">
+          <span class="home-card-date">{{ post.date | date: "%d %b %Y" }}</span>
+          <h3>{{ post.title }}</h3>
+        </div>
+      </a>
     {% endfor %}
-    ]
-</script>
-
-
-{% include section.html %}
-
-<!-- SwiperJS Carousel and Text for Recent Publications -->
-<div class="feature" id="publications">
-  <div class="feature-image">
-    <div class="swiper-container-1">
-      <div class="swiper-wrapper swiper-wrapper-1">
-        <!-- Swiper slides will be populated by JavaScript -->
-      </div>
-      <div class="swiper-pagination swiper-pagination-1"></div>
-    </div>
-  </div>
-  <div class="feature-text">
-    <p class="feature-title">Our Recent Publications</p>
-    <div id="publication-text">
-      <!-- Publication text will be updated by JavaScript -->
-    </div>
-    {%
-    include button.html
-    link="publications"
-    text="See all publications"
-    %}
   </div>
 </div>
 
-<script id="data" type="application/json">
-  {{ site.data.citations | jsonify }}
-</script>
-
-
-
-
 {% include section.html %}
-<!-- SwiperJS Carousel and Text for "What do we do?" section -->
-<div class="feature" id="research" data-flip >
-  <div class="feature-image">
-    <div class="swiper-container-2">
-      <div class="swiper-wrapper swiper-wrapper-2">
-                <!-- Manually added Swiper slides -->
-        <div class="swiper-slide"><img src="{{ '/images/research/metaphotonics.png' | relative_url }}" alt="Metaphotonics"></div>
-        <div class="swiper-slide"><img src="{{ '/images/research/ai-meta.png' | relative_url }}" alt="AI for Metaphotonics"></div>
-        <div class="swiper-slide"><img src="{{ '/images/research/meta-ai.png' | relative_url }}" alt="Metaphotonics for AI"></div>
-      </div>
-      <div class="swiper-pagination swiper-pagination-2"></div>
-    </div>
+
+<div class="home-block">
+  <div class="home-block-head">
+    <h2>Recent publications</h2>
+    <a class="home-more" href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
-  <div class="feature-text">
-    <p class="feature-title">What do we do at MetAI Lab?</p>
-    <div id="custom-text">
-    </div>
-    {%
-    include button.html
-    link="research"
-    text="Find out more"
-    %}
+  {% assign recent = site.data.citations | sort: "date" | reverse %}
+  <div class="home-grid">
+    {% for citation in recent limit: 3 %}
+      {% assign pub_name = citation.publisher | default: "" | replace: "&amp;", "&" | strip %}
+      {% assign pub_short = site.data.journal_abbrev[pub_name] | default: pub_name %}
+      <a class="home-card" href="{{ citation.link }}" target="_blank" rel="noopener noreferrer">
+        <div class="home-card-media home-card-media-pub">
+          <img src="{{ citation.image }}" alt="" loading="lazy" referrerpolicy="no-referrer"
+            data-fallback-label="{{ pub_name | escape }}" data-fallback-year="{{ citation.date | date: '%Y' }}"
+            {% include fallback.html %}>
+        </div>
+        <div class="home-card-body">
+          <span class="home-card-date">{{ pub_short }} · {{ citation.date | date: "%Y" }}</span>
+          <h3>{{ citation.title }}</h3>
+        </div>
+      </a>
+    {% endfor %}
   </div>
 </div>

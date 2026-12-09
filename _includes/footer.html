@@ -2,47 +2,59 @@
 {% assign dark = page.footer-dark | is_nil: site.footer-dark | is_nil: true %}
 
 <footer
-  class="background"
+  class="background site-footer"
   {% if page.footer or site.footer %}style="--image: url('{{ image }}')"{% endif %}
   {% if dark == true or dark == false %}
     data-dark="{{ dark }}"
   {% endif %}
   data-size="wide"
 >
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="{{ "/" | relative_url }}" class="footer-logo" aria-label="MetAI Lab home">
+        {% include footer-logo.svg %}
+      </a>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <a href="https://sejong.korea.ac.kr/mbshome/mbs/eng/index.do" class="footer-ku" target="_blank" rel="noopener noreferrer" aria-label="Korea University Sejong Campus">
+        <img src="{{ "images/korea_university_sejong_campus_logo.png" | relative_url }}" alt="Korea University Sejong Campus" loading="lazy">
+      </a>
+    </div>
 
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="footer-head">MetAI Lab</p>
+        <p>Department of Electronics and Information Engineering<br>Korea University Sejong Campus</p>
+        <p>2511 Sejong-ro, Sejong-si 30019, Republic of Korea</p>
+      </div>
 
+      <div class="footer-col">
+        <p class="footer-head">Contact</p>
+        <p><a href="mailto:trevon@korea.ac.kr"><i class="fa-solid fa-envelope" aria-hidden="true"></i> trevon@korea.ac.kr</a></p>
+        <p><a href="tel:+82448601424"><i class="fa-solid fa-phone" aria-hidden="true"></i> +82-44-860-1424</a></p>
+        <p><a href="{{ site.data.types.google-scholar.link }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a></p>
+      </div>
 
-<input
-type="checkbox"
-class="dark-toggle"
-data-tooltip="Dark mode"
-aria-label="toggle dark mode"
-oninput="onDarkToggleChange(event)"
->
+      <div class="footer-col">
+        <p class="footer-head">Explore</p>
+        <p class="footer-links">
+          <a href="{{ "/research/" | relative_url }}">Research</a>
+          <a href="{{ "/publications/" | relative_url }}">Publications</a>
+          <a href="{{ "/team/" | relative_url }}">Team</a>
+          <a href="{{ "/news/" | relative_url }}">News</a>
+          <a href="{{ "/joinus/" | relative_url }}">Join us</a>
+        </p>
+      </div>
+    </div>
 
-
-<!--
-<div>
-  {% for link in site.links %}
-    {% assign key = link[0] %}
-    {% assign value = link[1] %}
-    {% include button.html type=key text="" link=value style="bare" %}
-  {% endfor %}
-</div>
--->
-
-<div>
-  {%
-    include figure.html
-    image= "images/korea_university_sejong_campus_logo.png"
-    link="https://sejong.korea.ac.kr/mbshome/mbs/eng/index.do"
-    width="300px"
-  %}
-    MetAI Lab |
-    Department of Electronics and Information Engineering |
-    trevon@korea.ac.kr  <br />
-
-    [30019] Korea University Sejong Campus 2511 Sejong-ro, Sejong-si, Republic of Korea 
-</div>
-
+    <div class="footer-bottom">
+      <span>© {{ site.time | date: "%Y" }} MetAI Lab, Korea University Sejong Campus</span>
+      <input
+        type="checkbox"
+        class="dark-toggle"
+        data-tooltip="Dark mode"
+        aria-label="toggle dark mode"
+        oninput="onDarkToggleChange(event)"
+      >
+    </div>
+  </div>
 </footer>

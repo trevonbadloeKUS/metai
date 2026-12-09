@@ -73,6 +73,36 @@ $wrap: 900px;
   z-index: -1;
 }
 
+.citation-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.citation-line {
+  font-weight: var(--semi-bold);
+}
+
+.citation-copy {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.citation-copy:hover,
+.citation-copy.copied {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
 .citation-publisher {
   text-transform: capitalize;
   font-weight: var(--semi-bold);
