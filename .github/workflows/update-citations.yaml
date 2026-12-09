@@ -56,6 +56,11 @@ jobs:
         run: python _cite/cite.py
         timeout-minutes: 15
 
+      - name: Shrink oversized photos
+        run: python _cite/shrink_images.py
+        continue-on-error: true
+        timeout-minutes: 5
+
       - name: Save paper thumbnails
         run: python _cite/thumbnails.py
         continue-on-error: true
@@ -74,7 +79,10 @@ jobs:
             _data/citations.yaml
             _data/paper_thumbs.yaml
             _data/metrics.yaml
-            images/papers/**
+            images/**
+            team/photos/**
+            _data/paper_citations.yaml
+            _data/member_metrics.yaml
 
       - name: Commit updated citations to branch
         if: |

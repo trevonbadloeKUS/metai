@@ -1,19 +1,20 @@
 ---
 title: Our paper is featured on the Front Cover of Nanophotonics~!
+title_ko: 우리 논문이 Nanophotonics 표지 논문으로 선정되었습니다~!
 image: "images/news/2026/05/Nanophotonics/nanophotonics-cover.jpg"
 author: trevon-badloe
 tags: paper, nanophotonics, front-cover 
 date: '2026-05-13'
 ---
+{% include section.html %}
 
-[Korean version below ↴](#korean-version)
+<div class="en" markdown="1">
 
 Our paper is featured on the **Front Cover of Nanophotonics!**
 
 - Cover story: [https://doi.org/10.1002/nap2.70126](https://doi.org/10.1002/nap2.70126)
 - Full paper: [https://doi.org/10.1002/nap2.70079](https://doi.org/10.1002/nap2.70079)
 
-{% include section.html %}
 
 {%
   include figure.html
@@ -25,8 +26,14 @@ In this work, we present a hybrid optoelectronic imaging system for ultra-low-po
 
 This paper is a collaboration with Prof. Hyunkeun Lee and the CICS lab at Korea University Sejong Campus: [https://cics.korea.ac.kr](https://cics.korea.ac.kr)
 
-<a id="korean-version"></a>
-{% include section.html %}
+</div>
+<div class="ko" lang="ko" markdown="1">
+
+우리 논문이 **Nanophotonics 표지 논문**으로 선정되었습니다!
+
+- 표지 소개: [https://doi.org/10.1002/nap2.70126](https://doi.org/10.1002/nap2.70126)
+- 논문 원문: [https://doi.org/10.1002/nap2.70079](https://doi.org/10.1002/nap2.70079)
+
 
 {%
   include figure.html
@@ -38,5 +45,4 @@ This paper is a collaboration with Prof. Hyunkeun Lee and the CICS lab at Korea 
 
 이 논문은 고려대학교 세종캠퍼스 CICS 연구실의 이현근 교수님 연구팀과의 공동 연구입니다: [https://cics.korea.ac.kr](https://cics.korea.ac.kr)
 
-
-
+</div>

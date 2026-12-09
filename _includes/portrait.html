@@ -9,6 +9,11 @@
 
 
 {% assign scholar = team.links.google-scholar %}
+{% if scholar and scholar != "" %}
+  {% unless scholar contains "http" %}
+    {% assign scholar = "https://scholar.google.com/citations?user=" | append: scholar %}
+  {% endunless %}
+{% endif %}
 {% assign show_scholar = false %}
 {% if scholar and scholar != "" and page.slug != team.slug and include.style != "tiny" %}
   {% assign show_scholar = true %}

@@ -51,3 +51,30 @@ nav:
 {% include section.html %}
 
 {% include list.html data="citations" component="citation" style="rich" %}
+
+
+{% comment %} machine-readable list of papers for search engines (invisible) {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "MetAI Lab publications",
+  "itemListElement": [
+  {% for c in site.data.citations %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "ScholarlyArticle",
+        "headline": {{ c.title | strip_html | jsonify }},
+        "author": [{% for a in c.authors %}{"@type": "Person", "name": {{ a | remove: "+" | remove: "*" | strip | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+        "datePublished": {{ c.date | jsonify }},
+        "isPartOf": {"@type": "Periodical", "name": {{ c.publisher | replace: "&amp;", "&" | jsonify }}},
+        {% if c.id contains "doi:" %}"identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ c.id | remove_first: "doi:" | jsonify }}},{% endif %}
+        "url": {{ c.link | jsonify }}
+      }
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+  ]
+}
+</script>

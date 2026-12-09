@@ -82,6 +82,10 @@
         <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation" data-tooltip="Copy">
           <i class="fa-regular fa-copy" aria-hidden="true"></i>
         </button>
+        {% assign cited_by = site.data.paper_citations.counts[citation.id] %}
+        {% if cited_by and cited_by > 0 %}
+          <span class="citation-cited" data-tooltip="Citations ({{ site.data.paper_citations.source }})"><span class="en">Cited by {{ cited_by }}</span><span class="ko" lang="ko">피인용 {{ cited_by }}</span></span>
+        {% endif %}
       </div>
 
       {% if citation.type != "book chapter" %}

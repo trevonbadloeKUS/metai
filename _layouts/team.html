@@ -18,6 +18,16 @@ layout: default
   {% endfor %}
 </div>
 
+{% assign mm = site.data.member_metrics.members[page.slug] %}
+{% if mm %}
+<div class="member-metrics" data-tooltip="{{ mm.source }}">
+  <div><span class="member-metric-num">{{ mm.citations }}</span><span class="member-metric-label"><span class="en">Citations</span><span class="ko" lang="ko">피인용</span></span></div>
+  <div><span class="member-metric-num">{{ mm.h_index }}</span><span class="member-metric-label">h-index</span></div>
+  <div><span class="member-metric-num">{{ mm.i10_index }}</span><span class="member-metric-label">i10-index</span></div>
+</div>
+<p class="member-metrics-note">{{ mm.source }}</p>
+{% endif %}
+
 {% endcapture %}
 
 {% include float.html content=floatcontent %}

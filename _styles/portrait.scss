@@ -144,3 +144,46 @@
   background: var(--primary);
   color: var(--background);
 }
+
+/* citation numbers on a member's own page */
+.member-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 260px;
+  margin: 6px auto 0;
+  border: 1px solid var(--light-gray);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.member-metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+}
+
+.member-metrics > div + div {
+  border-left: 1px solid var(--light-gray);
+}
+
+.member-metric-num {
+  font-size: 1.2em;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.member-metric-label {
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+}
+
+.member-metrics-note {
+  margin: 4px 0 0;
+  font-size: 0.7em;
+  color: var(--gray);
+  text-align: center !important;
+}
