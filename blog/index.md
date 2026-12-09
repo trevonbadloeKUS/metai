@@ -20,6 +20,7 @@ Notes on light, nanophotonics and metasurfaces, for our students and anyone lear
 ## Study path · 스터디 경로
 
 Four core modules run in order. Applied series, grouped by research theme, follow in any order, and the methods modules run alongside from Module 3.
+[Start here →]({{ '/blog/study/' | relative_url }}#m1){:.blog-start}
 
 {% assign core = site.data.blog.modules | where: "layer", "core" %}
 {% assign methods = site.data.blog.modules | where: "layer", "methods" %}
@@ -29,7 +30,7 @@ Four core modules run in order. Applied series, grouped by research theme, follo
 <div class="blog-path">
 {% for m in core %}
   {% assign n = site.blog | where: "module", m.id | size %}
-  <a class="blog-path-step blog-layer-core" href="{{ '/blog/study/' | relative_url }}#{{ m.id }}">
+  <a class="blog-path-step blog-layer-core{% if forloop.first %} blog-path-start{% endif %}" href="{{ '/blog/study/' | relative_url }}#{{ m.id }}">
     <span class="blog-path-label">{{ m.label }}</span>
     <span class="blog-path-name">{{ m.name }}</span>
     <span class="blog-muted">{{ m.name_kr }} · {{ n }} {% if n == 1 %}post{% else %}posts{% endif %}</span>

@@ -36,3 +36,10 @@
 .blog-glossary { width: 100%; border-collapse: collapse; }
 .blog-glossary th, .blog-glossary td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
 .blog-glossary th { color: var(--primary); }
+
+// closer to the design mockup: left-aligned cards and tiles, first module highlighted
+.blog-card, .blog-path-step, .blog-section-tile { text-align: left; }
+.blog-card .blog-card-title { display: block; margin-top: 4px; }
+.blog-path-start { background: #f7e9ec; border: 2px solid var(--primary); }
+.blog-start { display: inline-block; font-weight: var(--semi-bold); margin-top: 6px; }
+.blog-section-tile a { color: var(--primary); }
