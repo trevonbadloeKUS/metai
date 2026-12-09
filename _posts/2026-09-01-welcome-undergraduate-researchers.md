@@ -3,7 +3,7 @@ title:  Chae Eun, Minseok, Hyun Gyu, and Jinwoo join MetAI Lab as undergraduate 
 title_ko: 채은, 민석, 현규, 진우가 학부연구생으로 MetAI Lab에 합류했습니다!~
 image: "team/photos/undergraduate/chae-eun-kim.jpeg"
 author: chae-eun-kim
-tags: welcome, undergraduate researcher
+tags: welcome, undergraduate-researcher
 date: '2026-09-01'
 ---
 Welcome Chae Eun, Minseok, Hyun Gyu, and Jinwoo to the lab as undergraduate student researchers~!

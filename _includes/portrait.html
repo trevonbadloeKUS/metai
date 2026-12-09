@@ -45,10 +45,10 @@
       {% assign is_grad = true %}
     {% endif %}
     {% if is_grad and team.interest and include.style != "tiny" %}
-      <span class="portrait-interest"><span class="portrait-interest-label"><span class="en">Research interest</span><span class="ko" lang="ko">연구 관심사</span></span>{{ team.interest }}</span>
+      <span class="portrait-interest"><span class="portrait-interest-label"><span class="en">Research interest</span><span class="ko" lang="ko">관심 연구 분야</span></span>{{ team.interest }}</span>
     {% endif %}
     {% if team.joined and include.style != "tiny" %}
-      <span class="portrait-joined">Joined {{ team.joined | append: "-01" | date: "%b %Y" }}</span>
+      {% assign joined_d = team.joined | append: "-01" %}<span class="portrait-joined"><span class="en">Joined {{ joined_d | date: "%b %Y" }}</span><span class="ko" lang="ko">{{ joined_d | date: "%Y년 %-m월" }} 합류</span></span>
     {% endif %}
 
     {% if team.current[0].position or team.current[0].department %}

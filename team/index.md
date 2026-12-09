@@ -1,12 +1,12 @@
 ---
 title: Team
 nav:
-  ko: 구성원
+  ko: 연구진
   order: 4
   tooltip: Meet our team
 ---
 
-{% include page-title.html title="Team" title_ko="구성원" %}
+{% include page-title.html title="Team" title_ko="연구진" %}
 
 
 {% assign pi_team = site.team | where: "role", "pi" %}

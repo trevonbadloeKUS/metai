@@ -3,7 +3,7 @@ title:  Minhyeok joins MetAI Lab as an undergraduate student researcher!~
 title_ko: 민혁이가 학부연구생으로 MetAI Lab에 합류했습니다!~
 image: "team/photos/undergraduate/minhyeok_choi.jpeg"
 author: minhyeok-choi
-tags: welcome, undergraduate researcher
+tags: welcome, undergraduate-researcher
 date: '2025-02-12'
 ---
 Welcome Minhyeok to the lab as an undergraduate student researcher!

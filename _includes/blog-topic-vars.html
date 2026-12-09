@@ -1,0 +1,7 @@
+{% include blog-posts.html %}
+{%- comment -%} Sets blog_topics_used: the topics that have at least one post, in the order of _data/blog.yaml. {%- endcomment -%}
+{%- assign blog_topics_used = "" | split: "" -%}
+{%- for t in site.data.blog.topics -%}
+{%- assign tn = blog_posts | where: "topic", t.id | size -%}
+{%- if tn > 0 %}{% assign blog_topics_used = blog_topics_used | push: t %}{% endif -%}
+{%- endfor -%}

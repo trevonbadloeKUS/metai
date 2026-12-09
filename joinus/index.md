@@ -1,7 +1,7 @@
 ---
 title: Join us
 nav:
-  ko: 모집
+  ko: 학생 모집
   order: 8
   highlight: true
   tooltip: Join our team!
@@ -9,9 +9,9 @@ nav:
 
 {% include page-title.html
   title="Join us"
-  title_ko="함께할 학생을 모집합니다"
+  title_ko="학생 모집"
   text="We're recruiting graduate students (MS, PhD, combined MS–PhD) and undergraduate researchers. 대학원생 · 학부연구생 모집"
-  text_ko="대학원생(석사 · 박사 · 석박통합)과 학부연구생을 모집합니다."
+  text_ko="대학원생(석사 · 박사 · 석박통합) 및 학부연구생 모집"
 %}
 
 <div class="join-intro">
@@ -150,8 +150,8 @@ nav:
     <p><span class="en">We'll arrange a chat and show you around the lab.</span><span class="ko" lang="ko">면담 일정을 잡고 연구실을 안내해 드립니다.</span></p>
   </li>
   <li>
-    <h3><span class="en">Join anytime</span><span class="ko" lang="ko">언제든 합류</span></h3>
-    <p><span class="en">Contact us to join anytime!</span><span class="ko" lang="ko">언제든지 연락 주세요!</span></p>
+    <h3><span class="en">Join anytime</span><span class="ko" lang="ko">상시 모집</span></h3>
+    <p><span class="en">Contact us to join anytime!</span><span class="ko" lang="ko">언제든 편하게 연락 주세요!</span></p>
   </li>
 </ol>
 

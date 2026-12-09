@@ -4,7 +4,7 @@
 {% endcomment %}
 {% if include.c.news and include.c.news.size > 0 %}
   <div class="citation-press">
-    <span class="citation-press-label"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> <span class="en">Press</span><span class="ko" lang="ko">보도</span></span>
+    <span class="citation-press-label"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> <span class="en">Press</span><span class="ko" lang="ko">언론 보도</span></span>
     {% for article in include.c.news %}
       {% if article.link %}<a class="press-link" href="{{ article.link }}" target="_blank" rel="noopener noreferrer">{{ article.name }}</a>{% endif %}
     {% endfor %}

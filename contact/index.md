@@ -1,12 +1,12 @@
 ---
 title: Contact
 nav:
-  ko: 오시는 길
+  ko: 연락처
   order: 7
   tooltip: Address & contact details
 ---
 
-{% include page-title.html title="Contact" title_ko="오시는 길" text="Find us at Korea University Sejong Campus." text_ko="고려대학교 세종캠퍼스 과학기술1관 301호에 있습니다." %}
+{% include page-title.html title="Contact" title_ko="연락처" text="Find us at Korea University Sejong Campus." text_ko="고려대학교 세종캠퍼스 과학기술1관 301호" %}
 
 <div class="contact-layout">
   <div class="contact-map">

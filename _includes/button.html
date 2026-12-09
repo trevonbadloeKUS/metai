@@ -17,7 +17,7 @@
     >
       {% include icon.html icon=button.icon %}
       {% if button.text and button.text != "" %}
-        <span>{{ button.text }}</span>
+        {% if button.text_ko %}<span><span class="en">{{ button.text }}</span><span class="ko" lang="ko">{{ button.text_ko }}</span></span>{% else %}<span>{{ button.text }}</span>{% endif %}
       {% endif %}
     </a>
   </div>

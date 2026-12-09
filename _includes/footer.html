@@ -1,3 +1,4 @@
+{% include blog-posts.html %}
 {% assign image = page.footer | default: site.footer | relative_url %}
 {% assign dark = page.footer-dark | is_nil: site.footer-dark | is_nil: true %}
 
@@ -42,10 +43,10 @@
         <p class="footer-links">
           <a href="{{ "/research/" | relative_url }}"><span class="en">Research</span><span class="ko" lang="ko">연구</span></a>
           <a href="{{ "/publications/" | relative_url }}"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></a>
-          <a href="{{ "/team/" | relative_url }}"><span class="en">Team</span><span class="ko" lang="ko">구성원</span></a>
+          <a href="{{ "/team/" | relative_url }}"><span class="en">Team</span><span class="ko" lang="ko">연구진</span></a>
           <a href="{{ "/news/" | relative_url }}"><span class="en">News</span><span class="ko" lang="ko">소식</span></a>
-          <a href="{{ "/blog/" | relative_url }}"><span class="en">Blog</span><span class="ko" lang="ko">블로그</span></a>
-          <a href="{{ "/joinus/" | relative_url }}"><span class="en">Join us</span><span class="ko" lang="ko">모집</span></a>
+          {% if blog_posts.size > 0 %}<a href="{{ "/blog/" | relative_url }}"><span class="en">Blog</span><span class="ko" lang="ko">블로그</span></a>{% endif %}
+          <a href="{{ "/joinus/" | relative_url }}"><span class="en">Join us</span><span class="ko" lang="ko">학생 모집</span></a>
         </p>
       </div>
     </div>

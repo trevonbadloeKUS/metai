@@ -21,14 +21,14 @@
   {% if published %}
     <span data-tooltip="Published on">
       {% include icon.html icon="fa-regular fa-calendar" %}
-      <span>{{ published }}</span>
+      <span><span class="en">{{ published }}</span><span class="ko" lang="ko">{{ include.published | date: "%Y년 %-m월 %-d일" }}</span></span>
     </span>
   {% endif %}
 
   {% if updated and updated != "" and updated != published %}
     <span data-tooltip="Last updated on">
       {% include icon.html icon="fa-solid fa-clock-rotate-left" %}
-      <span>{{ updated }}</span>
+      <span><span class="en">{{ updated }}</span><span class="ko" lang="ko">{{ include.updated | date: "%Y년 %-m월 %-d일" }}</span></span>
     </span>
   {% endif %}
 </div>

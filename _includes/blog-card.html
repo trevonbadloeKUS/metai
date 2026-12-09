@@ -1,11 +1,11 @@
 {%- assign p = include.post -%}
 {%- assign sec = site.data.blog.sections | where: "id", p.section | first -%}
-{%- assign mod = site.data.blog.modules | where: "id", p.module | first -%}
+{%- assign tid = p.topic | default: p.module -%}
+{%- assign top = site.data.blog.topics | where: "id", tid | first -%}
 <article class="blog-card" data-section="{{ p.section }}">
 <div class="blog-card-meta">
-{%- if sec %}<span class="blog-badge"><span class="en">{{ sec.name }}</span><span class="ko" lang="ko">{{ sec.name_kr }}</span></span>{% endif -%}
-{%- if mod %}<span class="blog-badge blog-badge-light"><span class="en">{{ mod.label }} · {{ mod.name }}{% if p.part %} · Part {{ p.part }}{% endif %}</span><span class="ko" lang="ko">{{ mod.name_kr }}{% if p.part %} · {{ p.part }}편{% endif %}</span></span>{% endif -%}
-<span class="blog-date">{{ p.date | date: "%-d %b %Y" }}</span>
+{%- if top %}<a class="blog-badge" href="{{ '/blog/topics/' | relative_url }}#{{ top.id }}"><span class="en">{{ top.name }}{% if p.part %} · Part {{ p.part }}{% endif %}</span><span class="ko" lang="ko">{{ top.name_kr }}{% if p.part %} · {{ p.part }}편{% endif %}</span></a>
+{%- elsif sec %}<span class="blog-badge"><span class="en">{{ sec.name }}</span><span class="ko" lang="ko">{{ sec.name_kr }}</span></span>{% endif -%}
 </div>
 <h3 class="blog-card-title"><a href="{{ p.url | relative_url }}">{% if p.title_kr %}<span class="en">{{ p.title }}</span><span class="ko" lang="ko">{{ p.title_kr }}</span>{% else %}{{ p.title }}{% endif %}</a></h3>
 {%- if p.summary %}<p class="blog-card-summary">{% if p.summary_kr %}<span class="en">{{ p.summary }}</span><span class="ko" lang="ko">{{ p.summary_kr }}</span>{% else %}{{ p.summary }}{% endif %}</p>{% endif -%}

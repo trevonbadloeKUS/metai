@@ -26,3 +26,17 @@ new-job: New Job
 exit-seminar: Exit Seminar
 summer-school: Summer School
 advanced-photonics: Advanced Photonics
+# paper keywords
+shel: SHEL
+oam: OAM
+vo2: VO2
+uv-metasurface: UV Metasurface
+mie-resonator: Mie Resonator
+mie-scattering: Mie Scattering
+gan: GaN
+igzo: IGZO
+sers: SERS
+3d-imaging: 3D Imaging
+3d-printing: 3D Printing
+3d-structures: 3D Structures
+news-&-views: News & Views

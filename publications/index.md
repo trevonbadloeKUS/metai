@@ -10,7 +10,7 @@ nav:
   title="Publications"
   title_ko="논문"
   text="Journal articles, reviews, and book chapters from the lab."
-  text_ko="연구실의 학술지 논문, 리뷰 논문 및 저서(챕터)입니다."
+  text_ko="학술지 논문, 리뷰 논문, 저서(챕터)"
   link=site.data.types.google-scholar.link
   link_text="Google Scholar"
   link_icon="fa-brands fa-google-scholar"
@@ -75,7 +75,7 @@ nav:
 
 {% assign pub_years = site.data.citations | group_by_exp: "d", "d.date | date: '%Y'" | sort: "name" | reverse %}
 <nav class="year-jump" aria-label="Jump to year">
-  <span class="year-jump-label">{{ site.data.citations.size }} publications · jump to</span>
+  <span class="year-jump-label"><span class="en">{{ site.data.citations.size }} publications · jump to</span><span class="ko" lang="ko">논문 {{ site.data.citations.size }}편 · 연도별 보기</span></span>
   {% for y in pub_years %}
     <a href="#{{ y.name }}">{{ y.name }} <span>{{ y.items.size }}</span></a>
   {% endfor %}

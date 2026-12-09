@@ -1,0 +1,32 @@
+{% include blog-posts.html %}
+{%- comment -%} The Topics page: only topics that have posts, in three groups. Lines stay flush left so Markdown pages don't turn indented HTML into code blocks. {%- endcomment -%}
+{%- assign sec = site.data.blog.sections | where: "id", "topics" | first -%}
+{%- include blog-topic-vars.html -%}
+<div class="page-title blog-section-title">
+<p class="blog-crumbs"><a href="{{ '/blog/' | relative_url }}"><span class="en">Blog</span><span class="ko" lang="ko">블로그</span></a> ›</p>
+<h1><span class="en">{{ sec.name }}</span><span class="ko" lang="ko">{{ sec.name_kr }}</span></h1>
+<p class="page-title-text"><span class="en">{{ sec.blurb }}</span><span class="ko" lang="ko">{{ sec.blurb_kr }}</span></p>
+</div>
+{%- if blog_topics_used.size == 0 %}
+<p class="blog-empty"><span class="en">No posts yet.</span><span class="ko" lang="ko">아직 글이 없습니다.</span></p>
+{%- endif %}
+{%- for g in site.data.blog.groups -%}
+{%- assign gtopics = blog_topics_used | where: "group", g.id -%}
+{%- if gtopics.size > 0 %}
+<h2 class="blog-group-heading"><span class="en">{{ g.name }}</span><span class="ko" lang="ko">{{ g.name_kr }}</span></h2>
+<div class="blog-topics">
+{%- for t in gtopics -%}
+{%- assign tposts = blog_posts | where: "topic", t.id | sort: "part" %}
+<section class="blog-topic" id="{{ t.id }}">
+{%- if t.theme %}<span class="blog-topic-theme"><span class="en">{{ t.theme }}</span><span class="ko" lang="ko">{{ site.data.blog.themes[t.theme] | default: t.theme }}</span></span>{% endif %}
+<h3><span class="en">{{ t.name }}</span><span class="ko" lang="ko">{{ t.name_kr }}</span></h3>
+<ol class="blog-topic-posts">
+{%- for p in tposts %}
+<li><a href="{{ p.url | relative_url }}">{% if p.title_kr %}<span class="en">{{ p.title }}</span><span class="ko" lang="ko">{{ p.title_kr }}</span>{% else %}{{ p.title }}{% endif %}</a>{% if p.try_it %} <i class="fa-solid fa-wave-square blog-sim-icon" role="img" aria-label="Has a simulation"></i>{% endif %}</li>
+{%- endfor %}
+</ol>
+</section>
+{%- endfor %}
+</div>
+{%- endif -%}
+{%- endfor -%}

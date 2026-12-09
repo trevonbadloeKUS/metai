@@ -3,7 +3,7 @@ title:  Trevon wins the Advanced Photonics Young Innovator Award 2024!~
 title_ko: Trevon이 Advanced Photonics Young Innovator Award 2024를 수상했습니다!~
 image: "images/news/2025/02/Young-Innovator-Award-920x450.jpg"
 author: trevon-badloe
-tags: award, advanced photonics, SPIE
+tags: award, advanced-photonics, SPIE
 date: '2025-02-14'
 ---
 Trevon is extremely grateful to be awarded the Advanced Photonics Young Innovator Award 2024!

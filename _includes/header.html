@@ -1,3 +1,4 @@
+{% include blog-posts.html %}
 {% assign image = page.header | default: site.header | relative_url %}
 {% assign dark = page.header-dark | is_nil: site.header-dark | is_nil: true %}
 
@@ -51,6 +52,8 @@
       | sort: "nav.order"
     %}
     {% for current_page in pages %}
+      {% comment %} the Blog link appears only once there is a post {% endcomment %}
+      {% if current_page.dir == "/blog/" and blog_posts.size == 0 %}{% continue %}{% endif %}
       {% if current_page.nav %}
         <a
           href="{{ current_page.dir | relative_url }}"

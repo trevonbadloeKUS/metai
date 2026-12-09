@@ -3,7 +3,7 @@ title:  Huiyue and Haoran join MetAI Lab as undergraduate student researchers!~
 title_ko: Huiyue와 Haoran이 학부연구생으로 MetAI Lab에 합류했습니다!~
 image: "team/photos/undergraduate/huiyue-yu.jpeg"
 author: huiyue-yu
-tags: welcome, undergraduate researcher
+tags: welcome, undergraduate-researcher
 date: '2026-10-01'
 ---
 

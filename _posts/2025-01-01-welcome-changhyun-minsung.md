@@ -3,7 +3,7 @@ title:  Changhyeon and Minsung join MetAI Lab as undergraduate student researche
 title_ko: 창현이와 민성이가 학부연구생으로 MetAI Lab에 합류했습니다!~
 image: "team/photos/undergraduate/changhyeon_lim.jpeg"
 author: changhyeon-lim
-tags: welcome, undergraduate researcher
+tags: welcome, undergraduate-researcher
 date: '2025-01-01'
 ---
 Welcome Changhyeon and Minsung to the lab as undergraduate student researchers!

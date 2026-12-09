@@ -3,7 +3,7 @@ title: Trevon attended conferences in Hangzhou and Nanjing, and got to meet the 
 title_ko: Trevon이 항저우와 난징의 학회에 참석하고 '메타물질의 아버지'를 만났습니다
 image: "images/news/2026/07/SPC-NJUST-CIOP/cover.jpeg"
 author: trevon-badloe
-tags: conference, summer school, invited talk, China
+tags: conference, summer-school, invited-talk, China
 date: '2026-07-16'
 ---
 {% include section.html %}

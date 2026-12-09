@@ -1,23 +1,39 @@
-// blog landing page: section filter chips and glossary search
+// blog landing page: section filter buttons on the timeline, and glossary search
 (function () {
   function init() {
-    // filter chips
+    // filter buttons (only on the blog timeline); ?section=... opens with one selected
     var chips = document.querySelectorAll(".blog-chip");
-    var cards = document.querySelectorAll(".blog-feed .blog-card");
+    var items = document.querySelectorAll(".blog-tl-item");
+    var months = document.querySelectorAll(".blog-tl-month");
     var empty = document.querySelector(".blog-feed .blog-empty");
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var filter = chip.dataset.filter;
-        chips.forEach(function (c) { c.classList.toggle("active", c === chip); });
-        var shown = 0;
-        cards.forEach(function (card) {
-          var match = filter === "all" || card.dataset.section === filter;
-          card.hidden = !match;
-          if (match) shown++;
-        });
-        if (empty) empty.hidden = shown > 0;
+    function applyFilter(filter, push) {
+      var shown = 0;
+      chips.forEach(function (c) {
+        var on = c.dataset.filter === filter;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      items.forEach(function (item) {
+        var match = filter === "all" || item.dataset.section === filter;
+        item.hidden = !match;
+        if (match) shown++;
+      });
+      months.forEach(function (m) {
+        m.hidden = !m.querySelector(".blog-tl-item:not([hidden])");
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (push) {
+        var url = new URL(window.location);
+        if (filter === "all") url.searchParams.delete("section");
+        else url.searchParams.set("section", filter);
+        window.history.replaceState(null, "", url);
+      }
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () { applyFilter(chip.dataset.filter, true); });
     });
+    var startSection = new URLSearchParams(window.location.search).get("section");
+    if (startSection && document.querySelector('.blog-chip[data-filter="' + startSection + '"]')) applyFilter(startSection, false);
 
     // glossary search
     var input = document.getElementById("blog-glossary-search");

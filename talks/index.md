@@ -6,7 +6,7 @@ nav:
   tooltip: List of invited talks and presentations
 ---
 
-{% include page-title.html title="Talks" title_ko="발표" text="Invited talks, seminars, and conference presentations." text_ko="초청 강연, 세미나 및 학회 발표 목록입니다." %}
+{% include page-title.html title="Talks" title_ko="학술 발표" text="Invited talks, seminars, and conference presentations." text_ko="초청 강연, 세미나, 학회 발표" %}
 
 
 {% include section.html %}
@@ -84,7 +84,7 @@ locations.forEach(function(location) {
 <!-- =========================================
      SECTION 1: PI TALKS
      ========================================= -->
-<div class="bio-heading">Talks & Seminars</div>
+<div class="bio-heading"><span class="en">Talks &amp; Seminars</span><span class="ko" lang="ko">초청 강연 및 세미나</span></div>
 
 <!-- 1. Group by Year -->
 {% assign pi_talks_by_year = pi_talks | group_by_exp: "item", "item.date | date: '%Y'" %}
@@ -113,7 +113,7 @@ locations.forEach(function(location) {
      ========================================= -->
 {% if student_talks.size > 0 %}
 {% include section.html %}
-<div class="bio-heading">Group Presentations</div>
+<div class="bio-heading"><span class="en">Group Presentations</span><span class="ko" lang="ko">연구실 학회 발표</span></div>
 
 {% assign student_talks_by_year = student_talks | group_by_exp: "item", "item.date | date: '%Y'" %}
 {% assign current_count = student_talks.size %}

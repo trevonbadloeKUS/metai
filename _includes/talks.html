@@ -22,33 +22,33 @@
 
   <span class="talk-badges">
     {% if talks.type == "talk" %}
-      <span class="talk-badge talk-badge-seminar">Invited seminar</span>
+      <span class="talk-badge talk-badge-seminar"><span class="en">Invited seminar</span><span class="ko" lang="ko">초청 세미나</span></span>
     {% elsif etc_lower contains "invited oral" %}
-      <span class="talk-badge talk-badge-invited">Invited oral{{ repeat }}</span>
+      <span class="talk-badge talk-badge-invited"><span class="en">Invited oral{{ repeat }}</span><span class="ko" lang="ko">초청 구두발표{{ repeat }}</span></span>
     {% elsif etc_lower contains "invited lecture" %}
-      <span class="talk-badge talk-badge-invited">Invited lecture</span>
+      <span class="talk-badge talk-badge-invited"><span class="en">Invited lecture</span><span class="ko" lang="ko">초청 강의</span></span>
     {% elsif etc_lower contains "oral" %}
-      <span class="talk-badge">Oral{{ repeat }}</span>
+      <span class="talk-badge"><span class="en">Oral{{ repeat }}</span><span class="ko" lang="ko">구두발표{{ repeat }}</span></span>
     {% elsif etc_lower contains "poster" %}
-      <span class="talk-badge">Poster</span>
+      <span class="talk-badge"><span class="en">Poster</span><span class="ko" lang="ko">포스터</span></span>
     {% endif %}
     {% if etc_lower contains "co-chair" %}
-      <span class="talk-badge talk-badge-role">Session co-chair</span>
+      <span class="talk-badge talk-badge-role"><span class="en">Session co-chair</span><span class="ko" lang="ko">공동 좌장</span></span>
     {% elsif etc_lower contains "chair" %}
-      <span class="talk-badge talk-badge-role">Session chair</span>
+      <span class="talk-badge talk-badge-role"><span class="en">Session chair</span><span class="ko" lang="ko">좌장</span></span>
     {% endif %}
     {% if etc_lower contains "committee" %}
-      <span class="talk-badge talk-badge-role">Academic committee</span>
+      <span class="talk-badge talk-badge-role"><span class="en">Academic committee</span><span class="ko" lang="ko">학술위원</span></span>
     {% endif %}
     {% if etc_lower contains "award" %}
-      <span class="talk-badge talk-badge-award"><i class="fa-solid fa-award" aria-hidden="true"></i> {% if etc_lower contains "best poster" %}Best poster award{% else %}Best presentation award{% endif %}</span>
+      <span class="talk-badge talk-badge-award"><i class="fa-solid fa-award" aria-hidden="true"></i> {% if etc_lower contains "best poster" %}<span class="en">Best poster award</span><span class="ko" lang="ko">우수 포스터상</span>{% else %}<span class="en">Best presentation award</span><span class="ko" lang="ko">우수 발표상</span>{% endif %}</span>
     {% endif %}
   </span>
 
   {% if talks.presenter and talks.presenter != "Trevon Badloe" and include.hide_presenter != true %}
     {% assign presenter_url = talks.presenter | slugify | prepend: "/team/" | append: ".html" %}
     <span class="talk-presenter">
-      Presenter:
+      <span class="en">Presenter:</span><span class="ko" lang="ko">발표자:</span>
       <a href="{{ presenter_url | relative_url }}">{{ talks.presenter }}</a>
     </span>
   {% endif %}

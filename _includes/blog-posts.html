@@ -1,0 +1,6 @@
+{%- comment -%} Sets blog_posts: the blog posts that are live (a post dated in the future stays hidden until its date, unless the site is built with --future). {%- endcomment -%}
+{%- if site.future -%}
+{%- assign blog_posts = site.blog -%}
+{%- else -%}
+{%- assign blog_posts = site.blog | where_exp: "p", "p.date <= site.time" -%}
+{%- endif -%}

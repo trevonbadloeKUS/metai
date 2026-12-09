@@ -3,7 +3,7 @@ title:  Hoseong and Myung Chan join MetAI Lab as undergraduate student researche
 title_ko: 호성이와 명찬이가 학부연구생으로 MetAI Lab에 합류했습니다!~
 image: "team/photos/undergraduate/myung-chan-sung.jpeg"
 author: myung-chan-sung
-tags: welcome, undergraduate researcher
+tags: welcome, undergraduate-researcher
 date: '2025-08-01'
 ---
 Welcome Hoseong (이호성) and Myung Chan (성명찬) to the lab as undergraduate student researchers~!

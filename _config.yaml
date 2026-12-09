@@ -50,7 +50,7 @@ collections:
   posts:
     output: true
   # blog: study notes, deep dives, perspectives, industry briefs, classic papers
-  # one subfolder per section, e.g. _blog/study/2027-01-05-light-as-a-wave.md
+  # posts in subfolders, e.g. _blog/topics/2027-01-05-light-as-a-wave.md
   blog:
     output: true
     permalink: /blog/:path/

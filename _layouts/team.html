@@ -48,7 +48,7 @@ layout: default
 {% endif %}
 
 <!-- ACADEMIC APPOINTMENTS (PI) / CURRENT POSITION -->
-<div class="bio-heading">{% if page.role == "pi" %}Academic Appointments{% else %}Current Position{% endif %}</div>
+<div class="bio-heading">{% if page.role == "pi" %}<span class="en">Academic Appointments</span><span class="ko" lang="ko">소속 및 직위</span>{% else %}<span class="en">Current Position</span><span class="ko" lang="ko">현재 소속</span>{% endif %}</div>
 <ul>
   {% for current in page.current %}
   <li>
@@ -62,7 +62,7 @@ layout: default
 {% if page.experience[0].position %}
   {% include section.html %}
 
-  <div class="bio-heading">Experience</div>
+  <div class="bio-heading"><span class="en">Experience</span><span class="ko" lang="ko">경력</span></div>
   <ul>
     {% for experience in page.experience %}
     <li>
@@ -81,7 +81,7 @@ layout: default
 {% if page.phd[0].degree or page.master[0].degree or page.bachelor[0].degree %}
   {% include section.html %}
 
-  <div class="bio-heading">Education</div>
+  <div class="bio-heading"><span class="en">Education</span><span class="ko" lang="ko">학력</span></div>
   <ul>
     {% if page.phd[0].degree %}
       {% for phd in page.phd %}
@@ -156,7 +156,7 @@ layout: default
 {% endfor %}
 
 {% if pub_count > 0 %}
-  <div class="bio-heading">Publications</div>
+  <div class="bio-heading"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></div>
   <ol reversed class="member-pubs">
     {% for pub in sorted_pubs reversed %}
       
@@ -212,7 +212,7 @@ layout: default
 {% endfor %}
 
 {% if talk_count > 0 %}
-  <div class="bio-heading">Talks & Presentations</div>
+  <div class="bio-heading"><span class="en">Talks &amp; Presentations</span><span class="ko" lang="ko">학술 발표</span></div>
   
   <ol reversed class="member-talks">
     {% for talk in sorted_talks reversed %}
@@ -253,7 +253,7 @@ layout: default
 {% endfor %}
 
 {% if award_count > 0 %}
-  <div class="bio-heading">Awards</div>
+  <div class="bio-heading"><span class="en">Awards</span><span class="ko" lang="ko">수상</span></div>
   
   <ol reversed>
     {% for award in sorted_awards reversed %}
@@ -285,7 +285,7 @@ layout: default
   <!-- Display Service Roles -->
   {% assign services = site.data.service %}
   
-  <div class="bio-heading">Service</div>
+  <div class="bio-heading"><span class="en">Service</span><span class="ko" lang="ko">학술 활동</span></div>
 
   <ul>
     {% for service in services %}

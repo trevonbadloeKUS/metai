@@ -3,7 +3,7 @@ title: Trevon gives his exit seminar at Prof. Rho's lab at Postech!~
 title_ko: Trevon이 포스텍 노준석 교수님 연구실에서 마지막 세미나를 진행했습니다!~
 image: "/images/news/2024/09/exit-seminar.jpeg"
 author: trevon-badloe
-tags: postech, exit seminar
+tags: postech, exit-seminar
 date: '2024-08-30'
 ---
 After joining Professor Rho's lab in 2017, Trevon gave his final exit seminar to the current members and professor.

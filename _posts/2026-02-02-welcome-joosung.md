@@ -3,7 +3,7 @@ title:  Joosung joins MetAI Lab as an undergraduate student researcher!~
 title_ko: 주성이가 학부연구생으로 MetAI Lab에 합류했습니다!~
 image: "team/photos/undergraduate/joosung-park.jpeg"
 author: joosung-park
-tags: welcome, undergraduate researcher
+tags: welcome, undergraduate-researcher
 date: '2026-02-02'
 ---
 Welcome Joosung (박주성) to the lab as an undergraduate student researcher~!

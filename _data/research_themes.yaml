@@ -1,7 +1,7 @@
 # Research themes on the Research page (papers, news and blog posts listed under each theme).
 # A paper belongs to every theme that lists one of its tags (case does not matter).
 # Papers that match no theme go into the theme marked `default: true`.
-# Blog posts belong to a theme when their `module` is listed in blog_modules (see _data/blog.yaml).
+# Blog posts belong to a theme when their `topic` is listed in blog_topics (see _data/blog.yaml).
 
 - id: metaphotonics
   name: Metaphotonics
@@ -49,7 +49,7 @@
     - incoherent light
     - weak measurement
     - metasurface characterisation
-  blog_modules: [m1, m2, m3, m4, metalens, holography, waveguides-ar, structural-colour, shel, chirality, oam, active, cooling, absorbers, nonlinear, hyperbolic, nonlocal, incoherent, cem, nanofab]
+  blog_topics: [wave-optics, light-in-matter, nanophotonics, metasurface-basics, metalens, holography, waveguides-ar, structural-colour, shel, chirality, oam, active, cooling, absorbers, nonlinear, hyperbolic, nonlocal, incoherent, cem, nanofab]
 
 - id: ai-for-metaphotonics
   name: AI for Metaphotonics
@@ -60,7 +60,7 @@
     - inverse design
     - reinforcement learning
     - optimisation
-  blog_modules: [meta-ai, ai]
+  blog_topics: [meta-ai, ai]
 
 - id: metaphotonics-for-ai
   name: Metaphotonics for AI
@@ -84,4 +84,4 @@
     - humidity sensing
     - computational spectroscopy
     - quantum
-  blog_modules: [comp-imaging, lidar-3d, bio, integrated, ris, quantum]
+  blog_topics: [comp-imaging, lidar-3d, bio, integrated, ris, quantum]
