@@ -1,0 +1,46 @@
+{% comment %}
+  author list for a paper. long lists (more than 10 names) are shortened to the
+  first 5, any lab members further down, and the last author, with a button to
+  show everyone. include.highlight: name to put in bold (default: the PI).
+  include.full: true to always show every name (used in the CV).
+{% endcomment %}
+{% assign al_authors = include.authors %}
+{% assign al_highlight = include.highlight | default: "Trevon" %}
+{% assign al_members = site.team | where_exp: "m", "m.pub_name" | map: "pub_name" %}
+{% assign al_total = al_authors.size %}
+{% assign al_long = false %}
+{% if al_total > 10 and include.full != true %}{% assign al_long = true %}{% endif %}
+
+{%- capture al_full -%}
+{%- for author in al_authors -%}
+  {%- assign clean = author | replace: "*", "" | replace: "+", "" | strip -%}
+  {%- if author contains al_highlight -%}<strong>{{ author }}</strong>
+  {%- elsif al_members contains clean -%}<span class="citation-author-student">{{ author }}</span>
+  {%- else -%}{{ author }}{%- endif -%}
+  {%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+
+{% if al_long %}
+  {%- capture al_short -%}
+  {%- assign al_skipped = 0 -%}
+  {%- for author in al_authors -%}
+    {%- assign clean = author | replace: "*", "" | replace: "+", "" | strip -%}
+    {%- assign keep = false -%}
+    {%- if forloop.index <= 5 or forloop.last or author contains al_highlight or al_members contains clean -%}{%- assign keep = true -%}{%- endif -%}
+    {%- if keep -%}
+      {%- if al_skipped > 0 -%}<span class="author-gap">…</span>, {% assign al_skipped = 0 %}{%- endif -%}
+      {%- if author contains al_highlight -%}<strong>{{ author }}</strong>
+      {%- elsif al_members contains clean -%}<span class="citation-author-student">{{ author }}</span>
+      {%- else -%}{{ author }}{%- endif -%}
+      {%- unless forloop.last -%}, {% endunless -%}
+    {%- else -%}
+      {%- assign al_skipped = al_skipped | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- endcapture -%}
+  <span class="author-list author-list-short">{{ al_short }} <button type="button" class="author-more" onclick="this.closest('.author-list-wrap').classList.add('expanded')"><span class="en">show all {{ al_total }}</span><span class="ko" lang="ko">전체 {{ al_total }}명 보기</span></button></span>
+  <span class="author-list author-list-full">{{ al_full }}</span>
+{% else %}
+  <span class="author-list">{{ al_full }}</span>
+{% endif %}

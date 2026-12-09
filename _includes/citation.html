@@ -44,39 +44,11 @@
         {{ citation.title | default: "[no title info]" }}
       </a>
 
-      {% assign authors = citation.authors %}
-
-      {% assign lab_members = site.team | where_exp: "m", "m.pub_name" %}
-      {% assign lab_pub_names = lab_members | map: "pub_name" %}
-
-      <div class="citation-authors">
-        {% for author in authors %}
-          {% assign formatted_author = author %}
-          {% assign clean_author = author | replace: "*", "" | replace: "+", "" | strip %}
-
-          {%- if author contains "Trevon" -%}
-            {% assign formatted_author = '<strong>' | append: formatted_author | append: '</strong>' %}
-          {%- elsif lab_pub_names contains clean_author -%}
-            {% assign formatted_author = '<span class="citation-author-student">' | append: formatted_author | append: '</span>' %}
-          {%- endif -%}
-
-          {{ formatted_author }}{% if forloop.last == false %}, {% endif %}
-        {% endfor %}
+      <div class="citation-authors author-list-wrap">
+        {% include author-list.html authors=citation.authors %}
       </div>
 
-      {% assign pub_name = citation.publisher | default: "" | replace: "&amp;", "&" | strip %}
-      {% assign pub_short = site.data.journal_abbrev[pub_name] | default: pub_name %}
-      {% assign pub_year = citation.date | date: "%Y" %}
-      {% assign cite_doi = citation.id | remove_first: "doi:" %}
-      {% capture cite_line -%}
-        {{ pub_short }}
-        {%- if citation.volume %}, {{ citation.volume }}{% if citation.issue %} ({{ citation.issue }}){% endif %}
-          {%- if citation.page %}; {% if citation.type == "book chapter" %}pp. {% endif %}{{ citation.page }}{% endif %}
-        {%- elsif citation.type == "book chapter" and citation.page %}, pp. {{ citation.page }}
-        {%- elsif citation.id contains "doi:" %}, DOI: {{ cite_doi }}
-        {%- endif %} ({{ pub_year }})
-      {%- endcapture %}
-      {% assign cite_line = cite_line | strip_newlines | strip %}
+      {% include cite-line.html c=citation %}
       <div class="citation-details" data-doi="{{ citation.id }}">
         <span class="citation-line">{{ cite_line }}</span>
         <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation" data-tooltip="Copy">
@@ -85,60 +57,7 @@
 
       </div>
 
-      {% comment %}
-        Match the journal by name, ignoring "&amp;" vs "&", letter case and stray spaces
-        (citation metadata often stores "&" HTML-escaped, the journal table may not).
-      {% endcomment %}
-      {% assign journal_data = nil %}
-      {% if citation.type != "book chapter" %}
-        {% assign journal_key = citation.publisher | replace: "&amp;", "&" | strip | downcase %}
-        {% assign journal_table = "journal_details_" | append: site.journal-year %}
-        {% for journal in site.data[journal_table] %}
-          {% assign candidate = journal.Journal | replace: "&amp;", "&" | strip | downcase %}
-          {% if candidate == journal_key %}
-            {% assign journal_data = journal %}
-            {% break %}
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-
-      {% assign cited_by = site.data.paper_citations.counts[citation.id] %}
-      {% comment %} news post that mentions this paper's DOI (or the DOI's last part, as used in journal links) {% endcomment %}
-      {% if metai_posts_lc == nil %}
-        {% assign metai_posts_lc = "" | split: "" %}
-        {% for p in site.posts %}
-          {% assign p_text = p.content | downcase %}
-          {% assign metai_posts_lc = metai_posts_lc | push: p_text %}
-        {% endfor %}
-      {% endif %}
-      {% assign news_post = nil %}
-      {% if citation.id contains "doi:" %}
-        {% assign doi_lc = cite_doi | downcase %}
-        {% assign doi_tail = doi_lc | split: "/" | last %}
-        {% for p_text in metai_posts_lc %}
-          {% if p_text contains doi_lc or doi_tail.size >= 10 and p_text contains doi_tail %}
-            {% assign news_post = site.posts[forloop.index0] %}
-            {% break %}
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-
-      {% if journal_data or cited_by > 0 or news_post %}
-        <div class="citation-badges">
-          {% if journal_data %}
-            <span class="badge badge-if" data-tooltip="Journal Impact Factor (Clarivate JCR)">IF {{ journal_data.IF }}</span>
-            {% if journal_data.etc != '' %}
-              <span class="badge badge-jcr" data-tooltip="JCR category rank">{{ journal_data.etc }} · {{ journal_data['JCR Category'] }}{% if journal_data.Edition %} · {{ journal_data.Edition }}{% endif %}</span>
-            {% endif %}
-          {% endif %}
-          {% if cited_by > 0 %}
-            <span class="badge badge-cited" data-tooltip="Citations ({{ site.data.paper_citations.source }})"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> <span class="en">Cited by {{ cited_by }}</span><span class="ko" lang="ko">피인용 {{ cited_by }}</span></span>
-          {% endif %}
-          {% if news_post %}
-            <a class="badge badge-news" href="{{ news_post.url | relative_url }}"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> <span class="en">In the news</span><span class="ko" lang="ko">관련 소식</span></a>
-          {% endif %}
-        </div>
-      {% endif %}
+      {% include pub-badges.html c=citation %}
 
       {% if include.style == "rich" %}
         {% if citation.highlight %}

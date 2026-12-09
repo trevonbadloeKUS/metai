@@ -45,7 +45,7 @@
     {% endif %}
   </span>
 
-  {% if talks.presenter and talks.presenter != "Trevon Badloe" %}
+  {% if talks.presenter and talks.presenter != "Trevon Badloe" and include.hide_presenter != true %}
     {% assign presenter_url = talks.presenter | slugify | prepend: "/team/" | append: ".html" %}
     <span class="talk-presenter">
       Presenter:

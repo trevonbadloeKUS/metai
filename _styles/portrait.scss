@@ -198,3 +198,25 @@
   color: var(--primary);
   opacity: 0.9;
 }
+
+.cv-download-wrap {
+  margin: 12px 0 0;
+  text-align: center !important;
+}
+
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff !important;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.cv-download:hover {
+  filter: brightness(1.1);
+}

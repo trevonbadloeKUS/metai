@@ -287,3 +287,36 @@ $wrap: 900px;
 .badge-news:hover {
   background: color-mix(in srgb, #e2a447 40%, transparent);
 }
+
+/* shortened author lists */
+.author-list-wrap .author-list-full {
+  display: none;
+}
+
+.author-list-wrap.expanded .author-list-full {
+  display: inline;
+}
+
+.author-list-wrap.expanded .author-list-short {
+  display: none;
+}
+
+.author-gap {
+  color: var(--gray);
+}
+
+.author-more {
+  margin-left: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--light-gray);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.author-more:hover {
+  border-color: var(--primary);
+}

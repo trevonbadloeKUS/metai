@@ -1,0 +1,194 @@
+---
+layout: cv
+title: CV
+permalink: /cv/
+sitemap: false
+---
+{% comment %}
+  one printable CV per team member, built from their team page data,
+  publications, talks and awards. open as /cv/?m=<member-slug>;
+  "Download PDF" uses the browser's Save as PDF.
+{% endcomment %}
+
+<div class="cv-toolbar">
+  <button type="button" class="cv-btn cv-btn-primary" onclick="window.print()"><i class="fa-solid fa-file-arrow-down"></i> Download PDF</button>
+  <a class="cv-btn" id="cv-back" href="{{ '/team/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> Back to profile</a>
+  <span class="cv-hint">In the print window, choose “Save as PDF”.</span>
+</div>
+
+<div class="cv-pick">
+  <h1>MetAI Lab CVs</h1>
+  {% for m in site.team %}
+    {% unless m.role contains "+" or m.name contains "Placeholder" or m.name contains "Researcher 1" %}
+      <a href="?m={{ m.slug }}">{{ m.name }}</a>
+    {% endunless %}
+  {% endfor %}
+</div>
+
+<div class="cv-page">
+{% assign journal_table = "journal_details_" | append: site.journal-year %}
+{% for m in site.team %}
+  {% if m.role contains "+" or m.name contains "Placeholder" or m.name contains "Researcher 1" %}{% continue %}{% endif %}
+  {% assign search_name = m.pub_name | default: m.name %}
+  {% assign is_pi = false %}
+  {% if m.role == "pi" %}{% assign is_pi = true %}{% endif %}
+  {% if is_pi %}{% assign hl_name = "Trevon" %}{% else %}{% assign hl_name = search_name %}{% endif %}
+  {% assign mm = site.data.member_metrics.members[m.slug] %}
+  {% assign scholar = m.links.google-scholar %}
+  {% if scholar and scholar != "" %}{% unless scholar contains "http" %}{% assign scholar = "https://scholar.google.com/citations?user=" | append: scholar %}{% endunless %}{% endif %}
+
+  <article class="cv" id="cv-{{ m.slug }}" data-name="{{ m.name | escape }}" data-profile="{{ m.url | relative_url }}">
+    <header class="cv-head">
+      <div>
+        <h1 class="cv-name">{{ m.name }}</h1>
+        {% if m.current[0].position %}<p class="cv-role">{{ m.current[0].position }}</p>{% endif %}
+        {% if m.current[0].department %}<p class="cv-affil">{{ m.current[0].department }}, {{ m.current[0].school }}</p>{% endif %}
+        <p class="cv-affil">MetAI Lab (Metaphotonics &amp; AI)</p>
+        {% if mm %}
+          <div class="cv-metrics">
+            <span><b>{{ mm.citations }}</b> citations</span>
+            <span>h-index <b>{{ mm.h_index }}</b></span>
+            <span>i10-index <b>{{ mm.i10_index }}</b></span>
+            <span>({{ mm.source }}, {{ site.data.member_metrics.updated | date: "%b %Y" }})</span>
+          </div>
+        {% endif %}
+      </div>
+      <div class="cv-contact">
+        <img class="cv-logo" src="{{ '/images/brand/metai-lockup-static.svg' | relative_url }}" alt="MetAI Lab"><br>
+        {% if m.links.email %}<div><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ m.links.email }}">{{ m.links.email }}</a></div>{% endif %}
+        {% if scholar and scholar != "" %}<div><i class="fa-brands fa-google-scholar"></i> <a href="{{ scholar }}">Google Scholar</a></div>{% endif %}
+        {% if m.links.orcid %}<div><i class="fa-brands fa-orcid"></i> <a href="https://orcid.org/{{ m.links.orcid }}">{{ m.links.orcid }}</a></div>{% endif %}
+        {% if m.links.linkedin %}<div><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/{{ m.links.linkedin }}">linkedin.com/in/{{ m.links.linkedin }}</a></div>{% endif %}
+        <div><i class="fa-solid fa-globe"></i> <a href="{{ m.url | absolute_url }}">metai.korea.ac.kr</a></div>
+      </div>
+    </header>
+
+    {% if m.interest %}
+      <h2 class="cv-h">Research interests</h2>
+      <p>{{ m.interest }}</p>
+    {% endif %}
+
+    {% if m.current[0].department %}
+      <h2 class="cv-h">{% if is_pi %}Academic appointments{% else %}Current position{% endif %}</h2>
+      {% for c in m.current %}
+        {% if c.department %}
+          <div class="cv-row">
+            <div class="cv-row-main">{% if c.position %}<b>{{ c.position }}</b>, {% endif %}{{ c.department }}<div class="cv-row-sub">{{ c.school }}</div></div>
+            <div class="cv-row-date">{{ c.date | replace: "current", "present" }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if m.experience[0].position %}
+      <h2 class="cv-h">Experience</h2>
+      {% for e in m.experience %}
+        {% if e.position %}
+          <div class="cv-row">
+            <div class="cv-row-main"><b>{{ e.position }}</b>{% if e.etc %} ({{ e.etc }}){% endif %}, {{ e.department }}<div class="cv-row-sub">{{ e.school }}{% if e.advisor %} · Advisor: {{ e.advisor }}{% endif %}</div></div>
+            <div class="cv-row-date">{{ e.date }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if m.phd[0].degree or m.master[0].degree or m.bachelor[0].degree %}
+      <h2 class="cv-h">Education</h2>
+      {% assign degrees = "" | split: "" %}
+      {% if m.phd[0].degree %}{% assign degrees = degrees | concat: m.phd %}{% endif %}
+      {% if m.master[0].degree %}{% assign degrees = degrees | concat: m.master %}{% endif %}
+      {% if m.bachelor[0].degree %}{% assign degrees = degrees | concat: m.bachelor %}{% endif %}
+      {% for d in degrees %}
+        {% if d.degree %}
+          <div class="cv-row">
+            <div class="cv-row-main"><b>{{ d.degree }}</b>, {{ d.department }}<div class="cv-row-sub">{{ d.school }}{% if d.advisor %} · Advisor: {{ d.advisor }}{% endif %}{% if d.dissertation %}<br>Dissertation: {{ d.dissertation }}{% endif %}{% if d.etc %}<br>{{ d.etc }}{% endif %}</div></div>
+            <div class="cv-row-date">{{ d.date }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% assign my_pubs = "" | split: "" %}
+    {% assign sorted_pubs = site.data.citations | sort: "date" | reverse %}
+    {% for pub in sorted_pubs %}
+      {% assign mine = is_pi %}
+      {% unless is_pi %}{% for a in pub.authors %}{% if a contains search_name %}{% assign mine = true %}{% break %}{% endif %}{% endfor %}{% endunless %}
+      {% if mine %}{% assign my_pubs = my_pubs | push: pub %}{% endif %}
+    {% endfor %}
+    {% if my_pubs.size > 0 %}
+      <h2 class="cv-h">Publications ({{ my_pubs.size }})</h2>
+      <ol class="cv-list" reversed>
+        {% for pub in my_pubs %}
+          {% include cite-line.html c=pub %}
+          {% assign jd = nil %}
+          {% assign jkey = pub.publisher | replace: "&amp;", "&" | strip | downcase %}
+          {% for j in site.data[journal_table] %}
+            {% assign jc = j.Journal | replace: "&amp;", "&" | strip | downcase %}
+            {% if jc == jkey %}{% assign jd = j %}{% break %}{% endif %}
+          {% endfor %}
+          <li>
+            {% capture cv_authors %}{% include author-list.html authors=pub.authors highlight=hl_name full=true %}{% endcapture %}
+            <span class="cv-pub-authors">{{ cv_authors | strip }}</span>.
+            <span class="cv-pub-title">{{ pub.title }}</span>.
+            <span class="cv-pub-cite">{{ cite_line }}</span>{% if jd %}<span class="cv-tag">IF {{ jd.IF }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    {% assign my_talks = "" | split: "" %}
+    {% assign sorted_talks = site.data.talks | sort: "date" | reverse %}
+    {% for t in sorted_talks %}
+      {% assign presenter = t.presenter | default: "Trevon Badloe" %}
+      {% if presenter contains search_name %}{% assign my_talks = my_talks | push: t %}{% endif %}
+    {% endfor %}
+    {% if my_talks.size > 0 %}
+      <h2 class="cv-h">Talks &amp; presentations ({{ my_talks.size }})</h2>
+      <ol class="cv-list" reversed>
+        {% for t in my_talks %}
+          {% assign etc_l = t.etc | default: "" | downcase %}
+          <li>{{ t.name }}, {{ t.location }}, {{ t.date | date: "%b %Y" }}
+            {% if t.type == "talk" %}<span class="cv-tag">Invited seminar</span>
+            {% elsif etc_l contains "invited oral" %}<span class="cv-tag">Invited oral</span>
+            {% elsif etc_l contains "invited lecture" %}<span class="cv-tag">Invited lecture</span>
+            {% elsif etc_l contains "oral" %}<span class="cv-tag">Oral</span>
+            {% elsif etc_l contains "poster" %}<span class="cv-tag">Poster</span>{% endif %}
+            {% if etc_l contains "chair" %}<span class="cv-tag">Session chair</span>{% endif %}
+            {% if etc_l contains "committee" %}<span class="cv-tag">Academic committee</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    {% assign my_awards = "" | split: "" %}
+    {% assign sorted_awards = site.data.awards | sort: "date" | reverse %}
+    {% for aw in sorted_awards %}
+      {% assign recipient = aw.recipient | default: "Trevon Badloe" %}
+      {% if recipient contains search_name %}{% assign my_awards = my_awards | push: aw %}{% endif %}
+    {% endfor %}
+    {% if my_awards.size > 0 %}
+      <h2 class="cv-h">Awards &amp; honours</h2>
+      {% for aw in my_awards %}
+        <div class="cv-row">
+          <div class="cv-row-main"><b>{{ aw.name }}</b><div class="cv-row-sub">{{ aw.awarder }}</div></div>
+          <div class="cv-row-date">{{ aw.date | date: "%b %Y" }}</div>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if is_pi and site.data.service %}
+      <h2 class="cv-h">Service</h2>
+      <ul class="cv-list">
+        {% for s in site.data.service %}
+          <li><b>{{ s.role }}</b>{% if s.journals %}: {{ s.journals | join: ", " }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="cv-footer">
+      <span>MetAI Lab · Korea University Sejong Campus</span>
+      <span>Generated from metai.korea.ac.kr · {{ site.time | date: "%-d %B %Y" }}</span>
+    </div>
+  </article>
+{% endfor %}
+</div>
