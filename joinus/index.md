@@ -147,8 +147,8 @@ nav:
     <p>We'll arrange a chat and show you around the lab.</p>
   </li>
   <li>
-    <h3>Start your project</h3>
-    <p>Join whenever you're ready — there's no fixed intake — and pick a project that excites you.</p>
+    <h3>Join anytime</h3>
+    <p>Contact us to join anytime!</p>
   </li>
 </ol>
 
