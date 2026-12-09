@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // only the home page has these carousels
+    if (!document.getElementById('data') || !document.querySelector('.swiper-container-1')) return;
     // First Carousel for Recent Publications
     var swiper1 = new Swiper('.swiper-container-1', {
         slidesPerView: 1,

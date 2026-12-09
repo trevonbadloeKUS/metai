@@ -7,7 +7,7 @@
   <svg class="hero-bg" aria-hidden="true" focusable="false" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
     <defs>
       <pattern id="hero-pillars" width="18" height="18" patternUnits="userSpaceOnUse">
-        <rect x="6.5" y="6.5" width="5" height="5" rx="1.2" />
+        <rect x="6.5" y="6.5" width="5" height="5" rx="1.2" fill="#ffffff" fill-opacity="0.16" />
       </pattern>
       <linearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#fff" stop-opacity="1" />
@@ -16,7 +16,7 @@
       </linearGradient>
       <mask id="hero-pillar-mask"><rect width="1200" height="420" fill="url(#hero-fade)" /></mask>
     </defs>
-    <rect class="hero-pillars" width="1200" height="420" fill="url(#hero-pillars)" mask="url(#hero-pillar-mask)" />
+    <rect width="1200" height="420" fill="url(#hero-pillars)" mask="url(#hero-pillar-mask)" />
     <g class="hero-strands">
             <path d="M -600 390.0 C -480.0 390.0, -420.0 338.0, -300.0 338.0 C -180.0 338.0, -120.0 390.0, 0.0 390.0 C 120.0 390.0, 180.0 338.0, 300.0 338.0 C 420.0 338.0, 480.0 390.0, 600.0 390.0 C 720.0 390.0, 780.0 338.0, 900.0 338.0 C 1020.0 338.0, 1080.0 390.0, 1200.0 390.0 C 1320.0 390.0, 1380.0 338.0, 1500.0 338.0 C 1620.0 338.0, 1680.0 390.0, 1800.0 390.0" stroke="#D2444B" />
       <path d="M -600 395.2 C -480.0 395.2, -420.0 344.8, -300.0 344.8 C -180.0 344.8, -120.0 395.2, 0.0 395.2 C 120.0 395.2, 180.0 344.8, 300.0 344.8 C 420.0 344.8, 480.0 395.2, 600.0 395.2 C 720.0 395.2, 780.0 344.8, 900.0 344.8 C 1020.0 344.8, 1080.0 395.2, 1200.0 395.2 C 1320.0 395.2, 1380.0 344.8, 1500.0 344.8 C 1620.0 344.8, 1680.0 395.2, 1800.0 395.2" stroke="#E2A447" />
