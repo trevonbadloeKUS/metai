@@ -8,7 +8,12 @@
 {% endif %}
 
 
-<div class="portrait-wrapper">
+{% assign scholar = team.links.google-scholar %}
+{% assign show_scholar = false %}
+{% if scholar and scholar != "" and page.slug != team.slug and include.style != "tiny" %}
+  {% assign show_scholar = true %}
+{% endif %}
+<div class="portrait-wrapper{% if show_scholar %} portrait-wrapper-links{% endif %}">
   <a
     {% if page.slug != team.slug %}
       href="{{ team.url | relative_url }}"
@@ -41,17 +46,18 @@
       <span class="portrait-joined">Joined {{ team.joined | append: "-01" | date: "%b %Y" }}</span>
     {% endif %}
 
+    {% if team.current[0].position or team.current[0].department %}
     <span class="portrait-details">
       {{ team.current[0].position }}
       <br/>{{ team.current[0].department }}
     </span>
+    {% endif %}
 
 
   </a>
-  {% assign scholar = team.links.google-scholar %}
-  {% if scholar and scholar != "" and page.slug != team.slug %}
+  {% if show_scholar %}
     <a class="portrait-scholar" href="{{ scholar }}" target="_blank" rel="noopener" aria-label="{{ team.name }} on Google Scholar" data-tooltip="Google Scholar">
-      <i class="fa-solid fa-graduation-cap"></i> Scholar
+      <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar
     </a>
   {% endif %}
 </div>

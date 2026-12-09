@@ -48,6 +48,36 @@ main > section:nth-of-type(even) {
   margin: 8px 0 18px;
 }
 
+.page-title-with-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.page-title-action {
+  flex-shrink: 0;
+  min-height: 40px;
+  margin-bottom: 4px;
+  padding: 0 18px;
+  font-size: 0.92em;
+  border: 1px solid var(--light-gray);
+  background: var(--background);
+  color: var(--text) !important;
+}
+
+.page-title-action:hover {
+  filter: none;
+  border-color: var(--primary);
+  color: var(--primary) !important;
+}
+
+.page-title-action-ext {
+  font-size: 0.75em;
+  opacity: 0.6;
+}
+
 .page-title h1 {
   margin: 0;
   font-size: clamp(1.9rem, 3.2vw, 2.6rem);

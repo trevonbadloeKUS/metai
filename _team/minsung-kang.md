@@ -2,8 +2,8 @@
 name: Minsung Kang (강민성)
 image: team/photos/undergraduate/minsung-kang.jpg
 role: combined
-joined: '2025-03'   # year-month joined MetAI Lab (shown on the Team page)
-interest:        # one-line research interest, shown for graduate students (leave blank to hide)
+joined: '2026-03'   # year-month started in MetAI Lab (grad students: start of graduate school) (shown on the Team page)
+interest: Computational optics   # one line only, shown for graduate students
 pub_name: Minsung Kang
 
 current:

@@ -5,23 +5,12 @@ nav:
   tooltip: Published work
 ---
 
-{% include page-title.html title="Publications" text="Journal articles, reviews and book chapters from the lab." %}
-
-<div class="research-theme-topics pub-topics" aria-label="Browse by topic">
-  <span class="research-theme-label">Browse by topic</span>
-  {% assign pub_topics = "metalens, metahologram, structural colour, machine learning, inverse design, radiative cooling" | split: ", " %}
-  {% for tag in pub_topics %}
-    <a class="research-chip" href="?search=&quot;tag: {{ tag }}&quot;">{{ tag }}</a>
-  {% endfor %}
-</div>
-
-{%
-  include button.html
-  type="google-scholar"
-  text="Google Scholar"
-  tooltip="Go to Google Scholar"
-  flip=false
-  style="bare"
+{% include page-title.html
+  title="Publications"
+  text="Journal articles, reviews and book chapters from the lab."
+  link=site.data.types.google-scholar.link
+  link_text="Google Scholar"
+  link_icon="fa-brands fa-google-scholar"
 %}
 
 {% include section.html %}

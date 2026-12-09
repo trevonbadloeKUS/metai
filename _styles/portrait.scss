@@ -95,6 +95,9 @@
   display: block;
   max-width: 220px;
   margin: 4px auto 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 0.85em;
   line-height: 1.35;
   color: var(--text);
@@ -108,30 +111,36 @@
   color: var(--gray);
 }
 
-.portrait-wrapper:has(.portrait-scholar) {
+/* card + Scholar link stacked as one unit (no :has needed) */
+.portrait-wrapper-links {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
+  vertical-align: top;
+  margin: 20px;
+  max-width: 100%;
 }
 
-.portrait-wrapper:has(.portrait-scholar) .portrait {
-  margin-bottom: 0;
-}
-
-.portrait-wrapper .portrait-scholar {
-  margin: 4px 0 20px;
+.portrait-wrapper-links > .portrait {
+  margin: 0;
 }
 
 .portrait-scholar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
-  font-size: 0.8em;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: var(--semi-bold);
   color: var(--primary);
   text-decoration: none;
+  transition: background var(--transition), color var(--transition);
 }
 
 .portrait-scholar:hover {
-  text-decoration: underline;
+  background: var(--primary);
+  color: var(--background);
 }
