@@ -1,3 +1,4 @@
+{% include blog-posts.html %}
 {% assign image = page.header | default: site.header | relative_url %}
 {% assign dark = page.header-dark | is_nil: site.header-dark | is_nil: true %}
 
@@ -8,7 +9,7 @@
 
 <header
   class="background"
-  style="--image: url('{{ image }}')"
+  {% if page.header or site.header %}style="--image: url('{{ image }}')"{% endif %}
   {% if dark == true or dark == false %}
     data-dark="{{ dark }}"
   {% endif %}
@@ -36,6 +37,11 @@
     {% endif %}
   </a>
 
+  <!-- English / Korean toggle -->
+  <button type="button" class="lang-toggle" onclick="metaiToggleLang()" aria-label="Switch language / 언어 변경" data-tooltip="한국어 / English">
+    <span class="en" lang="ko">한국어</span><span class="ko">EN</span>
+  </button>
+
   <!-- Hamburger Menu Toggle -->
   <input type="checkbox" id="nav-toggle">
   <label for="nav-toggle" class="hamburger"></label>
@@ -46,13 +52,15 @@
       | sort: "nav.order"
     %}
     {% for current_page in pages %}
+      {% comment %} the Blog link appears only once there is a post {% endcomment %}
+      {% if current_page.dir == "/blog/" and blog_posts.size == 0 %}{% continue %}{% endif %}
       {% if current_page.nav %}
         <a
           href="{{ current_page.dir | relative_url }}"
           data-tooltip="{{ current_page.nav.tooltip }}"
-          class="{% if page.url == current_page.dir or page.url contains current_page.dir %}active{% endif %}"
+          class="{% if current_page.nav.highlight %}nav-cta {% endif %}{% if page.url == current_page.dir or page.url contains current_page.dir %}active{% endif %}"
           >
-          {{ current_page.title }}
+          {% if current_page.nav.ko %}<span class="en">{{ current_page.title }}</span><span class="ko" lang="ko">{{ current_page.nav.ko }}</span>{% else %}{{ current_page.title }}{% endif %}
         </a>
       {% endif %}
     {% endfor %}

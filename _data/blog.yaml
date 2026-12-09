@@ -1,0 +1,189 @@
+# Blog structure: sections and topics.
+# Each post lives in _blog/<anything>/ and sets in its front matter:
+#   section: topics | deep-dive | perspectives | industry | classic-paper
+#   topic:   one of the topic ids below (for posts in the "topics" section)
+#   part:    the order of the post within its topic (1, 2, 3...)
+# Sections and topics only appear on the site once they have at least one post.
+
+sections:
+- id: topics
+  name: Topics
+  name_kr: 주제별 글
+  blurb: Explainers grouped by topic, from the basics of light to metasurfaces and their applications.
+  blurb_kr: 빛의 기초부터 메타표면과 그 응용까지, 주제별로 모은 해설 글
+- id: deep-dive
+  name: Deep dives
+  name_kr: 심층 분석
+  blurb: One topic explored in depth, sometimes prompted by big news.
+  blurb_kr: 큰 소식이나 흥미로운 주제 하나를 깊이 있게 살펴보는 글
+- id: perspectives
+  name: Perspectives
+  name_kr: 전망
+  blurb: 'Where metasurfaces could matter next: robots, drones, bio-imaging, cars and space.'
+  blurb_kr: 로봇, 드론, 바이오 이미징, 자동차, 우주 등 메타표면이 쓰일 곳에 대한 생각
+- id: industry
+  name: Industry briefs
+  name_kr: 업계 동향
+  blurb: A monthly round-up of photonics business news, with a line of comment on each.
+  blurb_kr: 매달 정리하는 광학·포토닉스 업계 소식과 짧은 코멘트
+- id: classic-paper
+  name: Classic papers
+  name_kr: 고전 논문
+  blurb: The story and the physics behind landmark papers.
+  blurb_kr: 이 분야를 만든 논문들의 이야기와 물리
+
+# Topics, shown in three groups: the basics, applications (grouped by theme), and tools & methods.
+groups:
+- id: basics
+  name: The basics
+  name_kr: 기초
+- id: applications
+  name: Applications
+  name_kr: 응용
+- id: tools
+  name: Tools & methods
+  name_kr: 도구와 방법
+
+topics:
+- id: wave-optics
+  group: basics
+  name: Wave optics foundations
+  name_kr: 파동광학 기초
+- id: light-in-matter
+  group: basics
+  name: Light in matter
+  name_kr: 물질 속의 빛
+- id: nanophotonics
+  group: basics
+  name: Nanophotonics
+  name_kr: 나노포토닉스
+- id: metasurface-basics
+  group: basics
+  name: Metasurface fundamentals
+  name_kr: 메타표면 기초
+- id: metalens
+  group: applications
+  theme: Imaging and sensing
+  name: Metalenses
+  name_kr: 메타렌즈
+- id: comp-imaging
+  group: applications
+  theme: Imaging and sensing
+  name: Computational imaging
+  name_kr: 계산 이미징
+- id: lidar-3d
+  group: applications
+  theme: Imaging and sensing
+  name: LiDAR and 3D sensing
+  name_kr: 라이다와 3D 센싱
+- id: bio
+  group: applications
+  theme: Imaging and sensing
+  name: Bioimaging and biosensing
+  name_kr: 바이오 이미징과 센싱
+- id: holography
+  group: applications
+  theme: Light shaping and display
+  name: Holography and optical security
+  name_kr: 홀로그래피와 광학 보안
+- id: waveguides-ar
+  group: applications
+  theme: Light shaping and display
+  name: Waveguides and AR
+  name_kr: 도파로와 AR
+- id: structural-colour
+  group: applications
+  theme: Light shaping and display
+  name: Structural colour
+  name_kr: 구조색
+- id: shel
+  group: applications
+  theme: Spin, chirality and topology
+  name: Spin Hall effect of light and spin optics
+  name_kr: 빛의 스핀 홀 효과와 스핀 광학
+- id: chirality
+  group: applications
+  theme: Spin, chirality and topology
+  name: Chirality and chiro-optics
+  name_kr: 카이랄성과 카이로광학
+- id: oam
+  group: applications
+  theme: Spin, chirality and topology
+  name: Vortex beams and orbital angular momentum
+  name_kr: 와류 빔과 궤도 각운동량
+- id: active
+  group: applications
+  theme: Active, intelligent and integrated
+  name: Active and tunable metasurfaces
+  name_kr: 능동·가변 메타표면
+- id: meta-ai
+  group: applications
+  theme: Active, intelligent and integrated
+  name: Metaphotonics for AI
+  name_kr: AI를 위한 메타포토닉스
+- id: integrated
+  group: applications
+  theme: Active, intelligent and integrated
+  name: Integrated meta-optics
+  name_kr: 집적 메타광학
+- id: ris
+  group: applications
+  theme: Active, intelligent and integrated
+  name: Reconfigurable intelligent surfaces, 6G and THz
+  name_kr: 재구성 지능형 표면, 6G와 THz
+- id: cooling
+  group: applications
+  theme: Energy and thermal
+  name: Radiative cooling and thermal emission
+  name_kr: 복사 냉각과 열 방사
+- id: absorbers
+  group: applications
+  theme: Energy and thermal
+  name: Perfect absorbers
+  name_kr: 완전 흡수체
+- id: nonlinear
+  group: applications
+  theme: Emerging
+  name: Nonlinear metasurfaces
+  name_kr: 비선형 메타표면
+- id: quantum
+  group: applications
+  theme: Emerging
+  name: Quantum metasurfaces
+  name_kr: 양자 메타표면
+- id: hyperbolic
+  group: applications
+  theme: Emerging
+  name: Hyperbolic metamaterials
+  name_kr: 쌍곡 메타물질
+- id: nonlocal
+  group: applications
+  theme: Emerging
+  name: Nonlocal metasurfaces and space plates
+  name_kr: 비국소 메타표면과 스페이스 플레이트
+- id: incoherent
+  group: applications
+  theme: Emerging
+  name: Incoherent light and LEDs
+  name_kr: 비결맞음 광원과 LED
+- id: cem
+  group: tools
+  name: Computational electromagnetics
+  name_kr: 전산 전자기학
+- id: ai
+  group: tools
+  name: AI for photonics
+  name_kr: 포토닉스를 위한 AI
+- id: nanofab
+  group: tools
+  name: Nanofabrication and characterisation
+  name_kr: 나노공정과 특성 평가
+
+# Korean names for the application themes
+themes:
+  Imaging and sensing: 이미징과 센싱
+  Light shaping and display: 빛 제어와 디스플레이
+  Spin, chirality and topology: 스핀, 카이랄성, 위상
+  Active, intelligent and integrated: 능동형, 지능형, 집적형
+  Energy and thermal: 에너지와 열
+  Emerging: 새로운 분야

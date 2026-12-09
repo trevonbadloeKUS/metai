@@ -1,0 +1,99 @@
+---
+title: Blog
+nav:
+  order: 5.5
+  ko: 블로그
+  tooltip: Notes on light, nanophotonics and metasurfaces
+---
+
+{% include blog-posts.html %}
+{% include page-title.html
+  title="Blog"
+  title_ko="블로그"
+  text="Notes on light, nanophotonics, and metasurfaces, for our students and anyone curious about the field."
+  text_ko="연구실 학생들과 이 분야가 궁금한 모든 분을 위한 빛, 나노포토닉스, 메타표면 이야기"
+%}
+
+{% assign latest = blog_posts | sort: "date" | reverse %}
+{% include blog-topic-vars.html %}
+{% assign sims = latest | where_exp: "p", "p.try_it" %}
+{% assign glossary_n = 0 %}
+{% for p in blog_posts %}{% assign glossary_n = glossary_n | plus: p.glossary.size %}{% endfor %}
+
+{% if latest.size == 0 %}
+<p class="blog-empty"><span class="en">The first posts are on their way.</span><span class="ko" lang="ko">첫 글을 준비하고 있습니다.</span></p>
+{% else %}
+
+<div class="blog-main">
+<div class="blog-feed">
+
+{% comment %} filter buttons: only sections that have posts {% endcomment %}
+{% assign used_sections = "" | split: "" %}
+{% for s in site.data.blog.sections %}
+{% assign sn = blog_posts | where: "section", s.id | size %}
+{% if sn > 0 %}{% assign used_sections = used_sections | push: s %}{% endif %}
+{% endfor %}
+{% if used_sections.size > 1 %}
+<div class="blog-chips" role="group" aria-label="Filter by section">
+<button type="button" class="blog-chip active" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="ko" lang="ko">전체</span></button>
+{% for s in used_sections %}
+<button type="button" class="blog-chip" data-filter="{{ s.id }}" aria-pressed="false"><span class="en">{{ s.name }}</span><span class="ko" lang="ko">{{ s.name_kr }}</span></button>
+{% endfor %}
+</div>
+{% endif %}
+
+{% comment %} timeline, newest first, grouped by month {% endcomment %}
+<div class="blog-timeline">
+{% assign months = latest | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+{% for m in months %}
+{% assign mdate = m.items.first.date %}
+<div class="blog-tl-month">
+<h2 class="blog-tl-label"><span class="en">{{ mdate | date: "%B %Y" }}</span><span class="ko" lang="ko">{{ mdate | date: "%Y년 %-m월" }}</span></h2>
+{% for p in m.items %}
+<div class="blog-tl-item" data-section="{{ p.section }}">
+<span class="blog-tl-date"><span class="en">{{ p.date | date: "%-d %b" }}</span><span class="ko" lang="ko">{{ p.date | date: "%-m월 %-d일" }}</span></span>
+{% include blog-card.html post=p %}
+</div>
+{% endfor %}
+</div>
+{% endfor %}
+</div>
+<p class="blog-empty" hidden><span class="en">No posts here yet.</span><span class="ko" lang="ko">아직 글이 없습니다.</span></p>
+</div>
+
+<aside class="blog-aside">
+{% if blog_topics_used.size > 0 %}
+<div class="blog-panel">
+<h3><span class="en">Topics</span><span class="ko" lang="ko">주제</span></h3>
+<ul class="blog-section-links">
+{% for t in blog_topics_used %}
+{% assign tn = blog_posts | where: "topic", t.id | size %}
+<li><a href="{{ '/blog/topics/' | relative_url }}#{{ t.id }}"><span class="en">{{ t.name }}</span><span class="ko" lang="ko">{{ t.name_kr }}</span></a><span class="blog-count">{{ tn }}</span></li>
+{% endfor %}
+</ul>
+<a class="blog-panel-link" href="{{ '/blog/topics/' | relative_url }}"><span class="en">All topics</span><span class="ko" lang="ko">전체 주제</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+{% endif %}
+
+{% if glossary_n > 0 %}
+<div class="blog-panel">
+<h3><span class="en">Glossary</span><span class="ko" lang="ko">용어집</span></h3>
+<p><span class="en">Terms from every post, in English and Korean, with a plain explanation.</span><span class="ko" lang="ko">모든 글에 나온 용어의 영어·한국어 표기와 쉬운 설명</span></p>
+<label for="blog-glossary-search"><span class="en">Look up a term</span><span class="ko" lang="ko">용어 찾기</span></label>
+<input id="blog-glossary-search" type="search" placeholder="phase, 위상, metasurface…" autocomplete="off">
+<ul class="blog-glossary-results" aria-live="polite"></ul>
+<script type="application/json" id="blog-glossary-data">[{% assign first = true %}{% for p in blog_posts %}{% for g in p.glossary %}{% unless first %},{% endunless %}{% assign first = false %}{"en":{{ g.en | jsonify }},"kr":{{ g.kr | jsonify }},"plain":{{ g.plain | jsonify }},"url":{{ p.url | relative_url | append: '#glossary' | jsonify }},"post":{{ p.title | jsonify }}}{% endfor %}{% endfor %}]</script>
+</div>
+{% endif %}
+
+{% if sims.size > 0 %}
+<div class="blog-panel">
+<h3><span class="en">Try it yourself</span><span class="ko" lang="ko">직접 해보기</span></h3>
+<ul class="blog-sims">
+{% for p in sims %}<li><a href="{{ p.url | relative_url }}"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> {% if p.title_kr %}<span class="en">{{ p.title }}</span><span class="ko" lang="ko">{{ p.title_kr }}</span>{% else %}{{ p.title }}{% endif %}</a></li>{% endfor %}
+</ul>
+</div>
+{% endif %}
+</aside>
+</div>
+{% endif %}

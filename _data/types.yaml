@@ -45,6 +45,7 @@ link:
 website:
   icon: fa-solid fa-globe
   text: Website
+  text_ko: 웹사이트
   tooltip: Website
 
 external:
@@ -55,23 +56,27 @@ external:
 home-page:
   icon: fa-solid fa-house-user
   text: Home Page
+  text_ko: 홈페이지
   tooltip: Home page
 
 email:
   icon: fa-solid fa-envelope
   text: Email
+  text_ko: 이메일
   tooltip: Email
   link: mailto:$VALUE
 
 phone:
   icon: fa-solid fa-phone
   text: Phone Number
+  text_ko: 전화번호
   tooltip: Phone number
   link: tel:$VALUE
 
 address:
   icon: fa-solid fa-map-location-dot
   text: Address
+  text_ko: 주소
   tooltip: Address
 
 search:
@@ -141,7 +146,7 @@ help:
 
 info:
   icon: fa-solid fa-circle-info
-  color: "#872535"
+  color: "#8c001a"
 
 success:
   icon: fa-solid fa-circle-check

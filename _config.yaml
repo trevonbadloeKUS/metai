@@ -2,8 +2,10 @@
 title: MetAI Lab
 subtitle: Metaphotonics and AI Convergence Lab
 description: Metamaterials and AI research at Korea University Sejong Campus
-header: images/wave_footer_image.jpeg
-footer: images/wave_footer_image.jpeg
+header-dark: auto  # follow the visitor's light/dark mode (new logo needs a light header)
+logo-text: false   # the logo lockup already includes "MetAI Lab" and the tagline
+journal-year: 26   # uses _data/journal_details_26.yaml; for 2027 add journal_details_27.yaml and change this to 27
+footer-dark: auto  # footer follows the visitor's light/dark mode
 proofer: false
 
 # site social media and other links
@@ -34,6 +36,11 @@ defaults:
       type: "posts"
     values:
       layout: post
+  # markdown files in /_blog
+  - scope:
+      type: "blog"
+    values:
+      layout: blog-post
 
 collections:
   # generate page for each team member
@@ -42,6 +49,11 @@ collections:
   # generate page for each post
   posts:
     output: true
+  # blog: study notes, deep dives, perspectives, industry briefs, classic papers
+  # posts in subfolders, e.g. _blog/topics/2027-01-05-light-as-a-wave.md
+  blog:
+    output: true
+    permalink: /blog/:path/
 
 # jekyll plugins
 plugins:

@@ -42,6 +42,9 @@
   publisher: ACS Photonics
   date: '2026-08-04'
   link: https://doi.org/hcj9d2
+  volume: '13'
+  issue: '16'
+  page: "4683\u20134695"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -101,6 +104,9 @@
   publisher: ACS Applied Materials &amp; Interfaces
   date: '2026-04-12'
   link: https://doi.org/hbx8f4
+  volume: '18'
+  issue: '15'
+  page: "21363\u201321423"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -123,6 +129,8 @@
   publisher: Nanophotonics
   date: '2026-04-16'
   link: https://doi.org/hbx8f5
+  volume: '15'
+  issue: '8'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -161,6 +169,9 @@
   publisher: Opto-Electronic Advances
   date: '2026-04-01'
   link: https://doi.org/hbvgp2
+  volume: '9'
+  issue: '4'
+  page: '250263'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -210,6 +221,9 @@
   publisher: 'Light: Advanced Manufacturing'
   date: '2026-04-01'
   link: https://doi.org/hbvgp3
+  volume: '7'
+  issue: '3'
+  page: '857'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -243,8 +257,12 @@
   date: '2026-01-01'
   link: https://doi.org/hctr5k
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
+  type: research
+  tags:
+  - computational spectroscopy
+  - optical sensing
 - id: doi:10.29026/OES.2026.260044
   title: Electrically switchable bright-field and interference-synthesized edge-enhanced
     imaging with a polarization-multiplexed metalens
@@ -273,9 +291,18 @@
   publisher: Opto-Electronic Science
   date: '2026-01-01'
   link: https://doi.org/hcp3sq
+  volume: '5'
+  issue: '9'
+  page: '260044'
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
+  type: research
+  tags:
+  - metalens
+  - edge detection
+  - imaging
+  - active photonics
 - id: doi:10.29026/OEA.2026.250216
   title: Millisecond-level electrically switchable metalens for adaptive rotational
     depth mapping and diffraction-limited imaging
@@ -295,6 +322,9 @@
   publisher: Opto-Electronic Advances
   date: '2026-02-12'
   link: https://doi.org/hbswc3
+  volume: '9'
+  issue: '2'
+  page: '250216'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -336,9 +366,17 @@
   publisher: Opto-Electronic Advances
   date: '2026-01-01'
   link: https://doi.org/hcp3sr
+  volume: '9'
+  issue: '7'
+  page: '250306'
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
+  type: research
+  tags:
+  - metalens
+  - edge detection
+  - imaging
 - id: doi:10.1002/lpor.202500581
   title: Topological Vortex Transition Induced by Spin Hall Effect of Light for Tunable
     Humidity Sensing and Imaging
@@ -357,6 +395,8 @@
   publisher: Laser &amp; Photonics Reviews
   date: '2025-06-19'
   link: https://doi.org/g9tdgk
+  volume: '19'
+  issue: '21'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -381,6 +421,9 @@
   publisher: ACS Applied Materials &amp; Interfaces
   date: '2025-05-30'
   link: https://doi.org/g9qjj9
+  volume: '17'
+  issue: '23'
+  page: "33259\u201333270"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -410,6 +453,9 @@
   publisher: Nano Letters
   date: '2025-06-02'
   link: https://doi.org/g9qjkb
+  volume: '25'
+  issue: '23'
+  page: "9394\u20139401"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -439,6 +485,9 @@
   publisher: ACS Applied Materials &amp; Interfaces
   date: '2025-01-03'
   link: https://doi.org/g847qq
+  volume: '17'
+  issue: '2'
+  page: "3749\u20133756"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -467,6 +516,8 @@
   publisher: Advanced Optical Materials
   date: '2025-05-01'
   link: https://doi.org/g9qjkh
+  volume: '13'
+  issue: '15'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -495,6 +546,8 @@
   publisher: Advanced Optical Materials
   date: '2025-06-10'
   link: https://doi.org/g963hj
+  volume: '13'
+  issue: '22'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -521,6 +574,8 @@
   publisher: Advanced Science
   date: '2024-09-03'
   link: https://doi.org/gt9zh3
+  volume: '11'
+  issue: '39'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -658,9 +713,16 @@
   publisher: Opto-Electronic Advances
   date: '2024-01-01'
   link: https://doi.org/g8rx8p
+  volume: '7'
+  issue: '10'
+  page: '240085'
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
+  type: research
+  tags:
+  - metalens
+  - imaging
 - id: doi:10.1007/s40684-023-00580-x
   title: "Cost-Effective and Environmentally\_Friendly Mass Manufacturing of Optical\
     \ Metasurfaces Towards Practical Applications and Commercialization"
@@ -674,6 +736,9 @@
     Technology
   date: '2023-11-28'
   link: https://doi.org/gt6673
+  volume: '11'
+  issue: '2'
+  page: "685\u2013706"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -690,11 +755,15 @@
   publisher: Nanophotonics
   date: '2024-03-03'
   link: https://doi.org/gt6674
+  volume: '13'
+  issue: '7'
+  page: "965\u2013969"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://www.degruyter.com/document/cover/journal_key/NANOPH/product_pages
-  tags: editorial
+  tags:
+  - editorial
   type: editorial
 - id: doi:10.1038/s41378-023-00609-w
   title: Hydrogels for active photonics
@@ -710,6 +779,8 @@
   publisher: Microsystems &amp; Nanoengineering
   date: '2024-01-01'
   link: https://doi.org/gtdv3p
+  volume: '10'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -720,8 +791,8 @@
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41378-023-00609-w/MediaObjects/41378_2023_609_Fig4_HTML.png
   tags:
   - review
-  - hydrogels
-  - active-devices
+  - hydrogel
+  - active photonics
   type: review
 - id: doi:10.1016/j.solmat.2024.112848
   title: Inverse design of colored daytime radiative coolers using deep neural networks
@@ -734,6 +805,8 @@
   publisher: Solar Energy Materials and Solar Cells
   date: '2024-07-01'
   link: https://doi.org/gt6675
+  volume: '271'
+  page: '112848'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -766,6 +839,9 @@
   publisher: Optics Express
   date: '2024-04-29'
   link: https://doi.org/gt6676
+  volume: '32'
+  issue: '10'
+  page: '17560'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -796,7 +872,7 @@
   file: sources_fixed.yaml
   image: https://pubs.acs.org/cms/10.1021/acsphotonics.4c01058/asset/images/large/ph4c01058_0004.jpeg
   tags:
-  - edge-detection
+  - edge detection
   - SHEL
   - optical image processing
   type: research
@@ -821,6 +897,9 @@
   publisher: Nano Letters
   date: '2024-01-02'
   link: https://doi.org/gt6677
+  volume: '24'
+  issue: '2'
+  page: "708\u2013714"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -843,6 +922,8 @@
   publisher: Microsystems &amp; Nanoengineering
   date: '2024-04-22'
   link: https://doi.org/gt6678
+  volume: '10'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -873,6 +954,7 @@
   publisher: Integrated Nanophotonics
   date: '2023-06-02'
   link: https://doi.org/gt668b
+  page: "313\u2013357"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -898,6 +980,8 @@
   publisher: eLight
   date: '2023-08-07'
   link: https://doi.org/gtn7s4
+  volume: '3'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -925,13 +1009,16 @@
   publisher: ACS Nano
   date: '2023-07-25'
   link: https://doi.org/gs27hp
+  volume: '17'
+  issue: '15'
+  page: "14678\u201314685"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://pubs.acs.org/cms/10.1021/acsnano.3c02471/asset/images/medium/nn3c02471_0006.gif
   tags:
   - metalens
-  - liquid crystals
+  - liquid crystal
   - bioimaging
   - OAM
   type: research
@@ -947,6 +1034,8 @@
   publisher: 'Light: Science &amp; Applications'
   date: '2023-12-04'
   link: https://doi.org/gt6679
+  volume: '12'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -972,6 +1061,8 @@
   publisher: Advanced Science
   date: '2022-11-14'
   link: https://doi.org/gt668c
+  volume: '10'
+  issue: '2'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -995,6 +1086,8 @@
   publisher: Advanced Materials
   date: '2023-03-18'
   link: https://doi.org/gs7th8
+  volume: '35'
+  issue: '17'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1021,6 +1114,8 @@
   publisher: 'Light: Science &amp; Applications'
   date: '2023-03-08'
   link: https://doi.org/gsmssm
+  volume: '12'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1041,6 +1136,9 @@
   publisher: Optical Materials Express
   date: '2023-09-13'
   link: https://doi.org/gt668f
+  volume: '13'
+  issue: '10'
+  page: '2787'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1058,6 +1156,9 @@
   publisher: Nano Letters
   date: '2023-07-21'
   link: https://doi.org/gt668g
+  volume: '23'
+  issue: '15'
+  page: "6958\u20136965"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1085,6 +1186,9 @@
   publisher: Nano Letters
   date: '2023-01-09'
   link: https://doi.org/grxpvt
+  volume: '23'
+  issue: '4'
+  page: "1195\u20131201"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1102,6 +1206,9 @@
   publisher: Advanced Photonics
   date: '2023-06-07'
   link: https://doi.org/gt668h
+  volume: '5'
+  issue: '3'
+  page: '030501'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1128,6 +1235,8 @@
   publisher: Advanced Optical Materials
   date: '2022-08-21'
   link: https://doi.org/gt668q
+  volume: '10'
+  issue: '22'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1146,6 +1255,9 @@
   publisher: Advanced Photonics
   date: '2022-12-21'
   link: https://doi.org/gsrvbp
+  volume: '4'
+  issue: '6'
+  page: '064002'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1167,6 +1279,9 @@
   publisher: Nanomaterials
   date: '2022-01-01'
   link: https://doi.org/gt668n
+  volume: '12'
+  issue: '1'
+  page: '153'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1186,6 +1301,9 @@
   publisher: Nanophotonics
   date: '2022-05-16'
   link: https://doi.org/gt668j
+  volume: '11'
+  issue: '17'
+  page: "4123\u20134133"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1209,6 +1327,9 @@
   publisher: Photonics Research
   date: '2022-11-30'
   link: https://doi.org/gtthkq
+  volume: '10'
+  issue: '12'
+  page: B30
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1233,13 +1354,15 @@
   publisher: eLight
   date: '2022-01-10'
   link: https://doi.org/gt668r
+  volume: '2'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs43593-021-00008-6/MediaObjects/43593_2021_8_Fig1_HTML.png?as=webp
   tags:
   - review
-  - hyperbolic metamaterials
+  - hyperbolic metamaterial
 - id: doi:10.1038/s41377-022-00806-8
   title: Liquid crystal-powered Mie resonators for electrically tunable photorealistic
     color gradients and dark blacks
@@ -1254,13 +1377,15 @@
   publisher: 'Light: Science &amp; Applications'
   date: '2022-04-29'
   link: https://doi.org/gts8q7
+  volume: '11'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41377-022-00806-8/MediaObjects/41377_2022_806_Fig3_HTML.png?as=webp
   tags:
   - structural colour
-  - liquid crystals
+  - liquid crystal
   - Mie resonator
   type: research
 - id: doi:10.1002/lpor.202200098
@@ -1284,6 +1409,8 @@
   publisher: Laser &amp; Photonics Reviews
   date: '2022-06-09'
   link: https://doi.org/gt668k
+  volume: '16'
+  issue: '8'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1308,6 +1435,8 @@
   publisher: Nature Communications
   date: '2022-10-10'
   link: https://doi.org/gq4trx
+  volume: '13'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1330,6 +1459,9 @@
   publisher: Nanoscale
   date: '2022-01-01'
   link: https://doi.org/gtdtfw
+  volume: '14'
+  issue: '12'
+  page: "4380\u20134410"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1353,6 +1485,9 @@
   publisher: ACS Applied Materials &amp; Interfaces
   date: '2022-01-03'
   link: https://doi.org/gt668s
+  volume: '14'
+  issue: '1'
+  page: "1404\u20131412"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1382,6 +1517,9 @@
   publisher: Nanoscale
   date: '2022-01-01'
   link: https://doi.org/gr4xn8
+  volume: '14'
+  issue: '17'
+  page: "6425\u20136436"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1409,6 +1547,8 @@
   publisher: Advanced Optical Materials
   date: '2022-05-01'
   link: https://doi.org/gt668t
+  volume: '10'
+  issue: '13'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1434,6 +1574,9 @@
   publisher: ACS Nano
   date: '2022-02-19'
   link: https://doi.org/gp8nzm
+  volume: '16'
+  issue: '3'
+  page: "3546\u20133553"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1441,7 +1584,7 @@
   tags:
   - dual mode
   - metahologram
-  - uv metasurface
+  - UV metasurface
   type: research
 - id: doi:10.1021/acsami.2c09628
   title: Single-Step Fabricable Flexible Metadisplays for Sensitive Chemical/Biomedical
@@ -1465,6 +1608,9 @@
   publisher: ACS Applied Materials &amp; Interfaces
   date: '2022-07-01'
   link: https://doi.org/gqm8hq
+  volume: '14'
+  issue: '27'
+  page: "31194\u201331202"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1490,6 +1636,8 @@
   publisher: Microsystems &amp; Nanoengineering
   date: '2022-07-04'
   link: https://doi.org/gt668m
+  volume: '8'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1521,6 +1669,9 @@
   publisher: Nano Letters
   date: '2022-05-27'
   link: https://doi.org/gt668v
+  volume: '22'
+  issue: '12'
+  page: "4702\u20134711"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1528,7 +1679,7 @@
   tags:
   - 3D printing
   - biosensing
-  - photoluminscence
+  - photoluminescence
   type: research
 - id: doi:10.1039/d1nr05805c
   title: Three-dimensional artificial chirality towards low-cost and ultra-sensitive
@@ -1543,6 +1694,9 @@
   publisher: Nanoscale
   date: '2022-01-01'
   link: https://doi.org/gt6685
+  volume: '14'
+  issue: '10'
+  page: "3720\u20133730"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1563,6 +1717,9 @@
   publisher: Advanced Photonics
   date: '2022-03-07'
   link: https://doi.org/gr49ng
+  volume: '4'
+  issue: '2'
+  page: '024001'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1588,6 +1745,8 @@
   publisher: Nature Communications
   date: '2022-10-21'
   link: https://doi.org/grjktj
+  volume: '13'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1614,6 +1773,8 @@
   publisher: Journal of Applied Physics
   date: '2022-03-04'
   link: https://doi.org/gsrkd9
+  volume: '131'
+  issue: '9'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1638,6 +1799,8 @@
   publisher: IEEE Journal of Selected Topics in Quantum Electronics
   date: '2021-09-01'
   link: https://doi.org/gt668x
+  volume: '27'
+  issue: '5'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1660,6 +1823,9 @@
   publisher: Sensors
   date: '2021-06-26'
   link: https://doi.org/grtdk9
+  volume: '21'
+  issue: '13'
+  page: '4381'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1683,6 +1849,8 @@
   publisher: Advanced Optical Materials
   date: '2021-06-14'
   link: https://doi.org/gt6682
+  volume: '9'
+  issue: '19'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1704,6 +1872,8 @@
   publisher: Advanced Science
   date: '2021-09-05'
   link: https://doi.org/gph54j
+  volume: '8'
+  issue: '21'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1727,6 +1897,9 @@
   publisher: InfoMat
   date: '2021-05-05'
   link: https://doi.org/gt6683
+  volume: '3'
+  issue: '7'
+  page: "739\u2013754"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1753,6 +1926,9 @@
   publisher: Photonics Research
   date: '2021-08-11'
   link: https://doi.org/gm8pf8
+  volume: '9'
+  issue: '9'
+  page: '1667'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1777,6 +1953,8 @@
   publisher: Science Advances
   date: '2021-04-09'
   link: https://doi.org/gjpkhf
+  volume: '7'
+  issue: '15'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1797,6 +1975,9 @@
   publisher: Optical Materials Express
   date: '2021-06-02'
   link: https://doi.org/gj6h9w
+  volume: '11'
+  issue: '7'
+  page: '1863'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1821,6 +2002,9 @@
   publisher: Chemical Reviews
   date: '2021-09-07'
   link: https://doi.org/gmx44v
+  volume: '121'
+  issue: '21'
+  page: "13013\u201313050"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1842,6 +2026,9 @@
   publisher: Frontiers of Optoelectronics
   date: '2021-04-13'
   link: https://doi.org/gr9cf5
+  volume: '14'
+  issue: '2'
+  page: "229\u2013251"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1867,6 +2054,9 @@
   publisher: Nature Nanotechnology
   date: '2021-05-01'
   link: https://doi.org/gjwmgd
+  volume: '16'
+  issue: '5'
+  page: "508\u2013524"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1890,6 +2080,9 @@
   publisher: Nanophotonics
   date: '2020-11-26'
   link: https://doi.org/gkzpnd
+  volume: '10'
+  issue: '2'
+  page: "919\u2013926"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1913,6 +2106,9 @@
   publisher: ACS Applied Materials &amp; Interfaces
   date: '2021-05-28'
   link: https://doi.org/gqrbkz
+  volume: '13'
+  issue: '22'
+  page: "26299\u201326307"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1942,6 +2138,8 @@
   publisher: Microsystems &amp; Nanoengineering
   date: '2021-03-03'
   link: https://doi.org/gqf5bk
+  volume: '7'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1964,6 +2162,8 @@
   publisher: Nature Communications
   date: '2021-06-14'
   link: https://doi.org/gsxkf2
+  volume: '12'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1990,14 +2190,15 @@
   publisher: Topics in Applied Physics
   date: '2021-01-01'
   link: https://doi.org/gt6684
+  page: "241\u2013263"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   tags:
   - review
-  - charality
+  - chirality
   - 3D structures
-  type: review
+  type: book chapter
   image: https://media.springernature.com/w120/springer-static/cover-hires/book/978-3-030-62844-4?as=webp
 - id: doi:10.1002/adma.202005893
   title: "Revealing Structural Disorder in Hydrogenated Amorphous Silicon for a Low\u2010\
@@ -2013,6 +2214,8 @@
   publisher: Advanced Materials
   date: '2021-01-29'
   link: https://doi.org/gkzpmz
+  volume: '33'
+  issue: '9'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2036,6 +2239,8 @@
   publisher: Nano Energy
   date: '2021-01-01'
   link: https://doi.org/gqgccv
+  volume: '79'
+  page: '105426'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2053,6 +2258,8 @@
   publisher: Advanced Photonics Research
   date: '2021-07-16'
   link: https://doi.org/gmx5s3
+  volume: '2'
+  issue: '9'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2070,6 +2277,8 @@
   publisher: 'Light: Science &amp; Applications'
   date: '2021-07-14'
   link: https://doi.org/gt668z
+  volume: '10'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2087,13 +2296,16 @@
   publisher: ChemNanoMat
   date: '2021-04-29'
   link: https://doi.org/gt6686
+  volume: '7'
+  issue: '7'
+  page: "713\u2013727"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://pub.mdpi-res.com/photonics/photonics-08-00057/article_deploy/html/images/photonics-08-00057-g006.png?1613966440
   tags:
   - review
-  - vo2
+  - VO2
   - active photonics
   type: review
 - id: doi:10.1039/c9cp05621a
@@ -2106,9 +2318,17 @@
   publisher: Physical Chemistry Chemical Physics
   date: '2020-01-01'
   link: https://doi.org/ghtkfw
+  volume: '22'
+  issue: '4'
+  page: "2337\u20132342"
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
+  type: research
+  tags:
+  - absorber
+  - reinforcement learning
+  - inverse design
 - id: doi:10.1002/adts.202000138
   title: Critical Layer Thickness Analysis of Vertically Stacked Hyperbolic Metamaterials
     for Effective Negative Refraction Generation
@@ -2121,6 +2341,8 @@
   publisher: Advanced Theory and Simulations
   date: '2020-09-16'
   link: https://doi.org/gt6688
+  volume: '3'
+  issue: '11'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2140,6 +2362,8 @@
   publisher: Nano Convergence
   date: '2020-08-03'
   link: https://doi.org/ghtz5d
+  volume: '7'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2160,6 +2384,9 @@
   publisher: Nanophotonics
   date: '2020-02-17'
   link: https://doi.org/ghswgn
+  volume: '9'
+  issue: '5'
+  page: "1041\u20131057"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2184,6 +2411,8 @@
   publisher: 'Light: Science &amp; Applications'
   date: '2020-09-02'
   link: https://doi.org/gmcjhn
+  volume: '9'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2206,6 +2435,8 @@
   publisher: Microelectronic Engineering
   date: '2020-02-01'
   link: https://doi.org/gr9pdg
+  volume: '220'
+  page: '111146'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2226,12 +2457,15 @@
   publisher: Journal of Optics
   date: '2020-10-14'
   link: https://doi.org/gt6687
+  volume: '22'
+  issue: '11'
+  page: '114002'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://content.cld.iop.org/journals/2040-8986/22/11/114002/revision3/joptabbc55f5_hr.jpg
   tags:
-  - vo2
+  - VO2
   - active photonics
   - absorber
   - flexible
@@ -2252,6 +2486,9 @@
   publisher: Nanoscale
   date: '2020-01-01'
   link: https://doi.org/gkzpnc
+  volume: '12'
+  issue: '41'
+  page: "21392\u201321400"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2272,6 +2509,9 @@
   publisher: Nanoscale Advances
   date: '2020-01-01'
   link: https://doi.org/gpf7zg
+  volume: '2'
+  issue: '2'
+  page: "605\u2013625"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2290,12 +2530,14 @@
   publisher: Scientific Reports
   date: '2020-03-11'
   link: https://doi.org/gt6689
+  volume: '10'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-020-59729-2/MediaObjects/41598_2020_59729_Fig1_HTML.png?as=webp
   tags:
-  - vo2
+  - VO2
   - active photonics
   - absorber
   type: research
@@ -2311,6 +2553,9 @@
   publisher: Sensors
   date: '2020-07-23'
   link: https://doi.org/gn6dbb
+  volume: '20'
+  issue: '15'
+  page: '4108'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2332,6 +2577,9 @@
   publisher: ACS Nano
   date: '2020-10-22'
   link: https://doi.org/ghhmtx
+  volume: '14'
+  issue: '11'
+  page: "15317\u201315326"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2356,6 +2604,9 @@
   publisher: Photonics Research
   date: '2020-08-05'
   link: https://doi.org/gkzpm3
+  volume: '8'
+  issue: '9'
+  page: '1409'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2381,6 +2632,8 @@
   publisher: Laser &amp; Photonics Reviews
   date: '2019-04-08'
   link: https://doi.org/gkzpnx
+  volume: '13'
+  issue: '5'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2403,6 +2656,9 @@
   publisher: Optical Materials Express
   date: '2019-07-08'
   link: https://doi.org/gk48pv
+  volume: '9'
+  issue: '8'
+  page: '3248'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2421,6 +2677,9 @@
   publisher: Energies
   date: '2018-12-28'
   link: https://doi.org/gmdkgm
+  volume: '12'
+  issue: '1'
+  page: '89'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2439,6 +2698,9 @@
   publisher: Optics Express
   date: '2019-02-18'
   link: https://doi.org/ggwbf8
+  volume: '27'
+  issue: '4'
+  page: '5874'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2460,6 +2722,9 @@
   publisher: Applied Spectroscopy Reviews
   date: '2018-06-22'
   link: https://doi.org/gt669b
+  volume: '54'
+  issue: '2'
+  page: "142\u2013175"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2485,6 +2750,8 @@
   publisher: Scientific Reports
   date: '2018-07-13'
   link: https://doi.org/gdthtb
+  volume: '8'
+  issue: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2512,6 +2779,9 @@
   publisher: ACS Photonics
   date: '2017-12-12'
   link: https://doi.org/gdzx26
+  volume: '5'
+  issue: '7'
+  page: "2549\u20132554"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2530,11 +2800,13 @@
   publisher: Journal of Nanomaterials
   date: '2017-01-01'
   link: https://doi.org/gcj44d
+  volume: '2017'
+  page: "1\u201318"
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://onlinelibrary.wiley.com/cms/asset/6a039a42-0bc7-4b7b-a3e5-e56e7d4e1e53/jona2361042-fig-0006-m.jpg
   tags:
   - review
-  - absorbers
+  - absorber
   type: review

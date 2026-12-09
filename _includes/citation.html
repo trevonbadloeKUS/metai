@@ -19,9 +19,13 @@
         aria-label="{{ citation.title | default: "citation link" }}"
       >
         <img
-          src="{{ citation.image | relative_url }}"
+          {% assign thumb = site.data.paper_thumbs[citation.id] %}
+          src="{{ thumb | default: citation.image | relative_url }}"
           alt="{{ citation.title | default: "citation image" }}"
           loading="lazy"
+          referrerpolicy="no-referrer"
+          data-fallback-label="{{ citation.publisher | replace: "&amp;", "&" | escape }}"
+          data-fallback-year="{{ citation.date | date: "%Y" }}"
           {% include fallback.html %}
         >
       </a>
@@ -40,62 +44,21 @@
         {{ citation.title | default: "[no title info]" }}
       </a>
 
-      {% assign authors = citation.authors %}
-
-      {% assign lab_members = site.team | where_exp: "m", "m.pub_name" %}
-      {% assign lab_pub_names = lab_members | map: "pub_name" %}
-
-      <div class="citation-authors">
-        {% for author in authors %}
-          {% assign formatted_author = author %}
-          {% assign clean_author = author | replace: "*", "" | replace: "+", "" | strip %}
-
-          {%- if author contains "Trevon" -%}
-            {% assign formatted_author = '<strong>' | append: formatted_author | append: '</strong>' %}
-          {%- elsif lab_pub_names contains clean_author -%}
-            {% assign formatted_author = '<span class="citation-author-student">' | append: formatted_author | append: '</span>' %}
-          {%- endif -%}
-
-          {{ formatted_author }}{% if forloop.last == false %}, {% endif %}
-        {% endfor %}
+      <div class="citation-authors author-list-wrap">
+        {% include author-list.html authors=citation.authors %}
       </div>
 
-      <div class="citation-details">
-        
-        <span class="citation-publisher">
-          {{- citation.publisher | default: "[no publisher info]" -}}
-        </span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">
-          {{- citation.date | default: "[no date info]" | date: "%d %b %Y" -}}
-        </span>
-        &nbsp;·&nbsp;
-        <span class="citation-id">
-          {{- citation.id | default: "[no id info]" -}}
-        </span>
+      {% include cite-line.html c=citation %}
+      <div class="citation-details" data-doi="{{ citation.id }}">
+        <span class="citation-line">{{ cite_line }}</span>
+        <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation" data-tooltip="Copy">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        </button>
+
       </div>
 
-      {% if citation.type != "book chapter" %}
-        {% assign journal_key = citation.publisher %}
-        {% assign journal_data = site.data.journal_details_26 | where: "Journal", journal_key | first %}
-
-        {% if journal_data %}
-
-           <div class="journal-details">
-             <span class="journal-IF">
-             <strong>[IF: {{ journal_data.IF }}]</strong>
-              </span>
-
-            {% if journal_data.etc != '' %}
-             &nbsp;·&nbsp;
-             <span class="journal-JCR">
-             (JCR: {{ journal_data.etc }} in {{ journal_data['JCR Category'] }})
-               </span>
-            {% endif %}
-          </div>
-
-        {% endif %}
-      {% endif %}
+      {% include pub-badges.html c=citation %}
+      {% include press-links.html c=citation %}
 
       {% if include.style == "rich" %}
         {% if citation.highlight %}
@@ -128,13 +91,6 @@
           {% include tags.html tags=citation.tags repo=citation.repo %}
         {% endif %}
 
-        {% if citation.news %}
-          <div class="citation-news">
-            {% for article in citation.news %}
-              [<a href="{{ article.link }}">{{ article.name }}</a>]{% if forloop.last == false %} {% endif %}
-            {% endfor %}
-          </div>
-        {% endif %}
       {% endif %}
     </div> <!-- Closing for .citation-text -->
   </div> <!-- Closing for .citation -->

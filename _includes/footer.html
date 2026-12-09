@@ -1,53 +1,65 @@
+{% include blog-posts.html %}
 {% assign image = page.footer | default: site.footer | relative_url %}
 {% assign dark = page.footer-dark | is_nil: site.footer-dark | is_nil: true %}
 
 <footer
-  class="background"
-  style="--image: url('{{ image }}')"
+  class="background site-footer"
+  {% if page.footer or site.footer %}style="--image: url('{{ image }}')"{% endif %}
   {% if dark == true or dark == false %}
     data-dark="{{ dark }}"
   {% endif %}
   data-size="wide"
 >
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="{{ "/" | relative_url }}" class="footer-logo" aria-label="MetAI Lab home">
+        {% include footer-logo.svg %}
+      </a>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <a href="https://sejong.korea.ac.kr/mbshome/mbs/eng/index.do" class="footer-ku" target="_blank" rel="noopener noreferrer" aria-label="Korea University Sejong Campus">
+        <img class="footer-ku-light" src="{{ "images/korea_university_sejong_campus_logo2.png" | relative_url }}" alt="Korea University Sejong Campus" loading="lazy">
+        <img class="footer-ku-dark" src="{{ "images/korea_university_sejong_campus_logo.png" | relative_url }}" alt="" aria-hidden="true" loading="lazy">
+      </a>
+    </div>
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="footer-head">MetAI Lab</p>
+        <p class="en">Department of Electronics and Information Engineering<br>Korea University Sejong Campus</p>
+        <p class="en">2511 Sejong-ro, Sejong-si 30019, Republic of Korea</p>
+        <p class="ko" lang="ko">고려대학교 세종캠퍼스 전자및정보공학과</p>
+        <p class="ko" lang="ko">(30019) 세종특별자치시 세종로 2511 과학기술1관 301호</p>
+      </div>
 
-<!-- Include the SwiperJS Script -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="{{ '/js/carousel.js' | relative_url }}"></script>
+      <div class="footer-col">
+        <p class="footer-head"><span class="en">Contact</span><span class="ko" lang="ko">연락처</span></p>
+        <p><a href="mailto:trevon@korea.ac.kr"><i class="fa-solid fa-envelope" aria-hidden="true"></i> trevon@korea.ac.kr</a></p>
+        <p><a href="tel:+82448601424"><i class="fa-solid fa-phone" aria-hidden="true"></i> +82-44-860-1424</a></p>
+        <p><a href="{{ site.data.types.google-scholar.link }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a></p>
+      </div>
 
+      <div class="footer-col">
+        <p class="footer-head"><span class="en">Explore</span><span class="ko" lang="ko">바로가기</span></p>
+        <p class="footer-links">
+          <a href="{{ "/research/" | relative_url }}"><span class="en">Research</span><span class="ko" lang="ko">연구</span></a>
+          <a href="{{ "/publications/" | relative_url }}"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></a>
+          <a href="{{ "/team/" | relative_url }}"><span class="en">Team</span><span class="ko" lang="ko">연구진</span></a>
+          <a href="{{ "/news/" | relative_url }}"><span class="en">News</span><span class="ko" lang="ko">소식</span></a>
+          {% if blog_posts.size > 0 %}<a href="{{ "/blog/" | relative_url }}"><span class="en">Blog</span><span class="ko" lang="ko">블로그</span></a>{% endif %}
+          <a href="{{ "/joinus/" | relative_url }}"><span class="en">Join us</span><span class="ko" lang="ko">학생 모집</span></a>
+        </p>
+      </div>
+    </div>
 
-<input
-type="checkbox"
-class="dark-toggle"
-data-tooltip="Dark mode"
-aria-label="toggle dark mode"
-oninput="onDarkToggleChange(event)"
->
-
-
-<!--
-<div>
-  {% for link in site.links %}
-    {% assign key = link[0] %}
-    {% assign value = link[1] %}
-    {% include button.html type=key text="" link=value style="bare" %}
-  {% endfor %}
-</div>
--->
-
-<div>
-  {%
-    include figure.html
-    image= "images/korea_university_sejong_campus_logo.png"
-    link="https://sejong.korea.ac.kr/mbshome/mbs/eng/index.do"
-    width="300px"
-  %}
-    MetAI Lab |
-    Department of Electronics and Information Engineering |
-    trevon@korea.ac.kr  <br />
-
-    [30019] Korea University Sejong Campus 2511 Sejong-ro, Sejong-si, Republic of Korea 
-</div>
-
+    <div class="footer-bottom">
+      <span>© {{ site.time | date: "%Y" }} MetAI Lab, Korea University Sejong Campus</span>
+      <input
+        type="checkbox"
+        class="dark-toggle"
+        data-tooltip="Dark mode"
+        aria-label="toggle dark mode"
+        oninput="onDarkToggleChange(event)"
+      >
+    </div>
+  </div>
 </footer>

@@ -1,9 +1,13 @@
 ---
 title: Talks
 nav:
+  ko: 발표
   order: 6
   tooltip: List of invited talks and presentations
 ---
+
+{% include page-title.html title="Talks" title_ko="학술 발표" text="Invited talks, seminars, and conference presentations." text_ko="초청 강연, 세미나, 학회 발표" %}
+
 
 {% include section.html %}
 
@@ -58,7 +62,7 @@ locations.forEach(function(location) {
         if (location.etc) { popupContent += "<br><i>" + location.etc + "</i>"; }
 
         if (isStudent) {
-            popupContent += "<br><strong style='color: #872535;'>Presenter: " + location.presenter + "</strong>";
+            popupContent += "<br><strong style='color: #8c001a;'>Presenter: " + location.presenter + "</strong>";
         }
 
         marker.bindPopup(popupContent);
@@ -80,7 +84,7 @@ locations.forEach(function(location) {
 <!-- =========================================
      SECTION 1: PI TALKS
      ========================================= -->
-<div class="bio-heading">Talks & Seminars</div>
+<div class="bio-heading"><span class="en">Talks &amp; Seminars</span><span class="ko" lang="ko">초청 강연 및 세미나</span></div>
 
 <!-- 1. Group by Year -->
 {% assign pi_talks_by_year = pi_talks | group_by_exp: "item", "item.date | date: '%Y'" %}
@@ -95,7 +99,7 @@ locations.forEach(function(location) {
   <!-- 3. Start Ordered List with 'reversed' and calculated 'start' index -->
   <ol reversed start="{{ current_count }}">
     {% for talk in year_group.items %}
-      {% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter %}
+      {% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter type=talk.type %}
     {% endfor %}
   </ol>
 
@@ -109,7 +113,7 @@ locations.forEach(function(location) {
      ========================================= -->
 {% if student_talks.size > 0 %}
 {% include section.html %}
-<div class="bio-heading">Group Presentations</div>
+<div class="bio-heading"><span class="en">Group Presentations</span><span class="ko" lang="ko">연구실 학회 발표</span></div>
 
 {% assign student_talks_by_year = student_talks | group_by_exp: "item", "item.date | date: '%Y'" %}
 {% assign current_count = student_talks.size %}
@@ -119,7 +123,7 @@ locations.forEach(function(location) {
 
 <ol reversed start="{{ current_count }}">
 {% for talk in year_group.items %}
-{% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter %}
+{% include talks.html lookup=talk.id name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter type=talk.type %}
 {% endfor %}
 </ol>
 

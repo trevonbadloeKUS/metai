@@ -1,0 +1,42 @@
+# How tags are shown on the site. Tags are matched in lowercase with
+# hyphens for spaces (e.g. "invited talk" -> invited-talk).
+# Anything not listed here is shown with each word capitalised.
+invitedtalk: Invited Talk
+invited-talk: Invited Talk
+undergraduateresearcher: Undergraduate Researcher
+undergraduate-researcher: Undergraduate Researcher
+sessionchair: Session Chair
+researchexchange: Research Exchange
+mostdownloaded: Most Downloaded
+front-cover: Front Cover
+spie: SPIE
+osk: OSK
+kus: KUS
+kps: KPS
+lsa: LSA
+usa: USA
+uk: UK
+s-curt: S-CURT
+postech: POSTECH
+hongkong: Hong Kong
+opto-electronic-science: Opto-Electronic Science
+korea-university-sejong-campus: Korea University Sejong Campus
+new-member: New Member
+new-job: New Job
+exit-seminar: Exit Seminar
+summer-school: Summer School
+advanced-photonics: Advanced Photonics
+# paper keywords
+shel: SHEL
+oam: OAM
+vo2: VO2
+uv-metasurface: UV Metasurface
+mie-resonator: Mie Resonator
+mie-scattering: Mie Scattering
+gan: GaN
+igzo: IGZO
+sers: SERS
+3d-imaging: 3D Imaging
+3d-printing: 3D Printing
+3d-structures: 3D Structures
+news-&-views: News & Views

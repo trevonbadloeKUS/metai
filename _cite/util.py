@@ -168,7 +168,7 @@ def save_data(path, data):
 
 
 @log_cache
-@cache.memoize(name="manubot", expire=90 * (60 * 60 * 24))
+@cache.memoize(name="manubot-v2", expire=90 * (60 * 60 * 24))
 def cite_with_manubot(_id):
     """
     generate citation data for source id with Manubot
@@ -232,5 +232,50 @@ def cite_with_manubot(_id):
     # link
     citation["link"] = get_safe(manubot, "URL", "").strip()
 
+    # volume / issue / page (or article number), for the short citation line
+    citation.update(volume_issue_page(manubot, _id))
+
     # return citation data
     return citation
+
+
+def volume_issue_page(csl, _id=""):
+    """
+    pull volume, issue and page/article number out of CSL data,
+    cleaning up placeholder page ranges some publishers send
+    """
+
+    import re
+
+    def text(key):
+        value = get_safe(csl, key, "")
+        return str(value).strip() if value is not None else ""
+
+    doi = _id.lower().replace("doi:", "")
+    volume = text("volume")
+    issue = text("issue")
+    article = text("article-number")
+    page = text("page")
+
+    # an "article number" that is just the DOI suffix isn't a real one
+    if article and doi.endswith(article.lower()):
+        article = ""
+
+    # placeholder ranges like "1-1" or "1-21" (IEEE early access, SPIE page counts)
+    if re.fullmatch(r"1-\d+", page) and (doi.startswith("10.1109/") or doi.startswith("10.1117/")):
+        page = ""
+        # SPIE: the article number is the last part of the DOI
+        if doi.startswith("10.1117/"):
+            page = doi.rsplit(".", 1)[-1]
+
+    page = article or page
+    page = page.replace("--", "\u2013").replace("-", "\u2013")
+
+    result = {}
+    if volume:
+        result["volume"] = volume
+    if issue:
+        result["issue"] = issue.lstrip("0") or issue
+    if page:
+        result["page"] = page
+    return result

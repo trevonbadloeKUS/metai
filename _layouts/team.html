@@ -4,6 +4,8 @@ layout: default
 
 {% include section.html %}
 
+<h1 class="sr-only">{{ page.name }}</h1>
+
 {% capture floatcontent %}
 
 {% include portrait.html lookup=page.slug %}
@@ -18,7 +20,21 @@ layout: default
   {% endfor %}
 </div>
 
+{% assign mm = site.data.member_metrics.members[page.slug] %}
+{% if mm %}
+<div class="member-metrics" data-tooltip="{{ mm.source }}">
+  <div><span class="member-metric-num">{{ mm.citations }}</span><span class="member-metric-label"><span class="en">Citations</span><span class="ko" lang="ko">피인용</span></span></div>
+  <div><span class="member-metric-num">{{ mm.h_index }}</span><span class="member-metric-label">h-index</span></div>
+  <div><span class="member-metric-num">{{ mm.i10_index }}</span><span class="member-metric-label">i10-index</span></div>
+</div>
+<p class="member-metrics-note">{{ mm.source }}</p>
+{% endif %}
+
+{% unless page.role contains "+" %}
+<p class="cv-download-wrap"><a class="cv-download" href="{{ '/cv/' | relative_url }}?m={{ page.slug }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> <span class="en">Download CV</span><span class="ko" lang="ko">CV 다운로드</span></a></p>
+{% endunless %}
 {% endcapture %}
+
 
 {% include float.html content=floatcontent %}
 
@@ -31,39 +47,30 @@ layout: default
   <div class = "bio" > {{ page.bio }} </div>
 {% endif %}
 
-<!-- ACADEMIC APPOINTMENTS (PI) -->
-{% if page.role ==  "pi" %}
-  <div class = "bio-heading"> Academic Appointments </div>
+<!-- ACADEMIC APPOINTMENTS (PI) / CURRENT POSITION -->
+<div class="bio-heading">{% if page.role == "pi" %}<span class="en">Academic Appointments</span><span class="ko" lang="ko">소속 및 직위</span>{% else %}<span class="en">Current Position</span><span class="ko" lang="ko">현재 소속</span>{% endif %}</div>
+<ul>
   {% for current in page.current %}
-    <ul> 
-      <li> <div class = "bio-info"> <a href="{{ current.link }}">{{ current.department }}</a>, {{ current.school }}</div></li>
-    <div class = "bio-info-etc" > {{ current.position }} ({{ current.date }})</div></ul>
+  <li>
+    <div class="bio-info"><a href="{{ current.link }}">{{ current.department }}</a>, {{ current.school }}</div>
+    <div class="bio-info-etc">{{ current.position }}{% if current.date %} ({{ current.date }}){% endif %}</div>
+  </li>
   {% endfor %}
-{% endif %}
-
-<!-- CURRENT POSITION (Student/Postdoc) -->
-{% if page.role !=  "pi" %}
-  <div class = "bio-heading"> Current Position </div>
-  {% for current in page.current %}
-    <ul> 
-      <li> <div class = "bio-info"> <a href="{{ current.link }}">{{ current.department }}</a>, {{ current.school }}</div></li>
-    <div class = "bio-info-etc" >{{ current.position }} ({{ current.date }})</div></ul>
-  {% endfor %}
-{% endif %}
+</ul>
 
 <!-- EXPERIENCE -->
 {% if page.experience[0].position %}
   {% include section.html %}
 
-  <div class = "bio-heading"> Experience </div>
-  {% for experience in page.experience %}
-  <ul> 
-    <li> <div class = "bio-info"> <a href="{{ experience.link }}">{{ experience.department }}</a>, {{ experience.school }}
-      <span class = "bio-info-etc"> ({{ experience.date }})</span></li>
-  <div class = "bio-info-etc" >{{ experience.position }} {% if experience.etc %} [{{ experience.etc }}] {% endif %}
-    <br class= "bio-info-etc"> Advisor: {{ experience.advisor}}</div>
-  </div></ul>
-  {% endfor %}  
+  <div class="bio-heading"><span class="en">Experience</span><span class="ko" lang="ko">경력</span></div>
+  <ul>
+    {% for experience in page.experience %}
+    <li>
+      <div class="bio-info"><a href="{{ experience.link }}">{{ experience.department }}</a>, {{ experience.school }} <span class="bio-info-etc">({{ experience.date }})</span></div>
+      <div class="bio-info-etc">{{ experience.position }}{% if experience.etc %} [{{ experience.etc }}]{% endif %}{% if experience.advisor %}<br>Advisor: {{ experience.advisor }}{% endif %}</div>
+    </li>
+    {% endfor %}
+  </ul>
 {% endif %}
 
 
@@ -74,39 +81,36 @@ layout: default
 {% if page.phd[0].degree or page.master[0].degree or page.bachelor[0].degree %}
   {% include section.html %}
 
-  <div class = "bio-heading"> Education </div>
-
-  {% if page.phd[0].degree %}
+  <div class="bio-heading"><span class="en">Education</span><span class="ko" lang="ko">학력</span></div>
+  <ul>
+    {% if page.phd[0].degree %}
       {% for phd in page.phd %}
-        <ul> 
-          <li> <div class = "bio-info"> {{ phd.degree }} <a href="{{ phd.link }}">{{ phd.department }}</a>, {{ phd.school }}</li>
-        <span class = "bio-info-etc" > {% if phd.etc %} [ {{ phd.etc }} ] {% endif %}({{ phd.date }})</span>
-          <div class= "bio-info-etc"> Advisor: <a href="{{ phd.advisor-site }}">{{ phd.advisor }}</a></div>
-          <div class= "bio-info-etc"> Dissertation title: {{ phd.dissertation}}</div>
-        </div></ul>
+      <li>
+        <div class="bio-info">{{ phd.degree }} <a href="{{ phd.link }}">{{ phd.department }}</a>, {{ phd.school }}</div>
+        <div class="bio-info-etc">{% if phd.etc %}[{{ phd.etc }}] {% endif %}({{ phd.date }})</div>
+        {% if phd.advisor %}<div class="bio-info-etc">Advisor: {% if phd.advisor-site %}<a href="{{ phd.advisor-site }}">{{ phd.advisor }}</a>{% else %}{{ phd.advisor }}{% endif %}</div>{% endif %}
+        {% if phd.dissertation %}<div class="bio-info-etc">Dissertation title: {{ phd.dissertation }}</div>{% endif %}
+      </li>
       {% endfor %}
     {% endif %}
 
-  {% if page.master[0].degree %}
-    {% for master in page.master %}
-      <ul> 
-        <li> <div class = "bio-info"> {{ master.degree }} <a href="{{ master.link }}">{{ master.department }}</a>, {{ master.school }}
-          <span class = "bio-info-etc" >{% if master.etc %} [ {{ master.etc }} ] {% endif %} ({{ master.date }})</span>
-        </div></li>
-      {% if master.etc %} [ {{ master.etc }} ] {% endif %}
-      </div></ul>
-    {% endfor %}
-  {% endif %}
+    {% if page.master[0].degree %}
+      {% for master in page.master %}
+      <li>
+        <div class="bio-info">{{ master.degree }} <a href="{{ master.link }}">{{ master.department }}</a>, {{ master.school }} <span class="bio-info-etc">{% if master.etc %}[{{ master.etc }}] {% endif %}({{ master.date }})</span></div>
+      </li>
+      {% endfor %}
+    {% endif %}
 
-  {% if page.bachelor[0].degree %}
-    {% for bachelor in page.bachelor %}
-    <ul> 
-      <li> <div class = "bio-info"> {{ bachelor.degree }}  <a href="{{ bachelor.link }}">{{ bachelor.department }}</a>, {{ bachelor.school }}</li>
-    <span class = "bio-info-etc" > {% if bachelor.etc %} [{{ bachelor.etc }}] {% endif %}({{ bachelor.date }})</span>
-    </div></ul>
-    {% endfor %}
-  {% endif %}
-
+    {% if page.bachelor[0].degree %}
+      {% for bachelor in page.bachelor %}
+      <li>
+        <div class="bio-info">{{ bachelor.degree }} <a href="{{ bachelor.link }}">{{ bachelor.department }}</a>, {{ bachelor.school }}</div>
+        <div class="bio-info-etc">{% if bachelor.etc %}[{{ bachelor.etc }}] {% endif %}({{ bachelor.date }})</div>
+      </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
 {% endif %}
 
 
@@ -128,7 +132,6 @@ layout: default
 <!-- =========================
      PUBLICATIONS
      ========================= -->
-{% include section.html %}
 {% assign sorted_pubs = site.data.citations | sort: 'date' %}
 {% assign pub_count = 0 %}
 
@@ -152,8 +155,9 @@ layout: default
 {% endfor %}
 
 {% if pub_count > 0 %}
-  <div class="bio-heading">Publications</div>
-  <ol reversed>
+  {% include section.html %}
+  <div class="bio-heading"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></div>
+  <ol reversed class="member-pubs">
     {% for pub in sorted_pubs reversed %}
       
       <!-- Determine visibility again -->
@@ -169,30 +173,16 @@ layout: default
       {% endif %}
 
       {% if show_pub %}
-      <li>
-        <div class="bio-info-etc">
-          <a href="{{ pub.link }}">{{ pub.title }}</a>,
-          
-          {% for author in pub.authors %}
-            {% assign formatted_author = author %}
-            <!-- Highlight current user's name -->
-            {% if author contains search_name or (is_pi and author contains "Trevon") %}
-              {% assign formatted_author = "<strong>" | append: formatted_author | append: "</strong>" %}
-            {% endif %}
-            {{ formatted_author }}{% if forloop.last == false %}, {% endif %}
-          {% endfor %},
-          
-          <strong>{{ pub.publisher }}</strong>,
-          {{ pub.id }}.
-          {% if pub.news %}
-            <br>
-            <span class="bio-info-etc">
-              {% for article in pub.news %}
-                [<a href="{{ article.link }}">{{ article.name }}</a>]{% if forloop.last == false %} {% endif %}
-              {% endfor %}
-            </span>
-          {% endif %}
+      {% if is_pi %}{% assign hl_name = "Trevon" %}{% else %}{% assign hl_name = search_name %}{% endif %}
+      <li class="member-pub">
+        <a class="member-pub-title" href="{{ pub.link }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
+        <div class="member-pub-authors author-list-wrap">{% include author-list.html authors=pub.authors highlight=hl_name %}</div>
+        {% include cite-line.html c=pub %}
+        <div class="member-pub-cite"><span class="citation-line">{{ cite_line }}</span>
+          <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
         </div>
+        {% include pub-badges.html c=pub %}
+        {% include press-links.html c=pub %}
       </li>
       {% endif %}
     {% endfor %}
@@ -203,7 +193,6 @@ layout: default
 <!-- =========================
      TALKS & PRESENTATIONS
      ========================= -->
-{% include section.html %}
 {% assign sorted_talks = site.data.talks | sort: 'date' %}
 {% assign talk_count = 0 %}
 
@@ -222,9 +211,10 @@ layout: default
 {% endfor %}
 
 {% if talk_count > 0 %}
-  <div class="bio-heading">Talks & Presentations</div>
+  {% include section.html %}
+  <div class="bio-heading"><span class="en">Talks &amp; Presentations</span><span class="ko" lang="ko">학술 발표</span></div>
   
-  <ol reversed>
+  <ol reversed class="member-talks">
     {% for talk in sorted_talks reversed %}
       {% assign show_talk = false %}
       {% assign talk_presenter = talk.presenter | default: pi_name %}
@@ -234,11 +224,7 @@ layout: default
       {% endif %}
 
       {% if show_talk %}
-      <li class="bio-info-etc">
-        <span class="bio-info-etc"><a href="{{ talk.website }}">{{ talk.name }}</a>,</span>
-        {{ talk.location }} ({{ talk.date | date: "%b %Y" }})
-        {% if talk.etc %} [{{ talk.etc }}] {% endif %}
-      </li>
+      {% include talks.html name=talk.name website=talk.website location=talk.location date=talk.date etc=talk.etc presenter=talk.presenter type=talk.type hide_presenter=true %}
       {% endif %}
     {% endfor %}
   </ol>
@@ -248,7 +234,6 @@ layout: default
 <!-- =========================
      AWARDS
      ========================= -->
-{% include section.html %}
 {% assign sorted_awards = site.data.awards | sort: 'date' %}
 {% assign award_count = 0 %}
 
@@ -267,7 +252,8 @@ layout: default
 {% endfor %}
 
 {% if award_count > 0 %}
-  <div class="bio-heading">Awards</div>
+  {% include section.html %}
+  <div class="bio-heading"><span class="en">Awards</span><span class="ko" lang="ko">수상</span></div>
   
   <ol reversed>
     {% for award in sorted_awards reversed %}
@@ -299,7 +285,7 @@ layout: default
   <!-- Display Service Roles -->
   {% assign services = site.data.service %}
   
-  <div class="bio-heading">Service</div>
+  <div class="bio-heading"><span class="en">Service</span><span class="ko" lang="ko">학술 활동</span></div>
 
   <ul>
     {% for service in services %}

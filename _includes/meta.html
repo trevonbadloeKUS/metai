@@ -19,14 +19,24 @@
 {% assign subtitle = site.subtitle %}
 
 {% assign description = page.description | default: site.description %}
-{% if site.subtitle %}
+{% if page.description == nil and page.collection == "posts" %}
+  {% if page.content contains 'class="en"' %}
+    {% assign description = page.content | split: 'class="en"' | slice: 1 | first | split: "</p>" | first | split: ">" | shift | join: ">" %}
+  {% else %}
+    {% assign description = page.content %}
+  {% endif %}
+  {% assign description = description | strip_html | normalize_whitespace | truncate: 200 %}
+{% elsif page.description == nil and page.collection == "team" and page.current %}
+  {% assign description = page.name | append: ", " | append: page.current.first.position | append: " at " | append: site.title | append: ", " | append: site.subtitle %}
+{% elsif page.description == nil and page.collection == "blog" and page.summary %}
+  {% assign description = page.summary | strip_html | normalize_whitespace | truncate: 200 %}
+{% elsif site.subtitle and page.description == nil %}
   {% capture description -%}
     {{ site.subtitle }}. {{ description }}
   {%- endcapture %}
 {% endif %}
-{% capture url -%}
-  {{ site.url }}{{ site.baseurl }}
-{%- endcapture %}
+{% assign description = description | strip_newlines | escape %}
+{% assign url = page.url | replace: "index.html", "" | absolute_url %}
 
 {% assign png = "images/icon.png" | file_exists %}
 {% assign jpg = "images/icon.jpg" | file_exists %}
@@ -34,7 +44,26 @@
 
 {% assign jpg = "images/share.jpg" | file_exists %}
 {% assign png = "images/share.png" | file_exists %}
-{% assign share = jpg | default: png | relative_url %}
+{% assign share = jpg | default: png | absolute_url %}
+{% assign share_card = "summary_large_image" %}
+{% assign share_alt = site.title | append: " | " | append: site.subtitle %}
+{% if page.image and page.image != "" %}
+  {% if page.image contains "://" %}
+    {% assign share = page.image %}
+  {% else %}
+    {% assign share_file = page.image | url_decode %}
+    {% assign share_first = share_file | slice: 0 %}
+    {% if share_first == "/" %}{% assign share_file = share_file | slice: 1, 999 %}{% endif %}
+    {% assign share_file = share_file | file_exists %}
+    {% if share_file %}
+      {% assign share = page.image | prepend: "/" | replace: "//", "/" | absolute_url %}
+    {% endif %}
+  {% endif %}
+  {% assign share_alt = title %}
+  {% if page.collection == "team" %}
+    {% assign share_card = "summary" %}
+  {% endif %}
+{% endif %}
 
 {% assign published = page.date | date_to_xmlschema %}
 {% assign updated = page.last_modified_at | date_to_xmlschema %}
@@ -46,34 +75,36 @@
 <title>{{ fulltitle }}</title>
 
 
+<link rel="icon" type="image/svg+xml" href="{{ '/images/icons/favicon.svg' | relative_url }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/icons/apple-touch-icon.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/icons/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/icons/favicon-16x16.png' | relative_url }}">
 <link rel="manifest" href="{{ '/images/icons/site.webmanifest' | relative_url }}"> 
-<link rel="mask-icon" href="{{ '/images/icons/safari-pinned-tab.svg' | relative_url }}">  
+<link rel="mask-icon" href="{{ '/images/icons/safari-pinned-tab.svg' | relative_url }}" color="#8c001a">  
 <link rel="shortcut icon" href="{{ '/images/icons/favicon.ico' | relative_url }}">  
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="msapplication-config" content="{{ '/images/icons/browserconfig.xml' | relative_url }}">  
-<meta name="theme-color" content="#872535">
-
-
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="theme-color" content="#872535">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-config" content="{{ '/images/icons/browserconfig.xml' | relative_url }}">
+<!-- browser UI colour matches the (white / dark) header -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
 
 <meta name="title" content="{{ title }}">
+<link rel="canonical" href="{{ url }}">
 <meta name="description" content="{{ description }}">
 
 <meta property="og:title" content="{{ title }}">
-<meta property="og:site_title" content="{{ site.title }}">
+<meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ url }}">
 <meta property="og:image" content="{{ share }}">
+<meta property="og:image:alt" content="{{ share_alt | escape }}">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 
 <meta property="twitter:title" content="{{ title }}">
 <meta property="twitter:description" content="{{ description }}">
 <meta property="twitter:url" content="{{ url }}">
-<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:card" content="{{ share_card }}">
 <meta property="twitter:image" content="{{ share }}">
 
 {% if page.author %}

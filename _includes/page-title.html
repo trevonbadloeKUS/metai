@@ -1,0 +1,13 @@
+<div class="page-title{% if include.link %} page-title-with-action{% endif %}">
+  <div class="page-title-main">
+    <h1>{% if include.title_ko %}<span class="en">{{ include.title | default: page.title }}</span><span class="ko" lang="ko">{{ include.title_ko }}</span>{% else %}{{ include.title | default: page.title }}{% endif %}</h1>
+    {% if include.text %}<p class="page-title-text">{% if include.text_ko %}<span class="en">{{ include.text }}</span><span class="ko" lang="ko">{{ include.text_ko }}</span>{% else %}{{ include.text }}{% endif %}</p>{% endif %}
+  </div>
+  {% if include.link %}
+    <a class="action-btn page-title-action" href="{{ include.link }}" target="_blank" rel="noopener noreferrer">
+      {% if include.link_icon %}<i class="{{ include.link_icon }}" aria-hidden="true"></i>{% endif %}
+      {{ include.link_text }}
+      <i class="fa-solid fa-arrow-up-right-from-square page-title-action-ext" aria-hidden="true"></i>
+    </a>
+  {% endif %}
+</div>

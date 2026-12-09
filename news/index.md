@@ -1,9 +1,13 @@
 ---
 title: News
 nav:
+  ko: 소식
   order: 5
   tooltip: News & Events from the lab
 ---
+
+{% include page-title.html title="News & Events" title_ko="소식" %}
+
 
 {% include section.html %}
 {% include search-box.html %}

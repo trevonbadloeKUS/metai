@@ -2,6 +2,7 @@
 name: Chae Eun Kim (김채은)
 image: team/photos/undergraduate/chae-eun-kim.jpeg
 role: undergrad
+joined: '2026-09'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Chae Eun Kim
 
 current:

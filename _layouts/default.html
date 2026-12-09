@@ -2,10 +2,11 @@
 <html lang="en" data-dark="false">
   {% include head.html %}
 
-  <body>
+  <body class="layout-{{ page.layout | default: "page" }}">
+    <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ko" lang="ko">본문으로 건너뛰기</span></a>
     {% include header.html %}
 
-    <main>
+    <main id="main" tabindex="-1">
       {% include content.html content=content %}
     </main>
     {% include footer.html %}

@@ -2,6 +2,7 @@
 name: Minseok Kim (김민석)
 image: team/photos/undergraduate/minseok-kim.jpeg
 role: undergrad
+joined: '2026-09'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Minseok Kim
 
 current:

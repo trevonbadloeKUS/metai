@@ -8,7 +8,17 @@
 {% endif %}
 
 
-<div class="portrait-wrapper">
+{% assign scholar = team.links.google-scholar %}
+{% if scholar and scholar != "" %}
+  {% unless scholar contains "http" %}
+    {% assign scholar = "https://scholar.google.com/citations?user=" | append: scholar %}
+  {% endunless %}
+{% endif %}
+{% assign show_scholar = false %}
+{% if scholar and scholar != "" and page.slug != team.slug and include.style != "tiny" %}
+  {% assign show_scholar = true %}
+{% endif %}
+<div class="portrait-wrapper{% if show_scholar %} portrait-wrapper-links{% endif %}">
   <a
     {% if page.slug != team.slug %}
       href="{{ team.url | relative_url }}"
@@ -30,11 +40,29 @@
     {{ team.name }}
     </span>
 
+    {% assign is_grad = false %}
+    {% if team.role == "phd" or team.role == "masters" or team.role == "combined" or team.role == "postdoc" %}
+      {% assign is_grad = true %}
+    {% endif %}
+    {% if is_grad and team.interest and include.style != "tiny" %}
+      <span class="portrait-interest"><span class="portrait-interest-label"><span class="en">Research interest</span><span class="ko" lang="ko">관심 연구 분야</span></span>{{ team.interest }}</span>
+    {% endif %}
+    {% if team.joined and include.style != "tiny" %}
+      {% assign joined_d = team.joined | append: "-01" %}<span class="portrait-joined"><span class="en">Joined {{ joined_d | date: "%b %Y" }}</span><span class="ko" lang="ko">{{ joined_d | date: "%Y년 %-m월" }} 합류</span></span>
+    {% endif %}
+
+    {% if team.current[0].position or team.current[0].department %}
     <span class="portrait-details">
       {{ team.current[0].position }}
       <br/>{{ team.current[0].department }}
     </span>
+    {% endif %}
 
 
   </a>
+  {% if show_scholar %}
+    <a class="portrait-scholar" href="{{ scholar }}" target="_blank" rel="noopener" aria-label="{{ team.name }} on Google Scholar" data-tooltip="Google Scholar">
+      <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Google Scholar
+    </a>
+  {% endif %}
 </div>

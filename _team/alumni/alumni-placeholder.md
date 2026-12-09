@@ -45,9 +45,9 @@ experience:
 links:
   home-page: https://trevonbadloekus.github.io/metai
   orcid: 0000-0001-9458-6062
-  google-scholar: aVP_G7oAAAAJ
+  google-scholar: https://scholar.google.com/citations?user=aVP_G7oAAAAJ&hl=en
   instagram: kimchi_and_tea
-  linkedin: trevonbadloe
+  linkedin: https://www.linkedin.com/in/trevonbadloe
   email: trevon@korea.ac.kr
 
 ---

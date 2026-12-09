@@ -1,7 +1,9 @@
 ---
 name: Minhyeok Choi (최민혁)
-image: team/photos/undergraduate/minhyeok-choi.png
+image: team/photos/undergraduate/minhyeok-choi.jpg
 role: masters
+joined: '2026-03'   # year-month started in MetAI Lab (grad students: start of graduate school) (shown on the Team page)
+interest: Spin Hall effect of light   # one line only, shown for graduate students
 pub_name: Minhyeok Choi
 
 current:

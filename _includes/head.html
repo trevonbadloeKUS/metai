@@ -1,17 +1,30 @@
 <head>
+  <meta charset="utf-8">
+  <script>
+    // English / Korean toggle: apply the saved choice before the page draws
+    (function () {
+      var lang = "en";
+      try { lang = localStorage.getItem("metai-lang") || "en"; } catch (e) {}
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+    })();
+    function metaiToggleLang() {
+      var next = document.documentElement.dataset.lang === "ko" ? "en" : "ko";
+      document.documentElement.dataset.lang = next;
+      document.documentElement.lang = next;
+      try { localStorage.setItem("metai-lang", next); } catch (e) {}
+    }
+  </script>
   {% include analytics.html %}
   {% include verification.html %}
   {% include meta.html %}
   {% include fonts.html %}
   {% include styles.html %}
   {% include scripts.html %}
-  <!-- Leaflet CSS -->
+  {% if page.url contains "/talks" %}
+  <!-- Leaflet (map on the Talks page only) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <!-- Swiper CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <!-- Swiper JS -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  {% endif %}
   
 </head>

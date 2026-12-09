@@ -2,6 +2,7 @@
 name: Joosung Park (박주성)
 image: team/photos/undergraduate/joosung-park.jpeg
 role: undergrad
+joined: '2026-02'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Joosung Park
 
 current:

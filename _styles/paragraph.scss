@@ -12,3 +12,10 @@ p.main {
   text-align: justify;
   line-height: var(--compact);
 }
+/* justified text leaves big word gaps on narrow screens */
+@media (max-width: 900px) {
+  p,
+  p.main {
+    text-align: left;
+  }
+}

@@ -2,6 +2,7 @@
 name: Jinwoo Pang (방진우)
 image: team/photos/undergraduate/jinwoo-pang.jpeg
 role: undergrad
+joined: '2026-09'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Jinwoo Pang
 
 current:

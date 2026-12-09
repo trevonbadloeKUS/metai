@@ -1,0 +1,96 @@
+name: check-links
+run-name: weekly broken-link check
+
+# Every Monday, checks every link and image on the live site (the gh-pages branch).
+# If anything is broken it opens (or updates) one GitHub issue titled "Broken links on the website",
+# listing each broken link and the page it is on. When everything works again the issue is closed.
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Mondays 10:00 Korea time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    if: github.repository != 'greenelab/lab-website-template'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Get the live site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+
+      - name: Restore results of the last run
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}
+          restore-keys: lychee-
+
+      - name: Check links and images
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: ./link-report.md
+          format: markdown
+          args: >-
+            --root-dir ${{ github.workspace }}/site
+            --exclude-path site/preview
+            --exclude-path site/googleba5d34bc6a7013f1.html
+            --cache --max-cache-age 3d
+            --max-concurrency 8
+            --timeout 30
+            --max-retries 3
+            --accept 200..=299,403,429,999
+            --exclude "^mailto:"
+            --exclude "^tel:"
+            --exclude "fonts\\.(googleapis|gstatic)\\.com"
+            --exclude "linkedin\\.com"
+            --exclude "scholar\\.google\\.com/citations\\?"
+            --exclude "silverchair-cdn\\.com"
+            "site/**/*.html"
+
+      - name: Explain the report
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          {
+            echo "The weekly check found links or images on metai.korea.ac.kr that no longer work."
+            echo "Each line below shows the broken address; the file name above it is the page it is on"
+            echo "(for example \`site/publications/index.html\` is the Publications page)."
+            echo ""
+            echo "Common fixes: correct the link in the post or in \`_data/sources_fixed.yaml\`,"
+            echo "or add the missing image to the repository. This issue updates itself every Monday"
+            echo "and closes when everything works again."
+            echo ""
+            cat link-report.md
+          } > issue.md
+
+      - name: Find the open link-check issue
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --repo "${{ github.repository }}" --state open --search 'in:title "Broken links on the website"' --json number --jq '.[0].number // empty')
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links on the website
+          content-filepath: ./issue.md
+          issue-number: ${{ steps.find.outputs.number }}
+          labels: broken links
+
+      - name: Close the issue when everything works
+        if: steps.lychee.outputs.exit_code == 0 && steps.find.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue close "${{ steps.find.outputs.number }}" --repo "${{ github.repository }}" --comment "All links work again (checked $(date -u +%Y-%m-%d))."

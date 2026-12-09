@@ -18,7 +18,7 @@ button {
   margin: 5px;
   padding: 10px 15px;
   border-radius: var(--rounded);
-  background: var(--primary);
+  background: var(--primary-fill);
   color: var(--text-alt);
   text-align: center;
   font: inherit;
@@ -49,25 +49,45 @@ button {
   flex-direction: row-reverse;
 }
  
-/* Style for the KakaoTalk Button */
-.kakao-button {
-  display: inline-block;
-  padding: 12px 24px;
-  margin-top: 15px;
-  background-color: #FEE500; /* Kakao's signature yellow */
-  color: #191919;
-  font-family: 'Roboto Slab', serif; /* Matches your site's font */
-  font-size: 16px;
-  font-weight: bold;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 12px;
-  border: 1px solid #1919192a;
-  transition: all 0.2s ease-in-out;
+/* paired contact buttons (Join us page) */
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
 
-  &:hover {
-    background-color: #f0d900;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  }
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--heading);
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: filter 0.2s ease;
+}
+
+.action-btn:hover {
+  filter: brightness(0.95);
+}
+
+.action-btn-primary {
+  background: var(--primary-fill);
+  color: #ffffff !important;
+}
+
+/* KakaoTalk keeps its official yellow + chat-bubble symbol so it's instantly recognisable */
+.kakao-button {
+  background: #fee500;
+  color: rgba(0, 0, 0, 0.85) !important;
+}
+
+.kakao-icon {
+  width: 20px;
+  height: 20px;
+  fill: #000000;
 }

@@ -1,0 +1,18 @@
+{% comment %}
+  sets cite_line to the short citation, e.g. "Laser Photonics Rev., 19 (21); e00581 (2025)".
+  include.c: the citation entry
+{% endcomment %}
+{% assign cl_c = include.c %}
+      {% assign pub_name = cl_c.publisher | default: "" | replace: "&amp;", "&" | strip %}
+      {% assign pub_short = site.data.journal_abbrev[pub_name] | default: pub_name %}
+      {% assign pub_year = cl_c.date | date: "%Y" %}
+      {% assign cite_doi = cl_c.id | remove_first: "doi:" %}
+      {% capture cite_line -%}
+        {{ pub_short }}
+        {%- if cl_c.volume %}, {{ cl_c.volume }}{% if cl_c.issue %} ({{ cl_c.issue }}){% endif %}
+          {%- if cl_c.page %}; {% if cl_c.type == "book chapter" %}pp. {% endif %}{{ cl_c.page }}{% endif %}
+        {%- elsif cl_c.type == "book chapter" and cl_c.page %}, pp. {{ cl_c.page }}
+        {%- elsif cl_c.id contains "doi:" %}, DOI: {{ cite_doi }}
+        {%- endif %} ({{ pub_year }})
+      {%- endcapture %}
+      {% assign cite_line = cite_line | strip_newlines | strip %}
