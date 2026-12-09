@@ -9,7 +9,7 @@ nav:
 {% include page-title.html
   title="Publications"
   title_ko="논문"
-  text="Journal articles, reviews and book chapters from the lab."
+  text="Journal articles, reviews, and book chapters from the lab."
   text_ko="연구실의 학술지 논문, 리뷰 논문 및 저서(챕터)입니다."
   link=site.data.types.google-scholar.link
   link_text="Google Scholar"
@@ -31,7 +31,7 @@ nav:
   <div class="metric"><span class="metric-num">{{ site.data.metrics.h_index }}</span><span class="metric-label">h-index</span></div>
   {% if site.data.metrics.i10_index %}<div class="metric"><span class="metric-num">{{ site.data.metrics.i10_index }}</span><span class="metric-label">i10-index</span></div>{% endif %}
 </div>
-<p class="metrics-note"><span class="en">Citations, h-index and i10-index from {{ site.data.metrics.source }}, updated {{ site.data.metrics.updated | date: "%-d %b %Y" }}.</span><span class="ko" lang="ko">피인용 수, h-index, i10-index: {{ site.data.metrics.source }} 기준, {{ site.data.metrics.updated | date: "%Y년 %-m월 %-d일" }} 업데이트</span></p>
+<p class="metrics-note"><span class="en">Citations, h-index, and i10-index from {{ site.data.metrics.source }}, updated {{ site.data.metrics.updated | date: "%-d %b %Y" }}.</span><span class="ko" lang="ko">피인용 수, h-index, i10-index: {{ site.data.metrics.source }} 기준, {{ site.data.metrics.updated | date: "%Y년 %-m월 %-d일" }} 업데이트</span></p>
 {% endif %}
 
 {% assign highlight_posts = "" | split: "" %}

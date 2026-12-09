@@ -62,7 +62,7 @@
           {% if cover_post %}
             <a class="badge badge-cover" href="{{ cover_post.url | relative_url }}"><img src="{{ cover_post.image | relative_url }}" alt="" loading="lazy"><span class="en">Front cover</span><span class="ko" lang="ko">표지 논문</span></a>
           {% elsif news_post %}
-            <a class="badge badge-news" href="{{ news_post.url | relative_url }}"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> <span class="en">In the news</span><span class="ko" lang="ko">관련 소식</span></a>
+            <a class="badge badge-news" href="{{ news_post.url | relative_url }}"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> <span class="en">Lab news</span><span class="ko" lang="ko">연구실 소식</span></a>
           {% endif %}
         </div>
       {% endif %}

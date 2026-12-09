@@ -192,6 +192,7 @@ layout: default
           <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
         </div>
         {% include pub-badges.html c=pub %}
+        {% include press-links.html c=pub %}
       </li>
       {% endif %}
     {% endfor %}

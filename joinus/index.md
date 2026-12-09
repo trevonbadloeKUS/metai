@@ -51,7 +51,7 @@ nav:
   </div>
 </div>
 
-<p class="join-note"><span class="en">Physics, electrical engineering, materials, mechanical engineering or computer science — any of these backgrounds fits. Curiosity matters more than experience.</span><span class="ko" lang="ko">물리, 전자공학, 재료, 기계공학, 컴퓨터공학 등 어떤 전공이든 환영합니다. 경험보다 호기심이 더 중요합니다.</span></p>
+<p class="join-note"><span class="en">Physics, electrical engineering, materials, mechanical engineering, or computer science — any of these backgrounds fits. Curiosity matters more than experience.</span><span class="ko" lang="ko">물리, 전자공학, 재료, 기계공학, 컴퓨터공학 등 어떤 전공이든 환영합니다. 경험보다 호기심이 더 중요합니다.</span></p>
 
 <div class="join-intl">
   <div class="join-intl-head">
@@ -64,7 +64,7 @@ nav:
   <ul class="join-intl-links">
     <li><a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener noreferrer"><strong>Global Korea Scholarship (GKS)</strong><span>Korean government scholarship for master's and PhD study — Study in Korea</span></a></li>
     <li><a href="https://graduate2.korea.ac.kr/scholarship/gkscholarships.html" target="_blank" rel="noopener noreferrer"><strong>GKS at Korea University</strong><span>How the scholarship works at KU's Graduate School</span></a></li>
-    <li><a href="https://graduate2.korea.ac.kr/admission/guide.html" target="_blank" rel="noopener noreferrer"><strong>Graduate admission guide</strong><span>Eligibility, schedule and application for international applicants</span></a></li>
+    <li><a href="https://graduate2.korea.ac.kr/admission/guide.html" target="_blank" rel="noopener noreferrer"><strong>Graduate admission guide</strong><span>Eligibility, schedule, and application for international applicants</span></a></li>
   </ul>
 </div>
 
@@ -97,7 +97,7 @@ nav:
     <div class="join-skill-body">
       <span class="join-skill-num">02</span>
       <h3><span class="en">Design &amp; simulation</span><span class="ko" lang="ko">설계 및 시뮬레이션</span></h3>
-      <p><span class="en">Design devices with electromagnetic simulation, optimisation and machine learning.</span><span class="ko" lang="ko">전자기 시뮬레이션, 최적화, 머신러닝으로 소자를 설계합니다.</span></p>
+      <p><span class="en">Design devices with electromagnetic simulation, optimisation, and machine learning.</span><span class="ko" lang="ko">전자기 시뮬레이션, 최적화, 머신러닝으로 소자를 설계합니다.</span></p>
       <ul class="join-chips">
         <li>FDTD</li><li>FEM</li><li>RCWA</li><li>Topology optimisation</li><li>Machine learning</li>
       </ul>

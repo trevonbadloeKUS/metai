@@ -6,7 +6,7 @@ nav:
   tooltip: List of invited talks and presentations
 ---
 
-{% include page-title.html title="Talks" title_ko="발표" text="Invited talks, seminars and conference presentations." text_ko="초청 강연, 세미나 및 학회 발표 목록입니다." %}
+{% include page-title.html title="Talks" title_ko="발표" text="Invited talks, seminars, and conference presentations." text_ko="초청 강연, 세미나 및 학회 발표 목록입니다." %}
 
 
 {% include section.html %}

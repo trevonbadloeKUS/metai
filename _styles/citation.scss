@@ -320,3 +320,36 @@ $wrap: 900px;
 .author-more:hover {
   border-color: var(--primary);
 }
+
+/* press coverage row */
+.citation-press {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  font-size: 0.8em;
+}
+
+.citation-press-label {
+  margin-right: 2px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  color: var(--dark-gray);
+}
+
+.press-link {
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--light-gray);
+  color: var(--text) !important;
+  text-decoration: none !important;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.press-link:hover {
+  border-color: var(--primary);
+  color: var(--primary) !important;
+}
