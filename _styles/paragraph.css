@@ -10,4 +10,12 @@ p.main {
   line-height: var(--compact);
 }
 
+/* justified text leaves big word gaps on narrow screens */
+@media (max-width: 900px) {
+  p,
+  p.main {
+    text-align: left;
+  }
+}
+
 /*# sourceMappingURL=paragraph.css.map */

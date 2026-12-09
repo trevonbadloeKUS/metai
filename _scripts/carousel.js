@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // only the home page has these carousels
+    if (!document.getElementById('data') || !document.querySelector('.swiper-container-1') || typeof Swiper === 'undefined') return;
     // First Carousel for Recent Publications
     var swiper1 = new Swiper('.swiper-container-1', {
         slidesPerView: 1,
@@ -30,8 +32,14 @@ document.addEventListener('DOMContentLoaded', function () {
         const slide = document.createElement('div');
         slide.classList.add('swiper-slide');
         const img = document.createElement('img');
-        img.src = pub.image;
         img.alt = pub.title;
+        // journal-name card if the paper's image link fails (see fallback.js)
+        img.dataset.fallbackLabel = pub.publisher || '';
+        img.dataset.fallbackYear = (pub.date || '').slice(0, 4);
+        img.dataset.fallback = '/images/fallback.svg';
+        img.onerror = () => (window.metaiFallback ? window.metaiFallback(img) : (img.src = img.dataset.fallback));
+        img.referrerPolicy = 'no-referrer';
+        img.src = pub.image || '';
         img.style.width = '100%';
         img.style.height = '100%';
         img.style.objectFit = 'contain';
@@ -133,8 +141,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const slide = document.createElement('div');
         slide.classList.add('swiper-slide');
         const img = document.createElement('img');
-        img.src = news.image;
         img.alt = news.title;
+        img.dataset.fallback = '/images/fallback.svg';
+        img.onerror = () => { img.onerror = null; img.src = img.dataset.fallback; };
+        img.src = news.image || '';
         img.style.width = '100%'; // Ensure the image fits the container
         img.style.height = '100%'; // Maintain aspect ratio
         img.style.objectFit = 'contain';

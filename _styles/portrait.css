@@ -85,4 +85,134 @@
   display: none;
 }
 
+/* extra lines under each team member's name */
+.portrait-interest {
+  display: block;
+  max-width: 220px;
+  margin: 4px auto 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.85em;
+  line-height: 1.35;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.portrait-joined {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8em;
+  color: var(--gray);
+}
+
+/* card + Scholar link stacked as one unit (no :has needed) */
+.portrait-wrapper-links {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: top;
+  margin: 20px;
+  max-width: 100%;
+}
+
+.portrait-wrapper-links > .portrait {
+  margin: 0;
+}
+
+.portrait-scholar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: var(--semi-bold);
+  color: var(--primary);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.portrait-scholar:hover {
+  background: var(--primary-fill);
+  color: var(--background);
+}
+
+/* citation numbers on a member's own page */
+.member-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 260px;
+  margin: 6px auto 0;
+  border: 1px solid var(--light-gray);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.member-metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+}
+
+.member-metrics > div + div {
+  border-left: 1px solid var(--light-gray);
+}
+
+.member-metric-num {
+  font-size: 1.2em;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.member-metric-label {
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+}
+
+.member-metrics-note {
+  margin: 4px 0 0;
+  font-size: 0.7em;
+  color: var(--gray);
+  text-align: center !important;
+}
+
+.portrait-interest-label {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.cv-download-wrap {
+  margin: 12px 0 0;
+  text-align: center !important;
+}
+
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--primary-fill);
+  color: #ffffff !important;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.cv-download:hover {
+  filter: brightness(1.1);
+}
+
 /*# sourceMappingURL=portrait.css.map */

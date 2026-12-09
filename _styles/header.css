@@ -59,6 +59,13 @@ header a {
   align-items: center;
 }
 
+/* MetAI lockup (inline SVG): keep its proportions */
+.logo > svg.metai-logo {
+  width: auto;
+  aspect-ratio: 452/110;
+  display: block;
+}
+
 .title-text {
   display: flex;
   justify-content: flex-start;
@@ -120,12 +127,28 @@ nav {
 }
 
 nav > a:hover {
-  color: var(--hover);
+  color: var(--header_accent);
 }
 
 .active {
-  color: var(--hover);
-  border-bottom: 3px solid var(--hover);
+  color: var(--header_accent);
+  border-bottom: 3px solid var(--header_accent);
+}
+
+/* "Join us": highlighted call-to-action at the end of the menu */
+nav > a.nav-cta {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--primary-fill);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+nav > a.nav-cta:hover,
+nav > a.nav-cta.active {
+  color: #ffffff;
+  filter: brightness(1.12);
+  border-bottom: none;
 }
 
 /* Responsive behavior */
@@ -178,6 +201,62 @@ nav > a:hover {
     height: 50px;
     margin-left: auto;
   }
+}
+/* English / Korean toggle */
+html:not([data-lang=ko]) .ko,
+html[data-lang=ko] .en {
+  display: none !important;
+}
+
+.lang-toggle {
+  order: 2;
+  margin-left: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--heading);
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.lang-toggle:hover {
+  border-color: var(--header_accent);
+  color: var(--header_accent);
+}
+
+@media (max-width: 800px) {
+  .lang-toggle {
+    order: 0;
+    margin-left: auto;
+  }
+  .lang-toggle + #nav-toggle + .hamburger {
+    margin-left: 6px;
+  }
+}
+/* keyboard users: "Skip to content" appears when tabbed to */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 1000;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 8px;
+  background: var(--primary-fill);
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+main:focus {
+  outline: none;
 }
 
 /*# sourceMappingURL=header.css.map */
