@@ -89,3 +89,49 @@
     display: none;
   }
 }
+
+/* extra lines under each team member's name */
+.portrait-interest {
+  display: block;
+  max-width: 220px;
+  margin: 4px auto 0;
+  font-size: 0.85em;
+  line-height: 1.35;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.portrait-joined {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8em;
+  color: var(--gray);
+}
+
+.portrait-wrapper:has(.portrait-scholar) {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait-wrapper:has(.portrait-scholar) .portrait {
+  margin-bottom: 0;
+}
+
+.portrait-wrapper .portrait-scholar {
+  margin: 4px 0 20px;
+}
+
+.portrait-scholar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.8em;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.portrait-scholar:hover {
+  text-decoration: underline;
+}

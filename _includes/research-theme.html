@@ -1,0 +1,41 @@
+{% comment %}
+  One research theme: text beside its image (alternating sides with flip=true),
+  topic chips that open Publications filtered by tag, and the latest papers on
+  those tags, picked automatically from _data/citations.yaml.
+  Params: title, image, tags ("tag a, tag b"), text (markdown), flip
+{% endcomment %}
+{% assign theme_tags = include.tags | split: ", " %}
+<div class="research-theme" {% if include.flip %}data-flip{% endif %}>
+  <div class="research-theme-text">
+    <h2>{{ include.title }}</h2>
+    {{ include.text | markdownify }}
+
+    <div class="research-theme-topics" aria-label="Related topics">
+      {% for tag in theme_tags %}
+        <a class="research-chip" href="{{ '/publications/' | relative_url }}?search=&quot;tag: {{ tag }}&quot;">{{ tag }}</a>
+      {% endfor %}
+    </div>
+
+    {% assign shown = 0 %}
+    {% assign cites = site.data.citations | sort: "date" | reverse %}
+    <div class="research-theme-latest">
+      <span class="research-theme-label">Latest papers</span>
+      <ul>
+      {% for c in cites %}
+        {% if shown >= 2 %}{% break %}{% endif %}
+        {% assign match = false %}
+        {% for t in theme_tags %}
+          {% if c.tags contains t %}{% assign match = true %}{% break %}{% endif %}
+        {% endfor %}
+        {% if match %}
+          {% assign shown = shown | plus: 1 %}
+          <li><a href="{{ c.link }}">{{ c.title }}</a> <span class="research-theme-meta">{{ c.publisher | replace: "&amp;", "&" }}, {{ c.date | date: "%Y" }}</span></li>
+        {% endif %}
+      {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="research-theme-image">
+    <img src="{{ include.image | relative_url }}" alt="{{ include.title }}" loading="lazy" {% include fallback.html %}>
+  </div>
+</div>

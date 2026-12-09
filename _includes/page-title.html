@@ -1,0 +1,5 @@
+{% comment %} Page heading: title plus an optional one-line description {% endcomment %}
+<div class="page-title">
+  <h1>{{ include.title | default: page.title }}</h1>
+  {% if include.text %}<p class="page-title-text">{{ include.text }}</p>{% endif %}
+</div>

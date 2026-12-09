@@ -5,6 +5,9 @@ nav:
   tooltip: News & Events from the lab
 ---
 
+{% include page-title.html title="News & Events" %}
+
+
 {% include section.html %}
 {% include search-box.html %}
 {% include search-info.html %}

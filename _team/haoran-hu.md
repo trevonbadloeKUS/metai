@@ -2,6 +2,7 @@
 name: Haoran Hu (胡浩然)
 image: team/photos/undergraduate/haoran-hu.png
 role: undergrad
+joined: '2026-10'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Haoran Hu
 
 current:

@@ -6,13 +6,15 @@
   {% include fonts.html %}
   {% include styles.html %}
   {% include scripts.html %}
-  <!-- Leaflet CSS -->
+  {% if page.url contains "/talks" %}
+  <!-- Leaflet (map on the Talks page only) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <!-- Swiper CSS -->
+  {% endif %}
+  {% if page.url == "/" or page.url == "/index.html" %}
+  <!-- Swiper (home page carousels only) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <!-- Swiper JS -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  {% endif %}
   
 </head>

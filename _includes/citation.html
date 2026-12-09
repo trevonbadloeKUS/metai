@@ -103,7 +103,7 @@
             {% if journal_data.etc != '' %}
              &nbsp;·&nbsp;
              <span class="journal-JCR">
-             (JCR: {{ journal_data.etc }} in {{ journal_data['JCR Category'] }})
+             (JCR: {{ journal_data.etc }} in {{ journal_data['JCR Category'] }}{% if journal_data.Edition %} · {{ journal_data.Edition }}{% endif %})
                </span>
             {% endif %}
           </div>

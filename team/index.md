@@ -5,6 +5,9 @@ nav:
   tooltip: Meet our team
 ---
 
+{% include page-title.html title="Team" %}
+
+
 {% assign pi_team = site.team | where: "role", "pi" %}
 {% assign researcher_team = site.team | where: "role", "postdoc" %}
 {% assign phd_team = site.team | where: "role", "phd" %}

@@ -30,6 +30,17 @@
     {{ team.name }}
     </span>
 
+    {% assign is_grad = false %}
+    {% if team.role == "phd" or team.role == "masters" or team.role == "combined" or team.role == "postdoc" %}
+      {% assign is_grad = true %}
+    {% endif %}
+    {% if is_grad and team.interest %}
+      <span class="portrait-interest">{{ team.interest }}</span>
+    {% endif %}
+    {% if team.joined %}
+      <span class="portrait-joined">Joined {{ team.joined | append: "-01" | date: "%b %Y" }}</span>
+    {% endif %}
+
     <span class="portrait-details">
       {{ team.current[0].position }}
       <br/>{{ team.current[0].department }}
@@ -37,4 +48,10 @@
 
 
   </a>
+  {% assign scholar = team.links.google-scholar %}
+  {% if scholar and scholar != "" and page.slug != team.slug %}
+    <a class="portrait-scholar" href="{{ scholar }}" target="_blank" rel="noopener" aria-label="{{ team.name }} on Google Scholar" data-tooltip="Google Scholar">
+      <i class="fa-solid fa-graduation-cap"></i> Scholar
+    </a>
+  {% endif %}
 </div>

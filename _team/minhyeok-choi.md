@@ -2,6 +2,8 @@
 name: Minhyeok Choi (최민혁)
 image: team/photos/undergraduate/minhyeok-choi.png
 role: masters
+joined: '2025-03'   # year-month joined MetAI Lab (shown on the Team page)
+interest:        # one-line research interest, shown for graduate students (leave blank to hide)
 pub_name: Minhyeok Choi
 
 current:

@@ -2,6 +2,7 @@
 name: Changhyeon Lim (임창현)
 image: team/photos/undergraduate/changhyeon_lim.jpeg
 role: undergrad
+joined: '2025-01'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Changhyeon Lim
 
 current:

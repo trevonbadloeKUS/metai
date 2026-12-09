@@ -5,6 +5,9 @@ nav:
   tooltip: List of invited talks and presentations
 ---
 
+{% include page-title.html title="Talks" text="Invited talks, seminars and conference presentations." %}
+
+
 {% include section.html %}
 
 <!-- Map Container -->

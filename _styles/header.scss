@@ -152,6 +152,22 @@ nav > a:hover {
   border-bottom: 3px solid var(--header_accent);
 }
 
+/* "Join us": highlighted call-to-action at the end of the menu */
+nav > a.nav-cta {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--header_accent);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+nav > a.nav-cta:hover,
+nav > a.nav-cta.active {
+  color: #ffffff;
+  filter: brightness(1.12);
+  border-bottom: none;
+}
+
 
 /* Responsive behavior */
 
