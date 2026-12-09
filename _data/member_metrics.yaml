@@ -11,8 +11,3 @@ members:
     h_index: 1
     i10_index: 1
     source: Google Scholar
-  postdoc-placeholder:
-    citations: 10891
-    h_index: 60
-    i10_index: 90
-    source: Google Scholar
