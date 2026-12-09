@@ -132,7 +132,6 @@ layout: default
 <!-- =========================
      PUBLICATIONS
      ========================= -->
-{% include section.html %}
 {% assign sorted_pubs = site.data.citations | sort: 'date' %}
 {% assign pub_count = 0 %}
 
@@ -156,6 +155,7 @@ layout: default
 {% endfor %}
 
 {% if pub_count > 0 %}
+  {% include section.html %}
   <div class="bio-heading"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></div>
   <ol reversed class="member-pubs">
     {% for pub in sorted_pubs reversed %}
@@ -193,7 +193,6 @@ layout: default
 <!-- =========================
      TALKS & PRESENTATIONS
      ========================= -->
-{% include section.html %}
 {% assign sorted_talks = site.data.talks | sort: 'date' %}
 {% assign talk_count = 0 %}
 
@@ -212,6 +211,7 @@ layout: default
 {% endfor %}
 
 {% if talk_count > 0 %}
+  {% include section.html %}
   <div class="bio-heading"><span class="en">Talks &amp; Presentations</span><span class="ko" lang="ko">학술 발표</span></div>
   
   <ol reversed class="member-talks">
@@ -234,7 +234,6 @@ layout: default
 <!-- =========================
      AWARDS
      ========================= -->
-{% include section.html %}
 {% assign sorted_awards = site.data.awards | sort: 'date' %}
 {% assign award_count = 0 %}
 
@@ -253,6 +252,7 @@ layout: default
 {% endfor %}
 
 {% if award_count > 0 %}
+  {% include section.html %}
   <div class="bio-heading"><span class="en">Awards</span><span class="ko" lang="ko">수상</span></div>
   
   <ol reversed>
