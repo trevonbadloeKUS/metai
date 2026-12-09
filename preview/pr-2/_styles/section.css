@@ -371,8 +371,24 @@ h3[id] {
   text-decoration: underline !important;
 }
 
+.research-hub[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.research-hub[data-cols="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.research-hub[data-cols="1"] .research-hub-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 @media (max-width: 900px) {
-  .research-hub {
+  .research-hub[data-cols="1"] .research-hub-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .research-hub,
+  .research-hub[data-cols="2"] {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
