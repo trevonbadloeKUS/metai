@@ -234,3 +234,78 @@
   position: absolute;
   inset: 0;
 }
+
+/* international students */
+.join-intl {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--light-gray);
+  background: var(--background);
+  text-align: left;
+}
+
+.join-intl-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.join-intl-head > i {
+  margin-top: 4px;
+  font-size: 1.3em;
+  color: var(--primary);
+}
+
+.join-intl-head h3 {
+  margin: 0 0 2px;
+  font-size: 1.15em;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.join-intl-head p {
+  margin: 0;
+  text-align: left !important;
+}
+
+.join-intl-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.join-intl-links li {
+  margin: 0;
+}
+
+.join-intl-links a {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 5%, var(--background));
+  text-decoration: none;
+  color: var(--text);
+  transition: background var(--transition);
+}
+
+.join-intl-links a:hover {
+  background: color-mix(in srgb, var(--primary) 12%, var(--background));
+}
+
+.join-intl-links strong {
+  color: var(--primary);
+}
+
+.join-intl-links span {
+  text-align: left;
+  font-size: 0.85em;
+  color: var(--dark-gray);
+}

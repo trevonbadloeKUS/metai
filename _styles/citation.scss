@@ -97,10 +97,29 @@ $wrap: 900px;
   margin: 0;
 }
 
+/* topic tags: their own quiet row at the bottom of the card */
 .citation-text > .tags {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   justify-content: flex-start;
-  margin: 0;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--light-gray);
+}
+
+.citation-text > .tags .tag {
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  font-size: 0.8em;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--primary);
+}
+
+.citation-text > .tags .tag:hover,
+.citation-text > .tags .tag[data-active] {
+  background: var(--primary);
+  color: var(--background);
 }
 
 .citation-news {
@@ -112,7 +131,8 @@ $wrap: 900px;
 }
 
 .journal-details {
-  color: var(--primary)
+  width: 100%;
+  color: var(--primary);
 }
 
 @container (max-width: #{$wrap}) {

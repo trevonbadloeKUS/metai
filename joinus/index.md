@@ -50,6 +50,21 @@ nav:
 
 <p class="join-note">Physics, electrical engineering, materials, mechanical engineering or computer science — any of these backgrounds fits. Curiosity matters more than experience.</p>
 
+<div class="join-intl">
+  <div class="join-intl-head">
+    <i class="fa-solid fa-earth-asia" aria-hidden="true"></i>
+    <div>
+      <h3>International students</h3>
+      <p>You're welcome to contact us in English or Korean. These are good places to start for funding and admission:</p>
+    </div>
+  </div>
+  <ul class="join-intl-links">
+    <li><a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener noreferrer"><strong>Global Korea Scholarship (GKS)</strong><span>Korean government scholarship for master's and PhD study — Study in Korea</span></a></li>
+    <li><a href="https://graduate2.korea.ac.kr/scholarship/gkscholarships.html" target="_blank" rel="noopener noreferrer"><strong>GKS at Korea University</strong><span>How the scholarship works at KU's Graduate School</span></a></li>
+    <li><a href="https://graduate2.korea.ac.kr/admission/guide.html" target="_blank" rel="noopener noreferrer"><strong>Graduate admission guide</strong><span>Eligibility, schedule and application for international applicants</span></a></li>
+  </ul>
+</div>
+
 {% include section.html %}
 
 <div class="join-heading">
@@ -129,11 +144,11 @@ nav:
   </li>
   <li>
     <h3>Meet the lab</h3>
-    <p>We'll arrange a chat and a visit to the lab at Korea University Sejong Campus.</p>
+    <p>We'll arrange a chat and show you around the lab.</p>
   </li>
   <li>
     <h3>Start your project</h3>
-    <p>Join at the start of a semester and pick a project that excites you.</p>
+    <p>Join whenever you're ready — there's no fixed intake — and pick a project that excites you.</p>
   </li>
 </ol>
 
