@@ -39,10 +39,10 @@
     {% if team.role == "phd" or team.role == "masters" or team.role == "combined" or team.role == "postdoc" %}
       {% assign is_grad = true %}
     {% endif %}
-    {% if is_grad and team.interest %}
+    {% if is_grad and team.interest and include.style != "tiny" %}
       <span class="portrait-interest">{{ team.interest }}</span>
     {% endif %}
-    {% if team.joined %}
+    {% if team.joined and include.style != "tiny" %}
       <span class="portrait-joined">Joined {{ team.joined | append: "-01" | date: "%b %Y" }}</span>
     {% endif %}
 
