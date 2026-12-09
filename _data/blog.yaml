@@ -55,22 +55,115 @@ modules:
     label: Module 4
     name: Metasurface fundamentals
     name_kr: 메타표면 기초
-  # applied series, after the core
+  # applied series, after the core, grouped by theme
   - id: metalens
     layer: series
+    theme: Imaging and sensing
     label: Series
     name: Metalenses
     name_kr: 메타렌즈
+  - id: comp-imaging
+    layer: series
+    theme: Imaging and sensing
+    label: Series
+    name: Computational imaging
+    name_kr: 계산 이미징
+  - id: lidar-3d
+    layer: series
+    theme: Imaging and sensing
+    label: Series
+    name: LiDAR and 3D sensing
+    name_kr: 라이다와 3D 센싱
+  - id: bio
+    layer: series
+    theme: Imaging and sensing
+    label: Series
+    name: Bioimaging and biosensing
+    name_kr: 바이오 이미징과 센싱
   - id: holography
     layer: series
+    theme: Light shaping and display
     label: Series
-    name: Holography
-    name_kr: 홀로그래피
+    name: Holography and optical security
+    name_kr: 홀로그래피와 광학 보안
   - id: waveguides-ar
     layer: series
+    theme: Light shaping and display
     label: Series
     name: Waveguides and AR
     name_kr: 도파로와 AR
+  - id: structural-colour
+    layer: series
+    theme: Light shaping and display
+    label: Series
+    name: Structural colour
+    name_kr: 구조색
+  - id: shel
+    layer: series
+    theme: Spin, chirality and topology
+    label: Series
+    name: Spin Hall effect of light and spin optics
+    name_kr: 빛의 스핀 홀 효과와 스핀 광학
+  - id: chirality
+    layer: series
+    theme: Spin, chirality and topology
+    label: Series
+    name: Chirality and chiro-optics
+    name_kr: 카이랄성과 카이로광학
+  - id: oam
+    layer: series
+    theme: Spin, chirality and topology
+    label: Series
+    name: Vortex beams and orbital angular momentum
+    name_kr: 와류 빔과 궤도 각운동량
+  - id: active
+    layer: series
+    theme: Active and intelligent
+    label: Series
+    name: Active and tunable metasurfaces
+    name_kr: 능동·가변 메타표면
+  - id: meta-ai
+    layer: series
+    theme: Active and intelligent
+    label: Series
+    name: Metaphotonics for AI
+    name_kr: AI를 위한 메타포토닉스
+  - id: cooling
+    layer: series
+    theme: Energy and thermal
+    label: Series
+    name: Radiative cooling and thermal emission
+    name_kr: 복사 냉각과 열 방사
+  - id: absorbers
+    layer: series
+    theme: Energy and thermal
+    label: Series
+    name: Perfect absorbers
+    name_kr: 완전 흡수체
+  - id: quantum
+    layer: series
+    theme: Emerging
+    label: Series
+    name: Quantum metasurfaces
+    name_kr: 양자 메타표면
+  - id: hyperbolic
+    layer: series
+    theme: Emerging
+    label: Series
+    name: Hyperbolic metamaterials
+    name_kr: 쌍곡 메타물질
+  - id: nonlocal
+    layer: series
+    theme: Emerging
+    label: Series
+    name: Nonlocal metasurfaces and space plates
+    name_kr: 비국소 메타표면과 스페이스 플레이트
+  - id: incoherent
+    layer: series
+    theme: Emerging
+    label: Series
+    name: Incoherent light and LEDs
+    name_kr: 비결맞음 광원과 LED
   # methods, alongside from Module 3
   - id: cem
     layer: methods
