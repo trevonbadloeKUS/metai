@@ -254,7 +254,7 @@
   - Janghee Choi
   - Hyunkeun Lee
   publisher: IEEE Sensors Journal
-  date: '2026-01-01'
+  date: '2026-11-18'
   link: https://doi.org/hctr5k
   orcid: 0000-0001-9458-6062
   plugin: sources.py
@@ -263,6 +263,9 @@
   tags:
   - computational spectroscopy
   - optical sensing
+  - event vision sensor
+  - spectral imaging
+  highlight: "An event-vision-sensor spectrometer records only changes in light, cutting acquired data by 84.2% compared with a frame-based CMOS image sensor and removing the need for exposure-time tuning."
 - id: doi:10.29026/OES.2026.260044
   title: Electrically switchable bright-field and interference-synthesized edge-enhanced
     imaging with a polarization-multiplexed metalens
@@ -289,7 +292,7 @@
   - Trevon Badloe
   - Junsuk Rho
   publisher: Opto-Electronic Science
-  date: '2026-01-01'
+  date: '2026-09-17'
   link: https://doi.org/hcp3sq
   volume: '5'
   issue: '9'
@@ -303,6 +306,20 @@
   - edge detection
   - imaging
   - active photonics
+  - liquid crystal
+  - polarisation
+  - tunable
+  highlight: "A liquid-crystal-integrated, polarization-multiplexed metalens electrically switches between two bright-field imaging states and an interference-synthesized edge-enhanced state, without moving parts or digital post-processing. Selected for the Front Cover!!"
+  image: https://www.oejournal.org/fileOEJ/journal/article/oes/2026/9/oes-2026-0044-1.jpg
+  news:
+  - name: "EurekAlert"
+    link: https://www.eurekalert.org/news-releases/1146534
+  - name: "EurekAlert (feature)"
+    link: https://www.eurekalert.org/news-releases/1147534
+  - name: "optics.org"
+    link: https://optics.org/news/postechs-electrically-controlled-lens-switches-between-conventional-and-edge-enhanced-imaging
+  - name: "Newswise"
+    link: https://www.newswise.com/articles/electrically-switchable-bright-field-and-interference-synthesized-edge-enhanced-imaging-with-a-polarization-multiplexed-metalens/
 - id: doi:10.29026/OEA.2026.250216
   title: Millisecond-level electrically switchable metalens for adaptive rotational
     depth mapping and diffraction-limited imaging
@@ -364,7 +381,7 @@
   - Trevon Badloe
   - Junsuk Rho
   publisher: Opto-Electronic Advances
-  date: '2026-01-01'
+  date: '2026-04-20'
   link: https://doi.org/hcp3sr
   volume: '9'
   issue: '7'
@@ -377,6 +394,13 @@
   - metalens
   - edge detection
   - imaging
+  - polarisation
+  - optical image processing
+  highlight: "A polarization-encoded trichannel metalens performs bright-field imaging together with first- and second-order edge detection in parallel, over a field of view from -10° to 10°."
+  image: https://www.oejournal.org/fileOEJ/journal/article/gdjz/2026/7/OEA-2025-0306-1.jpg
+  news:
+  - name: "AlphaGalileo"
+    link: https://www.alphagalileo.org/en-gb/Item-Display/ItemId/275936
 - id: doi:10.1002/lpor.202500581
   title: Topological Vortex Transition Induced by Spin Hall Effect of Light for Tunable
     Humidity Sensing and Imaging
