@@ -198,6 +198,10 @@ def update_members():
         front = yaml.safe_load(text.split("---")[1]) if text.startswith("---") else {}
         links = (front or {}).get("links") or {}
         slug = path.stem
+        # skip placeholder entries (role like "postdoc++")
+        if "+" in str((front or {}).get("role", "")):
+            members.pop(slug, None)
+            continue
         sid = scholar_id(links.get("google-scholar"))
         orcid = str(links.get("orcid") or "").strip()
         if not sid and not orcid:
