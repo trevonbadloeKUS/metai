@@ -29,7 +29,12 @@
         {% assign tag_label = site.data.tag_labels[tag] %}
         {% unless tag_label %}
           {% assign tag_words = tag | split: "-" %}
-          {% capture tag_label %}{% for w in tag_words %}{{ w | slice: 0 | upcase }}{{ w | slice: 1, 100 }}{% unless forloop.last %} {% endunless %}{% endfor %}{% endcapture %}
+          {% assign tag_caps = "" | split: "" %}
+          {% for w in tag_words %}
+            {% capture w_cap %}{{ w | slice: 0 | upcase }}{{ w | slice: 1, 100 }}{% endcapture %}
+            {% assign tag_caps = tag_caps | push: w_cap %}
+          {% endfor %}
+          {% assign tag_label = tag_caps | join: " " %}
         {% endunless %}
         {{ tag_label }}
       </a>

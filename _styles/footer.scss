@@ -53,7 +53,17 @@ footer .icon {
   width: auto;
 }
 
-[data-dark="true"] .footer-ku img {
+/* crimson KU logo in light mode, a white one in dark mode */
+.footer-ku-dark {
+  display: none !important;
+}
+
+[data-dark="true"] .footer-ku-light {
+  display: none !important;
+}
+
+[data-dark="true"] .footer-ku-dark {
+  display: block !important;
   filter: invert(1) brightness(1.6);
 }
 

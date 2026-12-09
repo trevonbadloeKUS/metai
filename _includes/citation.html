@@ -82,19 +82,16 @@
         <button type="button" class="citation-copy" data-copy="{{ cite_line | escape }}" aria-label="Copy citation" data-tooltip="Copy">
           <i class="fa-regular fa-copy" aria-hidden="true"></i>
         </button>
-        {% assign cited_by = site.data.paper_citations.counts[citation.id] %}
-        {% if cited_by and cited_by > 0 %}
-          <span class="citation-cited" data-tooltip="Citations ({{ site.data.paper_citations.source }})"><span class="en">Cited by {{ cited_by }}</span><span class="ko" lang="ko">피인용 {{ cited_by }}</span></span>
-        {% endif %}
+
       </div>
 
+      {% comment %}
+        Match the journal by name, ignoring "&amp;" vs "&", letter case and stray spaces
+        (citation metadata often stores "&" HTML-escaped, the journal table may not).
+      {% endcomment %}
+      {% assign journal_data = nil %}
       {% if citation.type != "book chapter" %}
-        {% comment %}
-          Match the journal by name, ignoring "&amp;" vs "&", letter case and stray spaces
-          (citation metadata often stores "&" HTML-escaped, the journal table may not).
-        {% endcomment %}
         {% assign journal_key = citation.publisher | replace: "&amp;", "&" | strip | downcase %}
-        {% assign journal_data = nil %}
         {% assign journal_table = "journal_details_" | append: site.journal-year %}
         {% for journal in site.data[journal_table] %}
           {% assign candidate = journal.Journal | replace: "&amp;", "&" | strip | downcase %}
@@ -103,23 +100,44 @@
             {% break %}
           {% endif %}
         {% endfor %}
+      {% endif %}
 
-        {% if journal_data %}
+      {% assign cited_by = site.data.paper_citations.counts[citation.id] %}
+      {% comment %} news post that mentions this paper's DOI (or the DOI's last part, as used in journal links) {% endcomment %}
+      {% if metai_posts_lc == nil %}
+        {% assign metai_posts_lc = "" | split: "" %}
+        {% for p in site.posts %}
+          {% assign p_text = p.content | downcase %}
+          {% assign metai_posts_lc = metai_posts_lc | push: p_text %}
+        {% endfor %}
+      {% endif %}
+      {% assign news_post = nil %}
+      {% if citation.id contains "doi:" %}
+        {% assign doi_lc = cite_doi | downcase %}
+        {% assign doi_tail = doi_lc | split: "/" | last %}
+        {% for p_text in metai_posts_lc %}
+          {% if p_text contains doi_lc or doi_tail.size >= 10 and p_text contains doi_tail %}
+            {% assign news_post = site.posts[forloop.index0] %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
 
-           <div class="journal-details">
-             <span class="journal-IF">
-             <strong>[IF: {{ journal_data.IF }}]</strong>
-              </span>
-
+      {% if journal_data or cited_by > 0 or news_post %}
+        <div class="citation-badges">
+          {% if journal_data %}
+            <span class="badge badge-if" data-tooltip="Journal Impact Factor (Clarivate JCR)">IF {{ journal_data.IF }}</span>
             {% if journal_data.etc != '' %}
-             &nbsp;·&nbsp;
-             <span class="journal-JCR">
-             (JCR: {{ journal_data.etc }} in {{ journal_data['JCR Category'] }}{% if journal_data.Edition %} · {{ journal_data.Edition }}{% endif %})
-               </span>
+              <span class="badge badge-jcr" data-tooltip="JCR category rank">{{ journal_data.etc }} · {{ journal_data['JCR Category'] }}{% if journal_data.Edition %} · {{ journal_data.Edition }}{% endif %}</span>
             {% endif %}
-          </div>
-
-        {% endif %}
+          {% endif %}
+          {% if cited_by > 0 %}
+            <span class="badge badge-cited" data-tooltip="Citations ({{ site.data.paper_citations.source }})"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> <span class="en">Cited by {{ cited_by }}</span><span class="ko" lang="ko">피인용 {{ cited_by }}</span></span>
+          {% endif %}
+          {% if news_post %}
+            <a class="badge badge-news" href="{{ news_post.url | relative_url }}"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> <span class="en">In the news</span><span class="ko" lang="ko">관련 소식</span></a>
+          {% endif %}
+        </div>
       {% endif %}
 
       {% if include.style == "rich" %}

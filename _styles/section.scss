@@ -228,3 +228,47 @@ main > section:nth-of-type(even) {
 h3[id] {
   scroll-margin-top: 110px;
 }
+
+/* research themes: latest papers as small linked cards */
+.research-theme-latest ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-theme-latest li {
+  margin: 0;
+}
+
+.latest-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--background);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  text-decoration: none !important;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.latest-paper:hover {
+  transform: translateX(3px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.latest-paper-title {
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.latest-paper-meta {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--primary);
+}

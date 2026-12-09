@@ -57,10 +57,10 @@ We harness the power of AI for the **inverse design** and **optimisation** of me
 {% include section.html %}
 
 {% capture text %}
-Leveraging advanced metasurfaces to enhance optical computation and quantum optics, we aim to drive significant advancements in AI technology, enabling faster, more efficient data processing and analysis.
+Leveraging advanced **metasurfaces** to enhance **optical computation** and **quantum optics**, we aim to drive significant advancements in AI technology, enabling **faster, more efficient data processing** and analysis.
 {% endcapture %}
 {% capture text_ko %}
-첨단 메타표면을 활용해 광 연산과 양자광학의 성능을 높이고, 더 빠르고 효율적인 데이터 처리와 분석을 가능하게 하여 AI 기술의 발전을 이끄는 것을 목표로 합니다.
+첨단 **메타표면**을 활용해 **광 연산**과 **양자광학**의 성능을 높이고, **더 빠르고 효율적인 데이터 처리**와 분석을 가능하게 하여 AI 기술의 발전을 이끄는 것을 목표로 합니다.
 {% endcapture %}
 {% include research-theme.html
   title="Metaphotonics for AI"

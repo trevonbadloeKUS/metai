@@ -34,7 +34,8 @@
         {% endfor %}
         {% if match %}
           {% assign shown = shown | plus: 1 %}
-          <li><a href="{{ c.link }}">{{ c.title }}</a> <span class="research-theme-meta">{{ c.publisher | replace: "&amp;", "&" }}, {{ c.date | date: "%Y" }}</span></li>
+          {% assign c_pub = c.publisher | replace: "&amp;", "&" | strip %}
+          <li><a class="latest-paper" href="{{ c.link }}" target="_blank" rel="noopener noreferrer"><span class="latest-paper-title">{{ c.title }}</span><span class="latest-paper-meta">{{ site.data.journal_abbrev[c_pub] | default: c_pub }} · {{ c.date | date: "%Y" }}</span></a></li>
         {% endif %}
       {% endfor %}
       </ul>

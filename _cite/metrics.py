@@ -122,7 +122,10 @@ def crossref_counts(dois):
 
 def update_lab_and_papers():
     old = load(METRICS)
-    if str(old.get("updated", "")) == TODAY.isoformat():
+    fresh = str(old.get("updated", "")) == TODAY.isoformat()
+    # once a day; but if a Scholar key is available and today's numbers came
+    # from the fallback, try Scholar again
+    if fresh and (not KEY or old.get("source") == "Google Scholar"):
         print("lab metrics already updated today")
         return
 
@@ -187,9 +190,7 @@ def update_lab_and_papers():
 def update_members():
     old = load(MEMBERS)
     last = str(old.get("updated", ""))
-    if last and date.fromisoformat(last) > TODAY - timedelta(days=7):
-        print("member metrics updated within the last week")
-        return
+    weekly_due = not last or date.fromisoformat(last) <= TODAY - timedelta(days=7)
 
     members = dict(old.get("members", {}))
     for path in sorted(TEAM.glob("*.md")):
@@ -199,6 +200,14 @@ def update_members():
         slug = path.stem
         sid = scholar_id(links.get("google-scholar"))
         orcid = str(links.get("orcid") or "").strip()
+        if not sid and not orcid:
+            continue
+        # refresh everyone weekly; new members (or ones only found via the
+        # fallback while a Scholar key is now available) straight away
+        current = members.get(slug, {})
+        upgrade = KEY and sid and current.get("source") != "Google Scholar"
+        if not weekly_due and current and not upgrade:
+            continue
         result = None
         if KEY and sid:
             try:
@@ -214,7 +223,7 @@ def update_members():
             members[slug] = result
             print(slug, result)
 
-    save(MEMBERS, {"updated": TODAY.isoformat(), "members": members})
+    save(MEMBERS, {"updated": TODAY.isoformat() if weekly_due else last, "members": members})
 
 
 if __name__ == "__main__":

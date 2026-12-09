@@ -34,6 +34,39 @@ nav:
 <p class="metrics-note"><span class="en">Citations, h-index and i10-index from {{ site.data.metrics.source }}, updated {{ site.data.metrics.updated | date: "%-d %b %Y" }}.</span><span class="ko" lang="ko">피인용 수, h-index, i10-index: {{ site.data.metrics.source }} 기준, {{ site.data.metrics.updated | date: "%Y년 %-m월 %-d일" }} 업데이트</span></p>
 {% endif %}
 
+{% assign highlight_posts = "" | split: "" %}
+{% for post in site.posts %}
+  {% assign post_tags = post.tags | join: " " | downcase %}
+  {% if post_tags contains "front-cover" or post_tags contains "mostdownloaded" %}
+    {% assign highlight_posts = highlight_posts | push: post %}
+  {% endif %}
+{% endfor %}
+{% if highlight_posts.size > 0 %}
+{% include section.html %}
+
+<div class="home-block pub-highlights">
+  <div class="home-block-head">
+    <h2><span class="en">Highlights</span><span class="ko" lang="ko">주요 성과</span></h2>
+    <a class="home-more" href="{{ '/news/' | relative_url }}"><span class="en">All news</span><span class="ko" lang="ko">전체 소식</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <div class="home-grid">
+    {% for post in highlight_posts limit: 3 %}
+      {% assign post_tags = post.tags | join: " " | downcase %}
+      <a class="home-card" href="{{ post.url | relative_url }}">
+        <div class="home-card-media home-card-media-pub">
+          <img src="{{ post.image | relative_url }}" alt="" loading="lazy" {% include fallback.html %}>
+          <span class="highlight-ribbon">{% if post_tags contains "front-cover" %}<span class="en">Front cover</span><span class="ko" lang="ko">표지 논문</span>{% else %}<span class="en">Most downloaded</span><span class="ko" lang="ko">최다 다운로드</span>{% endif %}</span>
+        </div>
+        <div class="home-card-body">
+          <span class="home-card-date">{{ post.date | date: "%d %b %Y" }}</span>
+          <h3>{% if post.title_ko %}<span class="en">{{ post.title }}</span><span class="ko" lang="ko">{{ post.title_ko }}</span>{% else %}{{ post.title }}{% endif %}</h3>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
 {% include section.html %}
 
 {% include search-box.html %}
