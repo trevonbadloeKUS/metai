@@ -4,89 +4,136 @@ layout: default
 
 {% assign section = site.data.blog.sections | where: "id", page.section | first %}
 {% assign module = site.data.blog.modules | where: "id", page.module | first %}
+{% if module %}
+  {% assign siblings = site.blog | where: "module", page.module | sort: "part" %}
+  {% for s in siblings %}{% if s.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+  {% assign prev_i = i | minus: 1 %}
+  {% assign next_i = i | plus: 1 %}
+{% endif %}
 
-{% include section.html background=page.image %}
+{% include section.html background="images/post-header.svg" dark=true %}
 
-<div class="blog-crumbs">
-  <a href="{{ '/blog/' | relative_url }}">Blog</a>
-  {% if section %} › <a href="{{ '/blog/' | append: section.folder | append: '/' | relative_url }}">{{ section.name }}</a>{% endif %}
-  {% if module %} › {{ module.label }}: {{ module.name }}{% endif %}
+<p class="blog-crumbs blog-crumbs-banner">
+  <a href="{{ '/blog/' | relative_url }}"><span class="en">Blog</span><span class="ko" lang="ko">블로그</span></a>
+  {% if section %} › <a href="{{ '/blog/' | append: section.folder | append: '/' | relative_url }}"><span class="en">{{ section.name }}</span><span class="ko" lang="ko">{{ section.name_kr }}</span></a>{% endif %}
+  {% if module %} › <a href="{{ '/blog/study/' | relative_url }}#{{ module.id }}"><span class="en">{{ module.name }}</span><span class="ko" lang="ko">{{ module.name_kr }}</span></a>{% endif %}
+</p>
+
+<h1 class="center">{% if page.title_kr %}<span class="en">{{ page.title }}</span><span class="ko" lang="ko">{{ page.title_kr }}</span>{% else %}{{ page.title }}{% endif %}</h1>
+
+<div class="blog-banner-badges">
+  {% if section %}<span class="blog-badge blog-badge-on-dark"><span class="en">{{ section.name }}</span><span class="ko" lang="ko">{{ section.name_kr }}</span></span>{% endif %}
+  {% if module %}<span class="blog-badge blog-badge-on-dark-light"><span class="en">{{ module.label }}{% if page.part %} · Part {{ page.part }}{% if siblings.size > 1 %} of {{ siblings.size }}{% endif %}{% endif %}</span><span class="ko" lang="ko">{{ module.name_kr }}{% if page.part %} · {{ page.part }}편{% endif %}</span></span>{% endif %}
 </div>
-
-<div class="blog-badges">
-  {% if section %}<span class="blog-badge">{{ section.name }}</span>{% endif %}
-  {% if module %}<span class="blog-badge blog-badge-light">{{ module.label }} · {{ module.name }}{% if page.part %} · Part {{ page.part }}{% endif %}</span>{% endif %}
-</div>
-
-<h1 class="center">{{ page.title }}</h1>
-{% if page.title_kr %}<p class="center blog-title-kr">{{ page.title_kr }}</p>{% endif %}
 
 {%
   include post-info.html
   author=page.author
   published=page.date
-  updated=page.last_modified_at
   tags=page.tags
 %}
 
-{% if page.title_kr %}
-<p class="center"><a href="#korean-version">한국어 버전 ↓</a></p>
-{% endif %}
-
 {% include section.html %}
 
-{% if page.goals or page.prerequisites %}
-<div class="blog-box">
-  {% if page.goals %}
-  <strong>What you will learn</strong>
-  <ul>
-    {% for g in page.goals %}<li>{{ g }}</li>{% endfor %}
-  </ul>
-  {% endif %}
-  {% if page.prerequisites %}
-  <p class="blog-muted">Prerequisites: {{ page.prerequisites | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-  {% endif %}
-</div>
+{% comment %}
+  one reading column plus a side panel. section breaks inside the post are
+  turned into dividers, and the post is split at the "korean-version" heading
+  so the site's English / 한국어 switch shows one language at a time.
+{% endcomment %}
+{% assign body = content | replace: "<!-- section break -->", '<hr class="blog-divider">' %}
+{% assign ko_marker = '<h2 id="korean-version">' %}
+{% if body contains ko_marker %}
+  {% assign parts = body | split: ko_marker %}
+  {% assign body_en = parts[0] %}
+  {% assign body_ko = parts[1] | split: "</h2>" | shift | join: "</h2>" %}
+{% else %}
+  {% assign body_en = body %}
+  {% assign body_ko = "" %}
 {% endif %}
 
-{{ content }}
-
-{% if page.glossary %}
-{% include section.html %}
-<h2 id="glossary">Glossary · 용어집</h2>
-<table class="blog-glossary">
-  <thead><tr><th>English</th><th>한국어</th><th>Plain meaning</th></tr></thead>
-  <tbody>
-    {% for term in page.glossary %}
-    <tr><td><strong>{{ term.en }}</strong></td><td>{{ term.kr }}</td><td>{{ term.plain }}</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-{% endif %}
-
-{% include section.html %}
-
-{% if module %}
-  {% assign siblings = site.blog | where: "module", page.module | sort: "part" %}
-  {% for s in siblings %}
-    {% if s.url == page.url %}
-      {% assign i = forloop.index0 %}
+<div class="blog-post-grid">
+  <article class="blog-post-body">
+    {% if page.goals or page.prerequisites %}
+      <div class="blog-goals">
+        {% if page.goals %}
+          <p class="blog-goals-title"><span class="en">What you will learn</span><span class="ko" lang="ko">학습 목표</span></p>
+          {% if page.goals_kr %}
+            <ul class="en">{% for g in page.goals %}<li>{{ g }}</li>{% endfor %}</ul>
+            <ul class="ko" lang="ko">{% for g in page.goals_kr %}<li>{{ g }}</li>{% endfor %}</ul>
+          {% else %}
+            <ul>{% for g in page.goals %}<li>{{ g }}</li>{% endfor %}</ul>
+          {% endif %}
+        {% endif %}
+        {% if page.prerequisites %}
+          <p class="blog-prereq"><span class="en">Prerequisites: {{ page.prerequisites | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="ko" lang="ko">선수 지식: {{ page.prerequisites_kr | default: page.prerequisites | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></p>
+        {% endif %}
+      </div>
     {% endif %}
-  {% endfor %}
-  {% assign prev_i = i | minus: 1 %}
-  {% assign next_i = i | plus: 1 %}
-  <div class="post-nav">
-    <span>
-      {% if i > 0 %}
-        {% include icon.html icon="fa-solid fa-angle-left" %} Previous in {{ module.label | downcase }}<br>
-        <a href="{{ siblings[prev_i].url | relative_url }}">{{ siblings[prev_i].title }}</a>
-      {% endif %}
-    </span>
-    <span>
-      {% if siblings[next_i] %}
-        Next in {{ module.label | downcase }} {% include icon.html icon="fa-solid fa-angle-right" %}<br>
-        <a href="{{ siblings[next_i].url | relative_url }}">{{ siblings[next_i].title }}</a>
-      {% endif %}
-    </span>
-  </div>
-{% endif %}
+
+    {% if body_ko != "" %}
+      <div class="en">{{ body_en }}</div>
+      <div class="ko" lang="ko">{{ body_ko }}</div>
+    {% else %}
+      {{ body_en }}
+    {% endif %}
+
+    {% if page.glossary %}
+      <h2 id="glossary" class="blog-h2"><span class="en">Glossary</span><span class="ko" lang="ko">용어집</span></h2>
+      <div class="blog-table-wrap">
+        <table class="blog-glossary">
+          <thead><tr><th scope="col">English</th><th scope="col">한국어</th><th scope="col"><span class="en">Plain meaning</span><span class="ko" lang="ko">쉬운 설명</span></th></tr></thead>
+          <tbody>
+            {% for term in page.glossary %}
+              <tr><th scope="row">{{ term.en }}</th><td>{{ term.kr }}</td><td>{% if term.plain_kr %}<span class="en">{{ term.plain }}</span><span class="ko" lang="ko">{{ term.plain_kr }}</span>{% else %}{{ term.plain }}{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    {% if module %}
+      <div class="blog-series-nav" role="navigation" aria-label="Series">
+        {% if i > 0 %}
+          <a class="blog-series-prev" href="{{ siblings[prev_i].url | relative_url }}"><span class="blog-series-dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span class="en">Previous</span><span class="ko" lang="ko">이전 글</span></span>{{ siblings[prev_i].title }}</a>
+        {% else %}
+          <span class="blog-series-prev blog-series-none"><span class="en">{% if module.layer == "core" and module.id == "m1" %}Start of the curriculum{% else %}First post in this module{% endif %}</span><span class="ko" lang="ko">{% if module.id == "m1" %}커리큘럼의 시작{% else %}이 모듈의 첫 글{% endif %}</span></span>
+        {% endif %}
+        {% if siblings[next_i] %}
+          <a class="blog-series-next" href="{{ siblings[next_i].url | relative_url }}"><span class="blog-series-dir"><span class="en">Next</span><span class="ko" lang="ko">다음 글</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>{{ siblings[next_i].title }}</a>
+        {% else %}
+          <span class="blog-series-next blog-series-none"><span class="en">Next post coming soon</span><span class="ko" lang="ko">다음 글은 곧 올라옵니다</span></span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </article>
+
+  <aside class="blog-aside blog-post-aside">
+    {% if module %}
+      <div class="blog-panel">
+        <h3><span class="en">{{ module.label }} · {{ module.name }}</span><span class="ko" lang="ko">{{ module.name_kr }}</span></h3>
+        <ol class="blog-outline">
+          {% for s in siblings %}
+            <li{% if s.url == page.url %} class="current" aria-current="page"{% endif %}>{% if s.url == page.url %}{% if s.title_kr %}<span class="en">{{ s.title }}</span><span class="ko" lang="ko">{{ s.title_kr }}</span>{% else %}{{ s.title }}{% endif %}{% else %}<a href="{{ s.url | relative_url }}">{% if s.title_kr %}<span class="en">{{ s.title }}</span><span class="ko" lang="ko">{{ s.title_kr }}</span>{% else %}{{ s.title }}{% endif %}</a>{% endif %}</li>
+          {% endfor %}
+          {% for t in page.upcoming %}<li class="upcoming">{{ t }}</li>{% endfor %}
+        </ol>
+        <a class="blog-panel-link" href="{{ '/blog/study/' | relative_url }}#{{ module.id }}"><span class="en">Whole study path</span><span class="ko" lang="ko">전체 스터디 경로</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    {% endif %}
+
+    {% if page.reading %}
+      <div class="blog-panel">
+        <h3><span class="en">Further reading</span><span class="ko" lang="ko">더 읽을거리</span></h3>
+        <ul class="blog-reading">{% for r in page.reading %}<li>{{ r | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    {% if page.notebook %}
+      <a class="blog-panel blog-notebook" href="{{ page.notebook | relative_url }}"><i class="fa-solid fa-file-code" aria-hidden="true"></i> <span class="en">Download the Python notebook</span><span class="ko" lang="ko">Python 노트북 다운로드</span> (.ipynb)</a>
+    {% endif %}
+
+    {% if page.glossary %}
+      <a class="blog-panel blog-notebook" href="#glossary"><i class="fa-solid fa-book" aria-hidden="true"></i> <span class="en">Glossary for this post</span><span class="ko" lang="ko">이 글의 용어집</span> ({{ page.glossary.size }})</a>
+    {% endif %}
+  </aside>
+</div>

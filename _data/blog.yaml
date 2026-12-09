@@ -198,3 +198,12 @@ modules:
     label: Methods
     name: Nanofabrication and characterisation
     name_kr: 나노공정과 특성 평가
+
+# Korean names for the applied-series themes (used by the 한국어 switch)
+themes:
+  Imaging and sensing: 이미징과 센싱
+  Light shaping and display: 빛 제어와 디스플레이
+  Spin, chirality and topology: 스핀, 카이랄성, 위상
+  Active, intelligent and integrated: 능동형, 지능형, 집적형
+  Energy and thermal: 에너지와 열
+  Emerging: 새로운 분야

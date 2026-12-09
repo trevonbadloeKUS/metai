@@ -1,0 +1,116 @@
+---
+title: Blog
+nav:
+  order: 5.5
+  ko: 블로그
+  tooltip: Notes on light, nanophotonics and metasurfaces
+---
+
+{% include page-title.html
+  title="Blog"
+  title_ko="블로그"
+  text="Notes on light, nanophotonics, and metasurfaces, for our students and anyone learning the field."
+  text_ko="빛, 나노포토닉스, 메타표면에 대한 노트. 우리 연구실 학생들과 이 분야를 배우는 모든 분을 위해."
+%}
+
+{% assign core = site.data.blog.modules | where: "layer", "core" %}
+{% assign methods = site.data.blog.modules | where: "layer", "methods" %}
+{% assign themes = site.data.blog.modules | where: "layer", "series" | group_by: "theme" %}
+
+<div class="blog-path-card">
+<div class="blog-block-head">
+<h2><span class="en">Study path</span><span class="ko" lang="ko">스터디 경로</span></h2>
+<a class="home-more" href="{{ '/blog/study/' | relative_url }}#m1"><span class="en">Start here</span><span class="ko" lang="ko">여기서 시작</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+<p class="blog-lede"><span class="en">Four core modules run in order. Applied series, grouped by research theme, follow in any order, and the methods modules run alongside from Module 3.</span><span class="ko" lang="ko">네 개의 핵심 모듈을 순서대로 공부합니다. 연구 주제별 응용 시리즈는 순서에 상관없이 이어지고, 방법론 모듈은 모듈 3부터 함께 진행합니다.</span></p>
+
+<h3 class="blog-layer-title"><span class="en">Core modules</span><span class="ko" lang="ko">핵심 모듈</span></h3>
+<div class="blog-path">
+{% for m in core %}
+{% assign n = site.blog | where: "module", m.id | size %}
+<a class="blog-path-step{% if forloop.first %} blog-path-start{% endif %}" href="{{ '/blog/study/' | relative_url }}#{{ m.id }}">
+<span class="blog-path-label"><span class="en">{{ m.label }}</span><span class="ko" lang="ko">모듈 {{ forloop.index }}</span></span>
+<span class="blog-path-name"><span class="en">{{ m.name }}</span><span class="ko" lang="ko">{{ m.name_kr }}</span></span>
+<span class="blog-path-count">{{ n }} <span class="en">{% if n == 1 %}post{% else %}posts{% endif %}</span><span class="ko" lang="ko">편</span></span>
+</a>
+{% endfor %}
+</div>
+
+<h3 class="blog-layer-title"><span class="en">Applied series</span><span class="ko" lang="ko">응용 시리즈</span></h3>
+<div class="blog-themes">
+{% for t in themes %}
+<div class="blog-theme">
+<strong><span class="en">{{ t.name }}</span><span class="ko" lang="ko">{{ site.data.blog.themes[t.name] | default: t.name }}</span></strong>
+<div class="blog-theme-links">
+{% for m in t.items %}<a href="{{ '/blog/study/' | relative_url }}#{{ m.id }}"><span class="en">{{ m.name }}</span><span class="ko" lang="ko">{{ m.name_kr }}</span></a>{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+
+<h3 class="blog-layer-title"><span class="en">Methods, alongside</span><span class="ko" lang="ko">함께 배우는 방법론</span></h3>
+<div class="blog-path blog-path-methods">
+{% for m in methods %}
+<a class="blog-path-step" href="{{ '/blog/study/' | relative_url }}#{{ m.id }}">
+<span class="blog-path-label"><span class="en">Methods</span><span class="ko" lang="ko">방법론</span></span>
+<span class="blog-path-name"><span class="en">{{ m.name }}</span><span class="ko" lang="ko">{{ m.name_kr }}</span></span>
+</a>
+{% endfor %}
+</div>
+</div>
+
+{% include section.html %}
+
+{% assign latest = site.blog | sort: "date" | reverse %}
+{% assign sims = latest | where_exp: "p", "p.try_it" %}
+
+<div class="blog-main">
+<div class="blog-feed">
+<div class="blog-block-head">
+<h2><span class="en">Latest</span><span class="ko" lang="ko">최신 글</span></h2>
+</div>
+<div class="blog-chips" role="group" aria-label="Filter by section">
+<button type="button" class="blog-chip active" data-filter="all"><span class="en">All</span><span class="ko" lang="ko">전체</span></button>
+{% for s in site.data.blog.sections %}
+<button type="button" class="blog-chip" data-filter="{{ s.id }}"><span class="en">{{ s.name }}</span><span class="ko" lang="ko">{{ s.name_kr }}</span></button>
+{% endfor %}
+</div>
+<div class="blog-list">
+{% for p in latest %}{% include blog-card.html post=p %}{% endfor %}
+</div>
+<p class="blog-empty"{% if latest.size > 0 %} hidden{% endif %}><span class="en">No posts here yet. The first posts are coming soon.</span><span class="ko" lang="ko">아직 글이 없습니다. 곧 첫 글이 올라옵니다.</span></p>
+</div>
+
+<aside class="blog-aside">
+<div class="blog-panel">
+<h3><span class="en">Glossary</span><span class="ko" lang="ko">용어집</span></h3>
+<p><span class="en">Every term from every post, in English and Korean, with a plain-language explanation.</span><span class="ko" lang="ko">모든 글의 용어를 영어·한국어와 쉬운 설명으로 모았습니다.</span></p>
+<label for="blog-glossary-search"><span class="en">Look up a term</span><span class="ko" lang="ko">용어 찾기</span></label>
+<input id="blog-glossary-search" type="search" placeholder="phase, 위상, metasurface…" autocomplete="off">
+<ul class="blog-glossary-results" aria-live="polite"></ul>
+<script type="application/json" id="blog-glossary-data">[{% assign first = true %}{% for p in site.blog %}{% for g in p.glossary %}{% unless first %},{% endunless %}{% assign first = false %}{"en":{{ g.en | jsonify }},"kr":{{ g.kr | jsonify }},"plain":{{ g.plain | jsonify }},"url":{{ p.url | relative_url | append: '#glossary' | jsonify }},"post":{{ p.title | jsonify }}}{% endfor %}{% endfor %}]</script>
+</div>
+
+<div class="blog-panel">
+<h3><span class="en">Simulations</span><span class="ko" lang="ko">시뮬레이션 모음</span></h3>
+{% if sims.size > 0 %}
+<ul class="blog-sims">
+{% for p in sims %}<li><a href="{{ p.url | relative_url }}"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> {{ p.title }}</a></li>{% endfor %}
+</ul>
+{% else %}
+<p class="blog-muted"><span class="en">Interactive simulations will be listed here.</span><span class="ko" lang="ko">인터랙티브 시뮬레이션이 여기에 모입니다.</span></p>
+{% endif %}
+</div>
+
+<div class="blog-panel">
+<h3><span class="en">Sections</span><span class="ko" lang="ko">섹션</span></h3>
+<ul class="blog-section-links">
+{% for s in site.data.blog.sections %}
+{% assign sn = site.blog | where: "section", s.id | size %}
+<li><a href="{{ '/blog/' | append: s.folder | append: '/' | relative_url }}"><span class="en">{{ s.name }}</span><span class="ko" lang="ko">{{ s.name_kr }}</span></a><span class="blog-count">{{ sn }}</span></li>
+{% endfor %}
+</ul>
+<p class="blog-muted"><span class="en">Study posts follow the modules in order. Deep dives, Perspectives, Industry briefs, and Classic papers appear in between.</span><span class="ko" lang="ko">스터디 글은 모듈 순서로 이어집니다. 심층 분석, 전망, 업계 동향, 고전 논문은 수시로 올라옵니다.</span></p>
+</div>
+</aside>
+</div>
