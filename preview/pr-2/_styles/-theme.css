@@ -1,0 +1,69 @@
+[data-dark=false] {
+  --primary: #8c001a;
+  --secondary: #ffffff;
+  --text: #000000;
+  --text-alt: #ffffff;
+  --background: #ffffff;
+  --background-alt: #fbf2f3;
+  --light-gray: #e0e0e0;
+  --gray: #808080;
+  --dark-gray: #404040;
+  --overlay: #00000020;
+  --header_colour: #ffffff;
+  --header_accent: #8c001a;
+  --hover: #ddbd2f;
+  --primary_lighter: #d55368;
+  --student-highlight: #4169e1;
+  --metai-logo-crimson: #8c001a;
+  --metai-logo-text: #22262e;
+  --metai-logo-subtext: #2c313a;
+  --metai-logo-bg: #ffffff;
+}
+
+[data-dark=true] {
+  --primary: #e02447;
+  --secondary: #252525;
+  --text: #ffffff;
+  --text-alt: #000000;
+  --background: #181818;
+  --background-alt: #211618;
+  --light-gray: #404040;
+  --gray: #808080;
+  --dark-gray: #b0b0b0;
+  --overlay: #ffffff10;
+  --header_colour: #181818;
+  --header_accent: #e02447;
+  --hover: #ddbd2f;
+  --primary_lighter: #d55368;
+  --student-highlight: #6e8dff;
+  --metai-logo-crimson: #e02447;
+  --metai-logo-text: #e5e9f0;
+  --metai-logo-subtext: #b8c0ce;
+  --metai-logo-bg: #181818;
+}
+
+:root {
+  --title: "Inter", "Noto Sans KR", sans-serif;
+  --heading: "Inter", "Noto Sans KR", sans-serif;
+  --body: "Inter", "Noto Sans KR", sans-serif;
+  --code: "Roboto Mono", monospace;
+  --large: 1.2rem;
+  --xl: 1.4rem;
+  --xxl: 1.6rem;
+  --thin: 200;
+  --regular: 400;
+  --semi-bold: 500;
+  --bold: 600;
+  --spacing: 2;
+  --compact: 1.5;
+  --rounded: 3px;
+  --rounded_portrait: 20px;
+  --shadow: 0 0 10px 0 var(--overlay);
+  --transition: 0.2s ease;
+}
+
+* {
+  font-synthesis: none !important;
+}
+
+/*# sourceMappingURL=-theme.css.map */

@@ -1,0 +1,223 @@
+section {
+  padding: 28px max(28px, (100% - 1000px) / 2);
+  transition: background var(--transition), color var(--transition);
+}
+
+section[data-size=wide] {
+  padding: 28px;
+}
+
+section[data-size=full] {
+  padding: 0;
+}
+
+section[data-size=full] > * {
+  margin: 0;
+  border-radius: 0;
+}
+
+section[data-size=full] img {
+  border-radius: 0;
+}
+
+main > section:last-of-type {
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+main > section:nth-of-type(odd) {
+  background: var(--background);
+  overflow: hidden;
+}
+
+main > section:nth-of-type(even) {
+  background: var(--background-alt);
+  overflow: hidden;
+}
+
+/* page heading at the top of each main page */
+.page-title {
+  margin: 8px 0 18px;
+}
+
+.page-title-with-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.page-title-action {
+  flex-shrink: 0;
+  min-height: 40px;
+  margin-bottom: 4px;
+  padding: 0 18px;
+  font-size: 0.92em;
+  border: 1px solid var(--light-gray);
+  background: var(--background);
+  color: var(--text) !important;
+}
+
+.page-title-action:hover {
+  filter: none;
+  border-color: var(--primary);
+  color: var(--primary) !important;
+}
+
+.page-title-action-ext {
+  font-size: 0.75em;
+  opacity: 0.6;
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.page-title-text {
+  margin: 6px 0 0;
+  color: var(--dark-gray);
+  text-align: left !important;
+}
+
+/* research themes: text beside image */
+.research-theme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.research-theme[data-flip] .research-theme-text {
+  order: 2;
+}
+
+.research-theme-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: block;
+}
+
+.research-theme-text h2 {
+  margin-top: 0;
+}
+
+.research-theme-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+
+.research-theme-label {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--dark-gray);
+  margin-right: 4px;
+}
+
+.research-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  color: var(--primary) !important;
+  font-size: 0.85em;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.research-chip:hover {
+  background: var(--primary);
+  color: #ffffff !important;
+}
+
+.research-theme-latest ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  text-align: left;
+}
+
+.research-theme-latest li {
+  margin: 4px 0;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+.research-theme-meta {
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+.pub-topics {
+  justify-content: center;
+}
+
+@media (max-width: 800px) {
+  .research-theme {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .research-theme[data-flip] .research-theme-text {
+    order: 0;
+  }
+}
+.research-theme-latest,
+.research-theme-latest li,
+.research-theme-text .research-theme-label {
+  text-align: left !important;
+  display: block;
+}
+
+.research-theme-topics .research-theme-label {
+  display: inline;
+}
+
+/* publications: jump to a year */
+.year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.year-jump-label {
+  margin-right: 6px;
+  font-size: 0.85em;
+  color: var(--dark-gray);
+}
+
+.year-jump a {
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--light-gray);
+  background: var(--background);
+  font-size: 0.85em;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.year-jump a span {
+  margin-left: 2px;
+  color: var(--gray);
+  font-size: 0.85em;
+}
+
+.year-jump a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* leave room for the sticky header when jumping to a year */
+h3[id] {
+  scroll-margin-top: 110px;
+}
+
+/*# sourceMappingURL=section.css.map */
