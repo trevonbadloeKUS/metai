@@ -3,7 +3,7 @@
 
 // colors
 [data-dark="false"] {
-  --primary: #872535;
+  --primary: #8c001a;   // MetAI / KU crimson (same as the logo)
   --secondary: #ffffff;
   --text: #000000;
   --text-alt: #ffffff;
@@ -13,13 +13,19 @@
   --gray: #808080;
   --dark-gray: #404040;
   --overlay: #00000020;
-  --header_colour: #872535;
+  --header_colour: #ffffff;
+  --header_accent: #8c001a;
   --hover: #ddbd2f;
   --primary_lighter: #d55368;
   --student-highlight: #4169e1;
+  // MetAI logo (images/logo.svg reads these)
+  --metai-logo-crimson: #8c001a;
+  --metai-logo-text: #22262e;
+  --metai-logo-subtext: #2c313a;
+  --metai-logo-bg: #ffffff;
 }
 [data-dark="true"] {
-  --primary: #872535;
+  --primary: #e02447;   // lighter crimson for legibility on dark backgrounds
   --secondary: #252525;
   --text: #ffffff;
   --text-alt: #000000;
@@ -29,10 +35,16 @@
   --gray: #808080;
   --dark-gray: #b0b0b0;
   --overlay: #ffffff10;
-  --header_colour: #872535;
+  --header_colour: #181818;
+  --header_accent: #e02447;
   --hover: #ddbd2f;
   --primary_lighter: #d55368;
   --student-highlight: #6e8dff;
+  // MetAI logo (images/logo.svg reads these)
+  --metai-logo-crimson: #e02447;
+  --metai-logo-text: #e5e9f0;
+  --metai-logo-subtext: #b8c0ce;
+  --metai-logo-bg: #181818;
 
 }
 

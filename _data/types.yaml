@@ -141,7 +141,7 @@ help:
 
 info:
   icon: fa-solid fa-circle-info
-  color: "#872535"
+  color: "#8c001a"
 
 success:
   icon: fa-solid fa-circle-check

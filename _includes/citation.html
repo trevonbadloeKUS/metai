@@ -76,8 +76,19 @@
       </div>
 
       {% if citation.type != "book chapter" %}
-        {% assign journal_key = citation.publisher %}
-        {% assign journal_data = site.data.journal_details_26 | where: "Journal", journal_key | first %}
+        {% comment %}
+          Match the journal by name, ignoring "&amp;" vs "&", letter case and stray spaces
+          (citation metadata often stores "&" HTML-escaped, the journal table may not).
+        {% endcomment %}
+        {% assign journal_key = citation.publisher | replace: "&amp;", "&" | strip | downcase %}
+        {% assign journal_data = nil %}
+        {% for journal in site.data.journal_details_26 %}
+          {% assign candidate = journal.Journal | replace: "&amp;", "&" | strip | downcase %}
+          {% if candidate == journal_key %}
+            {% assign journal_data = journal %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
 
         {% if journal_data %}
 

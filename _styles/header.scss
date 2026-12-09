@@ -75,6 +75,13 @@ header a {
   align-items: center;
 }
 
+/* MetAI lockup (inline SVG): keep its proportions */
+.logo > svg.metai-logo {
+  width: auto;
+  aspect-ratio: 452 / 110;
+  display: block;
+}
+
 .title-text {
   display: flex;
   justify-content: flex-start;
@@ -137,12 +144,12 @@ nav {
 }
 
 nav > a:hover {
-  color: var(--hover);
+  color: var(--header_accent);
 }
 
 .active {
-  color: var(--hover);
-  border-bottom: 3px solid var(--hover);
+  color: var(--header_accent);
+  border-bottom: 3px solid var(--header_accent);
 }
 
 

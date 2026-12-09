@@ -2,7 +2,8 @@
 title: MetAI Lab
 subtitle: Metaphotonics and AI Convergence Lab
 description: Metamaterials and AI research at Korea University Sejong Campus
-header: images/wave_footer_image.jpeg
+header-dark: auto  # follow the visitor's light/dark mode (new logo needs a light header)
+logo-text: false   # the logo lockup already includes "MetAI Lab" and the tagline
 footer: images/wave_footer_image.jpeg
 proofer: false
 
