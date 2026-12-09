@@ -46,10 +46,18 @@ sitemap: false
         <p class="cv-affil">MetAI Lab (Metaphotonics &amp; AI)</p>
         {% if mm %}
           <div class="cv-metrics">
-            <span><b>{{ mm.citations }}</b> citations</span>
+            {% assign c_num = mm.citations | plus: 0 %}
+            {% if c_num >= 1000 %}
+              {% assign c_k = c_num | divided_by: 1000 %}
+              {% assign c_rest = c_num | modulo: 1000 | prepend: "00" | slice: -3, 3 %}
+              {% assign c_text = c_k | append: "," | append: c_rest %}
+            {% else %}
+              {% assign c_text = c_num %}
+            {% endif %}
+            <span><b>{{ c_text }}</b> citations</span>
             <span>h-index <b>{{ mm.h_index }}</b></span>
-            <span>i10-index <b>{{ mm.i10_index }}</b></span>
-            <span>({{ mm.source }}, {{ site.data.member_metrics.updated | date: "%b %Y" }})</span>
+            {% if mm.i10_index %}<span>i10-index <b>{{ mm.i10_index }}</b></span>{% endif %}
+            <span class="cv-metrics-source">{{ mm.source }}, {{ site.data.member_metrics.updated | date: "%b %Y" }}</span>
           </div>
         {% endif %}
       </div>
@@ -58,7 +66,7 @@ sitemap: false
         {% if m.links.email %}<div><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ m.links.email }}">{{ m.links.email }}</a></div>{% endif %}
         {% if scholar and scholar != "" %}<div><i class="fa-brands fa-google-scholar"></i> <a href="{{ scholar }}">Google Scholar</a></div>{% endif %}
         {% if m.links.orcid %}<div><i class="fa-brands fa-orcid"></i> <a href="https://orcid.org/{{ m.links.orcid }}">{{ m.links.orcid }}</a></div>{% endif %}
-        {% if m.links.linkedin %}<div><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/{{ m.links.linkedin }}">linkedin.com/in/{{ m.links.linkedin }}</a></div>{% endif %}
+        {% if m.links.linkedin %}{% assign li = m.links.linkedin | strip %}{% unless li contains "http" %}{% assign li = "https://www.linkedin.com/in/" | append: li %}{% endunless %}{% assign li_text = li | remove: "https://" | remove: "http://" | remove: "www." | remove_last: "/" %}<div><i class="fa-brands fa-linkedin"></i> <a href="{{ li }}">{{ li_text }}</a></div>{% endif %}
         <div><i class="fa-solid fa-globe"></i> <a href="{{ m.url | absolute_url }}">metai.korea.ac.kr</a></div>
       </div>
     </header>
