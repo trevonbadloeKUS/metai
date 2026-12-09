@@ -1,0 +1,14 @@
+{% assign p = include.post %}
+{% assign sec = site.data.blog.sections | where: "id", p.section | first %}
+{% assign mod = site.data.blog.modules | where: "id", p.module | first %}
+<div class="blog-card">
+  <div class="blog-badges">
+    {% if sec %}<span class="blog-badge">{{ sec.name }}</span>{% endif %}
+    {% if mod %}<span class="blog-badge blog-badge-light">{{ mod.label }} · {{ mod.name }}{% if p.part %} · Part {{ p.part }}{% endif %}</span>{% endif %}
+    <span class="blog-muted">{{ p.date | date: "%-d %b %Y" }}</span>
+  </div>
+  <a class="blog-card-title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+  {% if p.title_kr %}<div class="blog-muted">{{ p.title_kr }}</div>{% endif %}
+  {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+  {% if p.try_it %}<span class="blog-try">Try it: {{ p.try_it }}</span>{% endif %}
+</div>

@@ -1,0 +1,89 @@
+# Blog structure: sections and the Study curriculum.
+# Posts live in _blog/<section folder>/ and set `section` and (for Study) `module` and `part` in front matter.
+
+sections:
+  - id: study
+    folder: study
+    name: Study
+    name_kr: 스터디
+    blurb: A structured curriculum from wave optics through nanophotonics to metasurface design.
+    blurb_kr: 파동광학에서 나노포토닉스, 메타표면 설계까지 이어지는 커리큘럼.
+  - id: deep-dive
+    folder: deep-dives
+    name: Deep dives
+    name_kr: 심층 분석
+    blurb: One topic explored in depth, sometimes prompted by big news.
+    blurb_kr: 하나의 주제를 깊이 있게 다룹니다.
+  - id: perspectives
+    folder: perspectives
+    name: Perspectives
+    name_kr: 전망
+    blurb: Where metasurfaces could matter in robots, drones, bio-imaging, cars and space.
+    blurb_kr: 로봇, 드론, 바이오 이미징, 자동차, 우주 분야에서 메타표면의 가능성.
+  - id: industry
+    folder: industry
+    name: Industry briefs
+    name_kr: 업계 동향
+    blurb: A monthly digest of photonics business news, with a line of commentary on each item.
+    blurb_kr: 매월 광학·포토닉스 업계 소식을 코멘트와 함께 정리합니다.
+  - id: classic-paper
+    folder: classic-papers
+    name: Classic papers
+    name_kr: 고전 논문
+    blurb: The story and physics behind landmark papers.
+    blurb_kr: 이 분야를 만든 논문들의 이야기와 물리.
+
+modules:
+  # core modules, in order
+  - id: m1
+    layer: core
+    label: Module 1
+    name: Wave optics foundations
+    name_kr: 파동광학 기초
+  - id: m2
+    layer: core
+    label: Module 2
+    name: Light in matter
+    name_kr: 물질 속의 빛
+  - id: m3
+    layer: core
+    label: Module 3
+    name: Nanophotonics
+    name_kr: 나노포토닉스
+  - id: m4
+    layer: core
+    label: Module 4
+    name: Metasurface fundamentals
+    name_kr: 메타표면 기초
+  # applied series, after the core
+  - id: metalens
+    layer: series
+    label: Series
+    name: Metalenses
+    name_kr: 메타렌즈
+  - id: holography
+    layer: series
+    label: Series
+    name: Holography
+    name_kr: 홀로그래피
+  - id: waveguides-ar
+    layer: series
+    label: Series
+    name: Waveguides and AR
+    name_kr: 도파로와 AR
+  # methods, alongside from Module 3
+  - id: cem
+    layer: methods
+    label: Methods
+    name: Computational electromagnetics
+    name_kr: 전산 전자기학
+  - id: ai
+    layer: methods
+    label: Methods
+    name: AI for photonics
+    name_kr: 포토닉스를 위한 AI
+  - id: nanofab
+    layer: methods
+    label: Methods
+    name: Nanofabrication and characterisation
+    name_kr: 나노공정과 특성 평가

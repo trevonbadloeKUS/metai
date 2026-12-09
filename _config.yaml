@@ -36,6 +36,11 @@ defaults:
       type: "posts"
     values:
       layout: post
+  # markdown files in /_blog
+  - scope:
+      type: "blog"
+    values:
+      layout: blog-post
 
 collections:
   # generate page for each team member
@@ -44,6 +49,11 @@ collections:
   # generate page for each post
   posts:
     output: true
+  # blog: study notes, deep dives, perspectives, industry briefs, classic papers
+  # one subfolder per section, e.g. _blog/study/2027-01-05-light-as-a-wave.md
+  blog:
+    output: true
+    permalink: /blog/:path/
 
 # jekyll plugins
 plugins:

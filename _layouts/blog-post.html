@@ -1,0 +1,92 @@
+---
+layout: default
+---
+
+{% assign section = site.data.blog.sections | where: "id", page.section | first %}
+{% assign module = site.data.blog.modules | where: "id", page.module | first %}
+
+{% include section.html background=page.image %}
+
+<div class="blog-crumbs">
+  <a href="{{ '/blog/' | relative_url }}">Blog</a>
+  {% if section %} › <a href="{{ '/blog/' | append: section.folder | append: '/' | relative_url }}">{{ section.name }}</a>{% endif %}
+  {% if module %} › {{ module.label }}: {{ module.name }}{% endif %}
+</div>
+
+<div class="blog-badges">
+  {% if section %}<span class="blog-badge">{{ section.name }}</span>{% endif %}
+  {% if module %}<span class="blog-badge blog-badge-light">{{ module.label }} · {{ module.name }}{% if page.part %} · Part {{ page.part }}{% endif %}</span>{% endif %}
+</div>
+
+<h1 class="center">{{ page.title }}</h1>
+{% if page.title_kr %}<p class="center blog-title-kr">{{ page.title_kr }}</p>{% endif %}
+
+{%
+  include post-info.html
+  author=page.author
+  published=page.date
+  updated=page.last_modified_at
+  tags=page.tags
+%}
+
+{% if page.title_kr %}
+<p class="center"><a href="#korean-version">한국어 버전 ↓</a></p>
+{% endif %}
+
+{% include section.html %}
+
+{% if page.goals or page.prerequisites %}
+<div class="blog-box">
+  {% if page.goals %}
+  <strong>What you will learn</strong>
+  <ul>
+    {% for g in page.goals %}<li>{{ g }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if page.prerequisites %}
+  <p class="blog-muted">Prerequisites: {{ page.prerequisites | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+{{ content }}
+
+{% if page.glossary %}
+{% include section.html %}
+<h2 id="glossary">Glossary · 용어집</h2>
+<table class="blog-glossary">
+  <thead><tr><th>English</th><th>한국어</th><th>Plain meaning</th></tr></thead>
+  <tbody>
+    {% for term in page.glossary %}
+    <tr><td><strong>{{ term.en }}</strong></td><td>{{ term.kr }}</td><td>{{ term.plain }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% include section.html %}
+
+{% if module %}
+  {% assign siblings = site.blog | where: "module", page.module | sort: "part" %}
+  {% for s in siblings %}
+    {% if s.url == page.url %}
+      {% assign i = forloop.index0 %}
+    {% endif %}
+  {% endfor %}
+  {% assign prev_i = i | minus: 1 %}
+  {% assign next_i = i | plus: 1 %}
+  <div class="post-nav">
+    <span>
+      {% if i > 0 %}
+        {% include icon.html icon="fa-solid fa-angle-left" %} Previous in {{ module.label | downcase }}<br>
+        <a href="{{ siblings[prev_i].url | relative_url }}">{{ siblings[prev_i].title }}</a>
+      {% endif %}
+    </span>
+    <span>
+      {% if siblings[next_i] %}
+        Next in {{ module.label | downcase }} {% include icon.html icon="fa-solid fa-angle-right" %}<br>
+        <a href="{{ siblings[next_i].url | relative_url }}">{{ siblings[next_i].title }}</a>
+      {% endif %}
+    </span>
+  </div>
+{% endif %}
