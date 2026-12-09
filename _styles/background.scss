@@ -19,3 +19,35 @@
   opacity: 0.25;
   z-index: -1;
 }
+
+/* news post header: full-strength crimson banner instead of a faded photo */
+.background[style*="post-header.svg"]:before {
+  opacity: 1;
+  background-position: 50% 100%;
+}
+
+.background[style*="post-header.svg"] {
+  --text: #ffffff;
+  color: #ffffff;
+}
+
+.background[style*="post-header.svg"] a:not(.tag) {
+  color: #ffffff !important;
+}
+
+.background[style*="post-header.svg"] * {
+  color: #ffffff !important;
+}
+
+.background[style*="post-header.svg"] .tag {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: transparent !important;
+}
+
+.background[style*="post-header.svg"] .tag:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+.background[style*="post-header.svg"] .tags {
+  justify-content: center;
+}
