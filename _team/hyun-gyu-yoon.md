@@ -1,6 +1,6 @@
 ---
 name: Hyun Gyu Yoon (윤현규)
-image: team/photos/undergraduate/hyun-gyu-yoon.png
+image: team/photos/undergraduate/hyun-gyu-yoon.jpg
 role: undergrad
 joined: '2026-09'   # year-month joined MetAI Lab (shown on the Team page)
 pub_name: Hyun Gyu Yoon

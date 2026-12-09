@@ -45,7 +45,7 @@ bachelor:
 links:
   home-page: https://trevonbadloekus.github.io/metai
   orcid:
-  google-scholar: aVP_G7oAAAAJ
+  google-scholar: https://scholar.google.com/citations?user=aVP_G7oAAAAJ&hl=en
   instagram: kimchi_and_tea
   linkedin:
   email: trevon@korea.ac.kr

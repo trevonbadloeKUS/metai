@@ -29,9 +29,10 @@ The field of metaphotonics combines **metamaterials** - artificial materials wit
 {% endcapture %}
 {% include research-theme.html
   title="Metaphotonics"
+  theme="metaphotonics"
   title_ko="메타포토닉스"
   text_ko=text_ko
-  image="/images/research/metaphotonics.png"
+  image="/images/research/metaphotonics.jpg"
   tags="metalens, metahologram, structural colour, active photonics"
   text=text
 %}
@@ -46,9 +47,10 @@ We harness the power of AI for the **inverse design** and **optimisation** of me
 {% endcapture %}
 {% include research-theme.html
   title="AI for Metaphotonics"
+  theme="ai-for-metaphotonics"
   title_ko="메타포토닉스를 위한 AI"
   text_ko=text_ko
-  image="/images/research/ai-meta.png"
+  image="/images/research/ai-meta.jpg"
   tags="machine learning, inverse design, reinforcement learning, optimisation"
   text=text
   flip=true
@@ -64,9 +66,10 @@ Leveraging advanced **metasurfaces** to enhance **optical computation** and **qu
 {% endcapture %}
 {% include research-theme.html
   title="Metaphotonics for AI"
+  theme="metaphotonics-for-ai"
   title_ko="AI를 위한 메타포토닉스"
   text_ko=text_ko
-  image="/images/research/meta-ai.png"
+  image="/images/research/meta-ai.jpg"
   tags="imaging, edge detection, compressive sensing, depth sensing"
   text=text
 %}

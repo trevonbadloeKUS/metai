@@ -1,0 +1,21 @@
+{% comment %}
+  Sets `paper_themes` (array of theme ids from _data/research_themes.yaml) for a paper's tags.
+  Params: tags (array or string)
+{% endcomment %}
+{% assign pt_tags = include.tags | join: "|" | downcase | split: "|" %}
+{% assign paper_themes = "" | split: "" %}
+{% assign pt_default = nil %}
+{% for th in site.data.research_themes %}
+  {% if th.default %}{% assign pt_default = th.id %}{% endif %}
+  {% assign th_tags = th.tags | join: "|" | downcase | split: "|" %}
+  {% for t in pt_tags %}
+    {% assign t_s = t | strip %}
+    {% if th_tags contains t_s %}
+      {% assign paper_themes = paper_themes | push: th.id %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if paper_themes.size == 0 and pt_default %}
+  {% assign paper_themes = paper_themes | push: pt_default %}
+{% endif %}

@@ -4,6 +4,8 @@ layout: default
 
 {% include section.html %}
 
+<h1 class="sr-only">{{ page.name }}</h1>
+
 {% capture floatcontent %}
 
 {% include portrait.html lookup=page.slug %}
@@ -45,39 +47,30 @@ layout: default
   <div class = "bio" > {{ page.bio }} </div>
 {% endif %}
 
-<!-- ACADEMIC APPOINTMENTS (PI) -->
-{% if page.role ==  "pi" %}
-  <div class = "bio-heading"> Academic Appointments </div>
+<!-- ACADEMIC APPOINTMENTS (PI) / CURRENT POSITION -->
+<div class="bio-heading">{% if page.role == "pi" %}Academic Appointments{% else %}Current Position{% endif %}</div>
+<ul>
   {% for current in page.current %}
-    <ul> 
-      <li> <div class = "bio-info"> <a href="{{ current.link }}">{{ current.department }}</a>, {{ current.school }}</div></li>
-    <div class = "bio-info-etc" > {{ current.position }} ({{ current.date }})</div></ul>
+  <li>
+    <div class="bio-info"><a href="{{ current.link }}">{{ current.department }}</a>, {{ current.school }}</div>
+    <div class="bio-info-etc">{{ current.position }}{% if current.date %} ({{ current.date }}){% endif %}</div>
+  </li>
   {% endfor %}
-{% endif %}
-
-<!-- CURRENT POSITION (Student/Postdoc) -->
-{% if page.role !=  "pi" %}
-  <div class = "bio-heading"> Current Position </div>
-  {% for current in page.current %}
-    <ul> 
-      <li> <div class = "bio-info"> <a href="{{ current.link }}">{{ current.department }}</a>, {{ current.school }}</div></li>
-    <div class = "bio-info-etc" >{{ current.position }} ({{ current.date }})</div></ul>
-  {% endfor %}
-{% endif %}
+</ul>
 
 <!-- EXPERIENCE -->
 {% if page.experience[0].position %}
   {% include section.html %}
 
-  <div class = "bio-heading"> Experience </div>
-  {% for experience in page.experience %}
-  <ul> 
-    <li> <div class = "bio-info"> <a href="{{ experience.link }}">{{ experience.department }}</a>, {{ experience.school }}
-      <span class = "bio-info-etc"> ({{ experience.date }})</span></li>
-  <div class = "bio-info-etc" >{{ experience.position }} {% if experience.etc %} [{{ experience.etc }}] {% endif %}
-    <br class= "bio-info-etc"> Advisor: {{ experience.advisor}}</div>
-  </div></ul>
-  {% endfor %}  
+  <div class="bio-heading">Experience</div>
+  <ul>
+    {% for experience in page.experience %}
+    <li>
+      <div class="bio-info"><a href="{{ experience.link }}">{{ experience.department }}</a>, {{ experience.school }} <span class="bio-info-etc">({{ experience.date }})</span></div>
+      <div class="bio-info-etc">{{ experience.position }}{% if experience.etc %} [{{ experience.etc }}]{% endif %}{% if experience.advisor %}<br>Advisor: {{ experience.advisor }}{% endif %}</div>
+    </li>
+    {% endfor %}
+  </ul>
 {% endif %}
 
 
@@ -88,39 +81,36 @@ layout: default
 {% if page.phd[0].degree or page.master[0].degree or page.bachelor[0].degree %}
   {% include section.html %}
 
-  <div class = "bio-heading"> Education </div>
-
-  {% if page.phd[0].degree %}
+  <div class="bio-heading">Education</div>
+  <ul>
+    {% if page.phd[0].degree %}
       {% for phd in page.phd %}
-        <ul> 
-          <li> <div class = "bio-info"> {{ phd.degree }} <a href="{{ phd.link }}">{{ phd.department }}</a>, {{ phd.school }}</li>
-        <span class = "bio-info-etc" > {% if phd.etc %} [ {{ phd.etc }} ] {% endif %}({{ phd.date }})</span>
-          <div class= "bio-info-etc"> Advisor: <a href="{{ phd.advisor-site }}">{{ phd.advisor }}</a></div>
-          <div class= "bio-info-etc"> Dissertation title: {{ phd.dissertation}}</div>
-        </div></ul>
+      <li>
+        <div class="bio-info">{{ phd.degree }} <a href="{{ phd.link }}">{{ phd.department }}</a>, {{ phd.school }}</div>
+        <div class="bio-info-etc">{% if phd.etc %}[{{ phd.etc }}] {% endif %}({{ phd.date }})</div>
+        {% if phd.advisor %}<div class="bio-info-etc">Advisor: {% if phd.advisor-site %}<a href="{{ phd.advisor-site }}">{{ phd.advisor }}</a>{% else %}{{ phd.advisor }}{% endif %}</div>{% endif %}
+        {% if phd.dissertation %}<div class="bio-info-etc">Dissertation title: {{ phd.dissertation }}</div>{% endif %}
+      </li>
       {% endfor %}
     {% endif %}
 
-  {% if page.master[0].degree %}
-    {% for master in page.master %}
-      <ul> 
-        <li> <div class = "bio-info"> {{ master.degree }} <a href="{{ master.link }}">{{ master.department }}</a>, {{ master.school }}
-          <span class = "bio-info-etc" >{% if master.etc %} [ {{ master.etc }} ] {% endif %} ({{ master.date }})</span>
-        </div></li>
-      {% if master.etc %} [ {{ master.etc }} ] {% endif %}
-      </div></ul>
-    {% endfor %}
-  {% endif %}
+    {% if page.master[0].degree %}
+      {% for master in page.master %}
+      <li>
+        <div class="bio-info">{{ master.degree }} <a href="{{ master.link }}">{{ master.department }}</a>, {{ master.school }} <span class="bio-info-etc">{% if master.etc %}[{{ master.etc }}] {% endif %}({{ master.date }})</span></div>
+      </li>
+      {% endfor %}
+    {% endif %}
 
-  {% if page.bachelor[0].degree %}
-    {% for bachelor in page.bachelor %}
-    <ul> 
-      <li> <div class = "bio-info"> {{ bachelor.degree }}  <a href="{{ bachelor.link }}">{{ bachelor.department }}</a>, {{ bachelor.school }}</li>
-    <span class = "bio-info-etc" > {% if bachelor.etc %} [{{ bachelor.etc }}] {% endif %}({{ bachelor.date }})</span>
-    </div></ul>
-    {% endfor %}
-  {% endif %}
-
+    {% if page.bachelor[0].degree %}
+      {% for bachelor in page.bachelor %}
+      <li>
+        <div class="bio-info">{{ bachelor.degree }} <a href="{{ bachelor.link }}">{{ bachelor.department }}</a>, {{ bachelor.school }}</div>
+        <div class="bio-info-etc">{% if bachelor.etc %}[{{ bachelor.etc }}] {% endif %}({{ bachelor.date }})</div>
+      </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
 {% endif %}
 
 

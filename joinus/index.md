@@ -120,7 +120,7 @@ nav:
 
   <article class="join-skill">
     <div class="join-skill-media">
-      <img src="{{ '/images/applications.png' | relative_url }}" alt="Applications of metaphotonics" loading="lazy">
+      <img src="{{ '/images/applications.jpg' | relative_url }}" alt="Applications of metaphotonics" loading="lazy">
     </div>
     <div class="join-skill-body">
       <span class="join-skill-num">04</span>

@@ -259,6 +259,10 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  tags:
+  - computational spectroscopy
+  - optical sensing
+  type: research
 - id: doi:10.29026/OES.2026.260044
   title: Electrically switchable bright-field and interference-synthesized edge-enhanced
     imaging with a polarization-multiplexed metalens
@@ -293,6 +297,12 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  tags:
+  - metalens
+  - edge detection
+  - imaging
+  - active photonics
+  type: research
 - id: doi:10.29026/OEA.2026.250216
   title: Millisecond-level electrically switchable metalens for adaptive rotational
     depth mapping and diffraction-limited imaging
@@ -362,6 +372,11 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  tags:
+  - metalens
+  - edge detection
+  - imaging
+  type: research
 - id: doi:10.1002/lpor.202500581
   title: Topological Vortex Transition Induced by Spin Hall Effect of Light for Tunable
     Humidity Sensing and Imaging
@@ -704,6 +719,10 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  tags:
+  - metalens
+  - imaging
+  type: research
 - id: doi:10.1007/s40684-023-00580-x
   title: "Cost-Effective and Environmentally\_Friendly Mass Manufacturing of Optical\
     \ Metasurfaces Towards Practical Applications and Commercialization"
@@ -743,7 +762,8 @@
   plugin: sources.py
   file: sources_fixed.yaml
   image: https://www.degruyter.com/document/cover/journal_key/NANOPH/product_pages
-  tags: editorial
+  tags:
+  - editorial
   type: editorial
 - id: doi:10.1038/s41378-023-00609-w
   title: Hydrogels for active photonics
@@ -771,8 +791,8 @@
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41378-023-00609-w/MediaObjects/41378_2023_609_Fig4_HTML.png
   tags:
   - review
-  - hydrogels
-  - active-devices
+  - hydrogel
+  - active photonics
   type: review
 - id: doi:10.1016/j.solmat.2024.112848
   title: Inverse design of colored daytime radiative coolers using deep neural networks
@@ -852,7 +872,7 @@
   file: sources_fixed.yaml
   image: https://pubs.acs.org/cms/10.1021/acsphotonics.4c01058/asset/images/large/ph4c01058_0004.jpeg
   tags:
-  - edge-detection
+  - edge detection
   - SHEL
   - optical image processing
   type: research
@@ -998,7 +1018,7 @@
   image: https://pubs.acs.org/cms/10.1021/acsnano.3c02471/asset/images/medium/nn3c02471_0006.gif
   tags:
   - metalens
-  - liquid crystals
+  - liquid crystal
   - bioimaging
   - OAM
   type: research
@@ -1342,7 +1362,7 @@
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs43593-021-00008-6/MediaObjects/43593_2021_8_Fig1_HTML.png?as=webp
   tags:
   - review
-  - hyperbolic metamaterials
+  - hyperbolic metamaterial
 - id: doi:10.1038/s41377-022-00806-8
   title: Liquid crystal-powered Mie resonators for electrically tunable photorealistic
     color gradients and dark blacks
@@ -1365,7 +1385,7 @@
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41377-022-00806-8/MediaObjects/41377_2022_806_Fig3_HTML.png?as=webp
   tags:
   - structural colour
-  - liquid crystals
+  - liquid crystal
   - Mie resonator
   type: research
 - id: doi:10.1002/lpor.202200098
@@ -1564,7 +1584,7 @@
   tags:
   - dual mode
   - metahologram
-  - uv metasurface
+  - UV metasurface
   type: research
 - id: doi:10.1021/acsami.2c09628
   title: Single-Step Fabricable Flexible Metadisplays for Sensitive Chemical/Biomedical
@@ -1659,7 +1679,7 @@
   tags:
   - 3D printing
   - biosensing
-  - photoluminscence
+  - photoluminescence
   type: research
 - id: doi:10.1039/d1nr05805c
   title: Three-dimensional artificial chirality towards low-cost and ultra-sensitive
@@ -2285,7 +2305,7 @@
   image: https://pub.mdpi-res.com/photonics/photonics-08-00057/article_deploy/html/images/photonics-08-00057-g006.png?1613966440
   tags:
   - review
-  - vo2
+  - VO2
   - active photonics
   type: review
 - id: doi:10.1039/c9cp05621a
@@ -2304,6 +2324,11 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  tags:
+  - absorber
+  - reinforcement learning
+  - inverse design
+  type: research
 - id: doi:10.1002/adts.202000138
   title: Critical Layer Thickness Analysis of Vertically Stacked Hyperbolic Metamaterials
     for Effective Negative Refraction Generation
@@ -2440,7 +2465,7 @@
   file: sources_fixed.yaml
   image: https://content.cld.iop.org/journals/2040-8986/22/11/114002/revision3/joptabbc55f5_hr.jpg
   tags:
-  - vo2
+  - VO2
   - active photonics
   - absorber
   - flexible
@@ -2512,7 +2537,7 @@
   file: sources_fixed.yaml
   image: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-020-59729-2/MediaObjects/41598_2020_59729_Fig1_HTML.png?as=webp
   tags:
-  - vo2
+  - VO2
   - active photonics
   - absorber
   type: research
@@ -2783,5 +2808,5 @@
   image: https://onlinelibrary.wiley.com/cms/asset/6a039a42-0bc7-4b7b-a3e5-e56e7d4e1e53/jona2361042-fig-0006-m.jpg
   tags:
   - review
-  - absorbers
+  - absorber
   type: review

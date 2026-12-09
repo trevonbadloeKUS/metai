@@ -6,6 +6,7 @@
       var lang = "en";
       try { lang = localStorage.getItem("metai-lang") || "en"; } catch (e) {}
       document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
     })();
     function metaiToggleLang() {
       var next = document.documentElement.dataset.lang === "ko" ? "en" : "ko";

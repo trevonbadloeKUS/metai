@@ -52,21 +52,21 @@
   </div>
   <div class="home-grid">
     <a class="home-card" href="{{ '/research/' | relative_url }}">
-      <div class="home-card-media"><img src="{{ '/images/research/metaphotonics.png' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="home-card-media"><img src="{{ '/images/research/metaphotonics.jpg' | relative_url }}" alt="" loading="lazy"></div>
       <div class="home-card-body">
         <h3><span class="en">Metaphotonics</span><span class="ko" lang="ko">메타포토닉스</span></h3>
         <p><span class="en">Pushing the boundaries of light with optical metamaterials engineered with nature-defying properties.</span><span class="ko" lang="ko">자연의 한계를 넘어서는 특성을 지닌 광학 메타물질로 빛의 한계를 넓힙니다.</span></p>
       </div>
     </a>
     <a class="home-card" href="{{ '/research/' | relative_url }}">
-      <div class="home-card-media"><img src="{{ '/images/research/ai-meta.png' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="home-card-media"><img src="{{ '/images/research/ai-meta.jpg' | relative_url }}" alt="" loading="lazy"></div>
       <div class="home-card-body">
         <h3><span class="en">AI for Metaphotonics</span><span class="ko" lang="ko">메타포토닉스를 위한 AI</span></h3>
         <p><span class="en">State-of-the-art AI for the inverse design and enhancement of metaphotonic systems.</span><span class="ko" lang="ko">최신 AI 기술로 메타포토닉스 시스템을 역설계하고 성능을 높입니다.</span></p>
       </div>
     </a>
     <a class="home-card" href="{{ '/research/' | relative_url }}">
-      <div class="home-card-media"><img src="{{ '/images/research/meta-ai.png' | relative_url }}" alt="" loading="lazy"></div>
+      <div class="home-card-media"><img src="{{ '/images/research/meta-ai.jpg' | relative_url }}" alt="" loading="lazy"></div>
       <div class="home-card-body">
         <h3><span class="en">Metaphotonics for AI</span><span class="ko" lang="ko">AI를 위한 메타포토닉스</span></h3>
         <p><span class="en">Boosting the potential of AI with metaphotonics for optical computing and sensing.</span><span class="ko" lang="ko">메타포토닉스 기반 광 연산과 센싱으로 AI의 가능성을 넓힙니다.</span></p>

@@ -1,0 +1,87 @@
+# Research themes on the Research page, and the theme filter on Publications.
+# A paper belongs to every theme that lists one of its tags (case does not matter).
+# Papers that match no theme go into the theme marked `default: true`.
+# Blog posts belong to a theme when their `module` is listed in blog_modules (see _data/blog.yaml).
+
+- id: metaphotonics
+  name: Metaphotonics
+  name_ko: 메타포토닉스
+  default: true
+  tags:
+    - metalens
+    - metahologram
+    - structural colour
+    - active photonics
+    - chirality
+    - absorber
+    - radiative cooling
+    - spin selective
+    - OAM
+    - SHEL
+    - UV metasurface
+    - hydrogel
+    - VO2
+    - liquid crystal
+    - nanoimprint
+    - fabrication
+    - nanofabrication
+    - metasurface
+    - nanophotonics
+    - dual mode
+    - optical security
+    - optical encryption
+    - encryption
+    - tunable
+    - tunable metasurface
+    - vortex beam
+    - beam splitting
+    - plasmonics
+    - achromatic
+    - hyperbolic metamaterial
+    - hyperbolic metasurface
+    - hyperlens
+    - negative refraction
+    - structured light
+    - mie scattering
+    - Mie resonator
+    - thermal emitter
+    - polarisation
+    - incoherent light
+    - weak measurement
+    - metasurface characterisation
+  blog_modules: [m1, m2, m3, m4, metalens, holography, waveguides-ar, structural-colour, shel, chirality, oam, active, cooling, absorbers, nonlinear, hyperbolic, nonlocal, incoherent, cem, nanofab]
+
+- id: ai-for-metaphotonics
+  name: AI for Metaphotonics
+  name_ko: 메타포토닉스를 위한 AI
+  tags:
+    - machine learning
+    - deep learning
+    - inverse design
+    - reinforcement learning
+    - optimisation
+  blog_modules: [meta-ai, ai]
+
+- id: metaphotonics-for-ai
+  name: Metaphotonics for AI
+  name_ko: AI를 위한 메타포토닉스
+  tags:
+    - imaging
+    - edge detection
+    - image processing
+    - optical image processing
+    - optical computing
+    - compressive sensing
+    - depth sensing
+    - depth mapping
+    - 3D imaging
+    - lidar
+    - biomedical imaging
+    - bioimaging
+    - biosensor
+    - biosensing
+    - optical sensing
+    - humidity sensing
+    - computational spectroscopy
+    - quantum
+  blog_modules: [comp-imaging, lidar-3d, bio, integrated, ris, quantum]

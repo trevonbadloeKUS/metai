@@ -2,9 +2,11 @@
   One research theme: text beside its image (alternating sides with flip=true),
   topic chips that open Publications filtered by tag, and the latest papers on
   those tags, picked automatically from _data/citations.yaml.
-  Params: title, image, tags ("tag a, tag b"), text (markdown), flip
+  Params: title, image, tags ("tag a, tag b"), text (markdown), flip,
+  theme (id in _data/research_themes.yaml: adds the papers / news / blog row underneath)
 {% endcomment %}
 {% assign theme_tags = include.tags | split: ", " %}
+<div class="research-theme-wrap">
 <div class="research-theme" {% if include.flip %}data-flip{% endif %}>
   <div class="research-theme-text">
     <h2>{% if include.title_ko %}<span class="en">{{ include.title }}</span><span class="ko" lang="ko">{{ include.title_ko }}</span>{% else %}{{ include.title }}{% endif %}</h2>
@@ -21,27 +23,10 @@
       {% endfor %}
     </div>
 
-    {% assign shown = 0 %}
-    {% assign cites = site.data.citations | sort: "date" | reverse %}
-    <div class="research-theme-latest">
-      <span class="research-theme-label"><span class="en">Latest papers</span><span class="ko" lang="ko">최근 논문</span></span>
-      <ul>
-      {% for c in cites %}
-        {% if shown >= 2 %}{% break %}{% endif %}
-        {% assign match = false %}
-        {% for t in theme_tags %}
-          {% if c.tags contains t %}{% assign match = true %}{% break %}{% endif %}
-        {% endfor %}
-        {% if match %}
-          {% assign shown = shown | plus: 1 %}
-          {% assign c_pub = c.publisher | replace: "&amp;", "&" | strip %}
-          <li><a class="latest-paper" href="{{ c.link }}" target="_blank" rel="noopener noreferrer"><span class="latest-paper-title">{{ c.title }}</span><span class="latest-paper-meta">{{ site.data.journal_abbrev[c_pub] | default: c_pub }} · {{ c.date | date: "%Y" }}</span></a></li>
-        {% endif %}
-      {% endfor %}
-      </ul>
-    </div>
   </div>
   <div class="research-theme-image">
     <img src="{{ include.image | relative_url }}" alt="{{ include.title }}" loading="lazy" {% include fallback.html %}>
   </div>
+</div>
+{% if include.theme %}{% include research-theme-hub.html theme=include.theme %}{% endif %}
 </div>

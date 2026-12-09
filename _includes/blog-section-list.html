@@ -22,7 +22,7 @@
 {%- if mposts.size > 0 %}
 <ol class="blog-module-posts">
 {%- for p in mposts %}
-<li><a href="{{ p.url | relative_url }}">{% if p.title_kr %}<span class="en">{{ p.title }}</span><span class="ko" lang="ko">{{ p.title_kr }}</span>{% else %}{{ p.title }}{% endif %}</a>{% if p.try_it %} <i class="fa-solid fa-wave-square blog-sim-icon" aria-label="Has a simulation"></i>{% endif %}</li>
+<li><a href="{{ p.url | relative_url }}">{% if p.title_kr %}<span class="en">{{ p.title }}</span><span class="ko" lang="ko">{{ p.title_kr }}</span>{% else %}{{ p.title }}{% endif %}</a>{% if p.try_it %} <i class="fa-solid fa-wave-square blog-sim-icon" role="img" aria-label="Has a simulation"></i>{% endif %}</li>
 {%- endfor %}
 </ol>
 {%- else %}

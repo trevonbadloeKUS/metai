@@ -69,6 +69,23 @@ nav:
 
 {% include section.html %}
 
+{% comment %} filter by research theme (same themes as the Research page) {% endcomment %}
+{% assign theme_counts = "" | split: "" %}
+{% for th in site.data.research_themes %}
+  {% assign n = 0 %}
+  {% for c in site.data.citations %}
+    {% include paper-themes.html tags=c.tags %}
+    {% if paper_themes contains th.id %}{% assign n = n | plus: 1 %}{% endif %}
+  {% endfor %}
+  {% assign theme_counts = theme_counts | push: n %}
+{% endfor %}
+<div class="theme-filter" role="group" aria-label="Filter by research theme">
+  <button type="button" data-theme-filter="" aria-pressed="true"><span class="en">All themes</span><span class="ko" lang="ko">전체</span></button>
+  {% for th in site.data.research_themes %}
+  <button type="button" data-theme-filter="{{ th.id }}" aria-pressed="false"><span class="en">{{ th.name }}</span><span class="ko" lang="ko">{{ th.name_ko }}</span><span class="theme-count">{{ theme_counts[forloop.index0] }}</span></button>
+  {% endfor %}
+</div>
+
 {% include search-box.html %}
 
 {% include search-info.html %}

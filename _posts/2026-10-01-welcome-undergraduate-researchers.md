@@ -27,7 +27,7 @@ Huiyue Yu, 고려대학교 세종캠퍼스 전자및정보공학과 3학년
 
 {%
   include figure.html
-  image="/team/photos/undergraduate/haoran-hu.png"
+  image="/team/photos/undergraduate/haoran-hu.jpg"
   width="400px"
 %}
 

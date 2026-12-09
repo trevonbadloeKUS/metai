@@ -40,7 +40,7 @@ Minseok Kim, 3rd grade undergraduate student of the Department of Electronics an
 
 {%
   include figure.html
-  image="/team/photos/undergraduate/hyun-gyu-yoon.png"
+  image="/team/photos/undergraduate/hyun-gyu-yoon.jpg"
   width="400px"
 %}
 

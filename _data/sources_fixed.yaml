@@ -463,7 +463,7 @@
   file: orcid_PI.yaml
   image: https://pubs.acs.org/cms/10.1021/acsphotonics.4c01058/asset/images/large/ph4c01058_0004.jpeg
   tags: 
-    - edge-detection
+    - edge detection
     - SHEL
     - optical image processing
   type: research
@@ -637,7 +637,8 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   publisher: Nanophotonics
-  tags: editorial
+  tags:
+  - editorial
   title: Enabling new frontiers of nanophotonics with metamaterials, photonic crystals,
     and plasmonics
   type: editorial
@@ -665,8 +666,8 @@
   publisher: Microsystems &amp; Nanoengineering
   tags:
   - review
-  - hydrogels
-  - active-devices
+  - hydrogel
+  - active photonics
   title: Hydrogels for active photonics
   type: review
 
@@ -873,7 +874,7 @@
   publisher: ACS Nano
   tags:
   - metalens
-  - liquid crystals
+  - liquid crystal
   - bioimaging
   - OAM
   title: Bright-Field and Edge-Enhanced Imaging Using an Electrically Tunable Dual-Mode
@@ -1180,7 +1181,7 @@
   publisher: 'Light: Science &amp; Applications'
   tags:
   - structural colour
-  - liquid crystals
+  - liquid crystal
   - Mie resonator
   title: Liquid crystal-powered Mie resonators for electrically tunable photorealistic
     color gradients and dark blacks
@@ -1295,7 +1296,7 @@
   publisher: eLight
   tags:
   - review
-  - hyperbolic metamaterials
+  - hyperbolic metamaterial
   title: 'Hyperbolic metamaterials: fusing artificial structures to natural 2D materials'
 
 - id: doi:10.1016/B978-0-323-85796-3.00001-9
@@ -1474,7 +1475,7 @@
   tags:
   - dual mode
   - metahologram
-  - uv metasurface
+  - UV metasurface
   title: Photonic Encryption Platform <i>via</i> Dual-Band Vectorial Metaholograms
     in the Ultraviolet and Visible
   type: research
@@ -1538,7 +1539,7 @@
   tags:
   - 3D printing
   - biosensing
-  - photoluminscence
+  - photoluminescence
   title: "Three-Dimensional Plasmonic Nanocluster-Driven Light\u2013Matter Interaction\
     \ for Photoluminescence Enhancement and Picomolar-Level Biosensing"
   type: research
@@ -2122,7 +2123,7 @@
   publisher: ChemNanoMat
   tags:
   - review
-  - vo2
+  - VO2
   - active photonics
   title: Vanadium Dioxide for Dynamically Tunable Photonics
   type: review
@@ -2142,7 +2143,7 @@
   plugin: orcid.py
   publisher: Journal of Optics
   tags:
-  - vo2
+  - VO2
   - active photonics
   - absorber
   - flexible
@@ -2298,7 +2299,7 @@
   plugin: orcid.py
   publisher: Scientific Reports
   tags:
-  - vo2
+  - VO2
   - active photonics
   - absorber
   title: Moth-eye shaped on-demand broadband and switchable perfect absorbers based
@@ -2568,7 +2569,7 @@
   publisher: Journal of Nanomaterials
   tags:
   - review
-  - absorbers
+  - absorber
   title: 'Metasurfaces-Based Absorption and Reflection Control: Perfect Absorbers
     and Reflectors'
   type: review
@@ -2600,3 +2601,37 @@
   title: Realization of Wafer-Scale Hyperlens Device for Sub-diffractional Biomolecular
     Imaging
   type: research
+# tags for papers that came in from ORCID without any (used by the Research page themes)
+- id: doi:10.1109/JSEN.2026.3753384
+  type: research
+  tags:
+  - computational spectroscopy
+  - optical sensing
+
+- id: doi:10.29026/OES.2026.260044
+  type: research
+  tags:
+  - metalens
+  - edge detection
+  - imaging
+  - active photonics
+
+- id: doi:10.29026/OEA.2026.250306
+  type: research
+  tags:
+  - metalens
+  - edge detection
+  - imaging
+
+- id: doi:10.29026/oea.2024.240085
+  type: research
+  tags:
+  - metalens
+  - imaging
+
+- id: doi:10.1039/c9cp05621a
+  type: research
+  tags:
+  - absorber
+  - reinforcement learning
+  - inverse design
