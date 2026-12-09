@@ -46,7 +46,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.6;
-  background: var(--primary);
+  background: var(--primary-fill);
   color: #ffffff;
 }
 
@@ -200,7 +200,7 @@
 
 .blog-chip.active {
   border-color: var(--primary);
-  background: var(--primary);
+  background: var(--primary-fill);
   color: #ffffff;
 }
 
@@ -720,7 +720,7 @@ a.blog-series-prev:hover {
 }
 
 .blog-module-empty .blog-path-label {
-  opacity: 0.75;
+  color: var(--dark-gray);
 }
 
 .blog-table-wrap table {

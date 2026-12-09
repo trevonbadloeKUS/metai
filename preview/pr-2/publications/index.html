@@ -9,6 +9,7 @@
       var lang = "en";
       try { lang = localStorage.getItem("metai-lang") || "en"; } catch (e) {}
       document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
     })();
     function metaiToggleLang() {
       var next = document.documentElement.dataset.lang === "ko" ? "en" : "ko";
@@ -27,6 +28,10 @@
 -->
 <meta name="google-site-verification" content="0ELvNbHhU5-p1TG8yTt5WiMfzibiRbbkxAe3_F7dw5Y">
   
+
+
+
+
 
 
 
@@ -72,18 +77,21 @@
 <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
 
 <meta name="title" content="Publications">
+<link rel="canonical" href="/preview/pr-2/publications/">
 <meta name="description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
 
 <meta property="og:title" content="Publications">
-<meta property="og:site_title" content="MetAI Lab">
+<meta property="og:site_name" content="MetAI Lab">
 <meta property="og:description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
-<meta property="og:url" content="/preview/pr-2">
+<meta property="og:url" content="/preview/pr-2/publications/">
 <meta property="og:image" content="/preview/pr-2/images/share.jpg">
+<meta property="og:image:alt" content="MetAI Lab | Metaphotonics and AI Convergence Lab">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 
 <meta property="twitter:title" content="Publications">
 <meta property="twitter:description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
-<meta property="twitter:url" content="/preview/pr-2">
+<meta property="twitter:url" content="/preview/pr-2/publications/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="/preview/pr-2/images/share.jpg">
 
@@ -104,14 +112,14 @@
       "@type": "Organization",
       "logo": { "@type": "ImageObject", "url": "/preview/pr-2/images/icon.png" }
     },
-    "url": "/preview/pr-2"
+    "url": "/preview/pr-2/publications/"
   }
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="/preview/pr-2/feed.xml">
 
   <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
@@ -441,6 +449,7 @@
 
 
   <body class="layout-default">
+    <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ko" lang="ko">본문으로 건너뛰기</span></a>
     
 
 
@@ -634,7 +643,7 @@
 </header>
 
 
-    <main>
+    <main id="main" tabindex="-1">
       <!--
   modify main content of page:
   - add section breaks
@@ -708,7 +717,7 @@
       
       <a class="home-card" href="/preview/pr-2/2026/10/02/OES-Cover.html">
         <div class="home-card-media home-card-media-pub">
-          <img src="/preview/pr-2/images/news/2026/10/OES/OES-cover.png" alt="" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+          <img src="/preview/pr-2/images/news/2026/10/OES/OES-cover.jpg" alt="" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
           <span class="highlight-ribbon"><span class="en">Front cover</span><span class="ko" lang="ko">표지 논문</span></span>
         </div>
         <div class="home-card-body">
@@ -3050,6 +3059,33 @@
         
 
         
+          
+
+
+  <div class="tags" data-link="/preview/pr-2/publications/">
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20metalens%22" class="tag" data-tooltip='Show items with the tag "metalens"'>
+        
+        
+        Metalens
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20edge-detection%22" class="tag" data-tooltip='Show items with the tag "edge-detection"'>
+        
+        
+        Edge Detection
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20imaging%22" class="tag" data-tooltip='Show items with the tag "imaging"'>
+        
+        
+        Imaging
+      </a>
+    
+  </div>
+
+
+        
 
       
     </div> <!-- Closing for .citation-text -->
@@ -3286,7 +3322,7 @@
             <span class="badge badge-cited" data-tooltip="Citations (Google Scholar + OpenAlex)"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> <span class="en">Cited by 6</span><span class="ko" lang="ko">피인용 6</span></span>
           
           
-            <a class="badge badge-cover" href="/preview/pr-2/2026/10/02/OES-Cover.html"><img src="/preview/pr-2/images/news/2026/10/OES/OES-cover.png" alt="" loading="lazy"><span class="en">Front cover</span><span class="ko" lang="ko">표지 논문</span></a>
+            <a class="badge badge-cover" href="/preview/pr-2/2026/10/02/OES-Cover.html"><img src="/preview/pr-2/images/news/2026/10/OES/OES-cover.jpg" alt="" loading="lazy"><span class="en">Front cover</span><span class="ko" lang="ko">표지 논문</span></a>
           
         </div>
       
@@ -3299,6 +3335,39 @@
         
 
         
+
+        
+          
+
+
+  <div class="tags" data-link="/preview/pr-2/publications/">
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20metalens%22" class="tag" data-tooltip='Show items with the tag "metalens"'>
+        
+        
+        Metalens
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20edge-detection%22" class="tag" data-tooltip='Show items with the tag "edge-detection"'>
+        
+        
+        Edge Detection
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20imaging%22" class="tag" data-tooltip='Show items with the tag "imaging"'>
+        
+        
+        Imaging
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20active-photonics%22" class="tag" data-tooltip='Show items with the tag "active-photonics"'>
+        
+        
+        Active Photonics
+      </a>
+    
+  </div>
+
 
         
 
@@ -3606,6 +3675,27 @@
         
 
         
+
+        
+          
+
+
+  <div class="tags" data-link="/preview/pr-2/publications/">
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20computational-spectroscopy%22" class="tag" data-tooltip='Show items with the tag "computational-spectroscopy"'>
+        
+        
+        Computational Spectroscopy
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20optical-sensing%22" class="tag" data-tooltip='Show items with the tag "optical-sensing"'>
+        
+        
+        Optical Sensing
+      </a>
+    
+  </div>
+
 
         
 
@@ -7403,16 +7493,16 @@
         Review
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20hydrogels%22" class="tag" data-tooltip='Show items with the tag "hydrogels"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20hydrogel%22" class="tag" data-tooltip='Show items with the tag "hydrogel"'>
         
         
-        Hydrogels
+        Hydrogel
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20active-devices%22" class="tag" data-tooltip='Show items with the tag "active-devices"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20active-photonics%22" class="tag" data-tooltip='Show items with the tag "active-photonics"'>
         
         
-        Active Devices
+        Active Photonics
       </a>
     
   </div>
@@ -7720,6 +7810,27 @@
         
 
         
+
+        
+          
+
+
+  <div class="tags" data-link="/preview/pr-2/publications/">
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20metalens%22" class="tag" data-tooltip='Show items with the tag "metalens"'>
+        
+        
+        Metalens
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20imaging%22" class="tag" data-tooltip='Show items with the tag "imaging"'>
+        
+        
+        Imaging
+      </a>
+    
+  </div>
+
 
         
 
@@ -8947,10 +9058,10 @@
         Metalens
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20liquid-crystals%22" class="tag" data-tooltip='Show items with the tag "liquid-crystals"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20liquid-crystal%22" class="tag" data-tooltip='Show items with the tag "liquid-crystal"'>
         
         
-        Liquid Crystals
+        Liquid Crystal
       </a>
     
       <a href="/preview/pr-2/publications/?search=%22tag:%20bioimaging%22" class="tag" data-tooltip='Show items with the tag "bioimaging"'>
@@ -12971,10 +13082,10 @@
         Biosensing
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20photoluminscence%22" class="tag" data-tooltip='Show items with the tag "photoluminscence"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20photoluminescence%22" class="tag" data-tooltip='Show items with the tag "photoluminescence"'>
         
         
-        Photoluminscence
+        Photoluminescence
       </a>
     
   </div>
@@ -13739,10 +13850,10 @@
         Structural Colour
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20liquid-crystals%22" class="tag" data-tooltip='Show items with the tag "liquid-crystals"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20liquid-crystal%22" class="tag" data-tooltip='Show items with the tag "liquid-crystal"'>
         
         
-        Liquid Crystals
+        Liquid Crystal
       </a>
     
       <a href="/preview/pr-2/publications/?search=%22tag:%20mie-resonator%22" class="tag" data-tooltip='Show items with the tag "mie-resonator"'>
@@ -14651,10 +14762,10 @@
         Review
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20hyperbolic-metamaterials%22" class="tag" data-tooltip='Show items with the tag "hyperbolic-metamaterials"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20hyperbolic-metamaterial%22" class="tag" data-tooltip='Show items with the tag "hyperbolic-metamaterial"'>
         
         
-        Hyperbolic Metamaterials
+        Hyperbolic Metamaterial
       </a>
     
   </div>
@@ -24984,6 +25095,33 @@
         
 
         
+          
+
+
+  <div class="tags" data-link="/preview/pr-2/publications/">
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20absorber%22" class="tag" data-tooltip='Show items with the tag "absorber"'>
+        
+        
+        Absorber
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20reinforcement-learning%22" class="tag" data-tooltip='Show items with the tag "reinforcement-learning"'>
+        
+        
+        Reinforcement Learning
+      </a>
+    
+      <a href="/preview/pr-2/publications/?search=%22tag:%20inverse-design%22" class="tag" data-tooltip='Show items with the tag "inverse-design"'>
+        
+        
+        Inverse Design
+      </a>
+    
+  </div>
+
+
+        
 
       
     </div> <!-- Closing for .citation-text -->
@@ -27080,10 +27218,10 @@
         Review
       </a>
     
-      <a href="/preview/pr-2/publications/?search=%22tag:%20absorbers%22" class="tag" data-tooltip='Show items with the tag "absorbers"'>
+      <a href="/preview/pr-2/publications/?search=%22tag:%20absorber%22" class="tag" data-tooltip='Show items with the tag "absorber"'>
         
         
-        Absorbers
+        Absorber
       </a>
     
   </div>

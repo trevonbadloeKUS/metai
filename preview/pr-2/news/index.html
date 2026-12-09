@@ -9,6 +9,7 @@
       var lang = "en";
       try { lang = localStorage.getItem("metai-lang") || "en"; } catch (e) {}
       document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
     })();
     function metaiToggleLang() {
       var next = document.documentElement.dataset.lang === "ko" ? "en" : "ko";
@@ -27,6 +28,10 @@
 -->
 <meta name="google-site-verification" content="0ELvNbHhU5-p1TG8yTt5WiMfzibiRbbkxAe3_F7dw5Y">
   
+
+
+
+
 
 
 
@@ -72,18 +77,21 @@
 <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
 
 <meta name="title" content="News">
+<link rel="canonical" href="/preview/pr-2/news/">
 <meta name="description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
 
 <meta property="og:title" content="News">
-<meta property="og:site_title" content="MetAI Lab">
+<meta property="og:site_name" content="MetAI Lab">
 <meta property="og:description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
-<meta property="og:url" content="/preview/pr-2">
+<meta property="og:url" content="/preview/pr-2/news/">
 <meta property="og:image" content="/preview/pr-2/images/share.jpg">
+<meta property="og:image:alt" content="MetAI Lab | Metaphotonics and AI Convergence Lab">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 
 <meta property="twitter:title" content="News">
 <meta property="twitter:description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
-<meta property="twitter:url" content="/preview/pr-2">
+<meta property="twitter:url" content="/preview/pr-2/news/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="/preview/pr-2/images/share.jpg">
 
@@ -104,14 +112,14 @@
       "@type": "Organization",
       "logo": { "@type": "ImageObject", "url": "/preview/pr-2/images/icon.png" }
     },
-    "url": "/preview/pr-2"
+    "url": "/preview/pr-2/news/"
   }
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="/preview/pr-2/feed.xml">
 
   <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
@@ -441,6 +449,7 @@
 
 
   <body class="layout-default">
+    <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ko" lang="ko">본문으로 건너뛰기</span></a>
     
 
 
@@ -634,7 +643,7 @@
 </header>
 
 
-    <main>
+    <main id="main" tabindex="-1">
       <!--
   modify main content of page:
   - add section breaks
@@ -821,7 +830,7 @@
 
     
       <a href="/preview/pr-2/2026/10/02/OES-Cover.html" class="post-excerpt-image" aria-label="Our paper is featured on the Front Cover of Opto-Electronic Science~!">
-        <img src="/preview/pr-2/images/news/2026/10/OES/OES-cover.png" alt="Our paper is featured on the Front Cover of Opto-Electronic Science~!" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+        <img src="/preview/pr-2/images/news/2026/10/OES/OES-cover.jpg" alt="Our paper is featured on the Front Cover of Opto-Electronic Science~!" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
       </a>
     
 
@@ -843,7 +852,7 @@
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -1164,7 +1173,7 @@ Also welcome Minhyuk back as an intern~!</span><span class="ko" lang="ko">채은
 
     
       <a href="/preview/pr-2/2026/07/26/BISS.html" class="post-excerpt-image" aria-label="BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap">
-        <img src="/preview/pr-2/images/news/2026/07/BISS/cover.png" alt="BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+        <img src="/preview/pr-2/images/news/2026/07/BISS/cover.jpg" alt="BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
       </a>
     
 
@@ -1296,7 +1305,7 @@ Also welcome Minhyuk back as an intern~!</span><span class="ko" lang="ko">채은
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -1424,7 +1433,7 @@ Also welcome Minhyuk back as an intern~!</span><span class="ko" lang="ko">채은
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -1534,7 +1543,7 @@ Also welcome Minhyuk back as an intern~!</span><span class="ko" lang="ko">채은
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -1649,7 +1658,7 @@ Also welcome Minhyuk back as an intern~!</span><span class="ko" lang="ko">채은
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -1759,7 +1768,7 @@ Also welcome Minhyuk back as an intern~!</span><span class="ko" lang="ko">채은
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -1871,7 +1880,7 @@ Minsung successfully delievered a poster presentation but missed out on the free
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2093,7 +2102,7 @@ After joining our lab for participation in the journal club programme, Joosung h
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2213,7 +2222,7 @@ Thanks to Dr Hasan Abbas for hosting and arranging everything everything!</span>
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2323,7 +2332,7 @@ Thanks to Dr Hasan Abbas for hosting and arranging everything everything!</span>
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2439,7 +2448,7 @@ Thanks to Dr Hasan Abbas for hosting and arranging everything everything!</span>
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2557,7 +2566,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2777,7 +2786,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -2893,7 +2902,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3003,7 +3012,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3113,7 +3122,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3223,7 +3232,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3327,7 +3336,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3437,7 +3446,7 @@ The invitation included the honour of getting the Advanced Photonics Young Innov
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3659,7 +3668,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -3775,7 +3784,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/minhyeok-choi.html" class="portrait" data-style="tiny" aria-label="Minhyeok Choi (최민혁)">
 
-    <img src="/preview/pr-2/team/photos/undergraduate/minhyeok-choi.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/undergraduate/minhyeok-choi.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Minhyeok Choi (최민혁)
@@ -3885,7 +3894,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -4107,7 +4116,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -4223,7 +4232,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -4333,7 +4342,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe
@@ -4469,7 +4478,7 @@ The first international members of our team!</span><span class="ko" lang="ko">Ka
 <div class="portrait-wrapper">
   <a href="/preview/pr-2/team/trevon-badloe.html" class="portrait" data-style="tiny" aria-label="Trevon Badloe">
 
-    <img src="/preview/pr-2/team/photos/professor/trevon_photo.png" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
+    <img src="/preview/pr-2/team/photos/professor/trevon_photo.jpg" class="portrait-image" alt="team portrait" loading="lazy" data-fallback="/preview/pr-2/images/fallback.svg" onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }">
 
     <span class="portrait-name">
     Trevon Badloe

@@ -9,6 +9,7 @@
       var lang = "en";
       try { lang = localStorage.getItem("metai-lang") || "en"; } catch (e) {}
       document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
     })();
     function metaiToggleLang() {
       var next = document.documentElement.dataset.lang === "ko" ? "en" : "ko";
@@ -27,6 +28,10 @@
 -->
 <meta name="google-site-verification" content="0ELvNbHhU5-p1TG8yTt5WiMfzibiRbbkxAe3_F7dw5Y">
   
+
+
+
+
 
 
 
@@ -72,18 +77,21 @@
 <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
 
 <meta name="title" content="Classic papers">
+<link rel="canonical" href="/preview/pr-2/blog/classic-papers/">
 <meta name="description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
 
 <meta property="og:title" content="Classic papers">
-<meta property="og:site_title" content="MetAI Lab">
+<meta property="og:site_name" content="MetAI Lab">
 <meta property="og:description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
-<meta property="og:url" content="/preview/pr-2">
+<meta property="og:url" content="/preview/pr-2/blog/classic-papers/">
 <meta property="og:image" content="/preview/pr-2/images/share.jpg">
+<meta property="og:image:alt" content="MetAI Lab | Metaphotonics and AI Convergence Lab">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 
 <meta property="twitter:title" content="Classic papers">
 <meta property="twitter:description" content="Metaphotonics and AI Convergence Lab. Metamaterials and AI research at Korea University Sejong Campus">
-<meta property="twitter:url" content="/preview/pr-2">
+<meta property="twitter:url" content="/preview/pr-2/blog/classic-papers/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="/preview/pr-2/images/share.jpg">
 
@@ -104,14 +112,14 @@
       "@type": "Organization",
       "logo": { "@type": "ImageObject", "url": "/preview/pr-2/images/icon.png" }
     },
-    "url": "/preview/pr-2"
+    "url": "/preview/pr-2/blog/classic-papers/"
   }
 </script>
 
 <link rel="alternate" type="application/rss+xml" href="/preview/pr-2/feed.xml">
 
   <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
@@ -441,6 +449,7 @@
 
 
   <body class="layout-default">
+    <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ko" lang="ko">본문으로 건너뛰기</span></a>
     
 
 
@@ -634,7 +643,7 @@
 </header>
 
 
-    <main>
+    <main id="main" tabindex="-1">
       <!--
   modify main content of page:
   - add section breaks
