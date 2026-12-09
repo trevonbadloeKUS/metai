@@ -1,4 +1,6 @@
 ---
+# template for new members: copy this file, then remove the next line
+published: false
 name: Trevon Badloe
 image: team/photos/professor/trevon_photo.jpeg
 role: ++alumni++
