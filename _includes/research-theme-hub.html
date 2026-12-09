@@ -47,7 +47,7 @@
           <li><a class="latest-paper" href="{{ c.link }}" target="_blank" rel="noopener noreferrer"><span class="latest-paper-title">{{ c.title }}</span><span class="latest-paper-meta">{{ site.data.journal_abbrev[c_pub] | default: c_pub }} · {{ c.date | date: "%Y" }}</span></a></li>
         {% endfor %}
       </ul>
-      <a class="research-hub-more" href="{{ '/publications/' | relative_url }}?theme={{ rth.id }}"><span class="en">All {{ rth_papers.size }} papers</span><span class="ko" lang="ko">논문 {{ rth_papers.size }}편 모두 보기</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="research-hub-more" href="{{ '/publications/' | relative_url }}"><span class="en">All publications</span><span class="ko" lang="ko">전체 논문</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
 
     <div class="research-hub-col">

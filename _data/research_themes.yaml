@@ -1,4 +1,4 @@
-# Research themes on the Research page, and the theme filter on Publications.
+# Research themes on the Research page (papers, news and blog posts listed under each theme).
 # A paper belongs to every theme that lists one of its tags (case does not matter).
 # Papers that match no theme go into the theme marked `default: true`.
 # Blog posts belong to a theme when their `module` is listed in blog_modules (see _data/blog.yaml).

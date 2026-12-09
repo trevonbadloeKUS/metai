@@ -8,8 +8,7 @@
   {% assign citation = include %}
 {% endif %}
 
-{% include paper-themes.html tags=citation.tags %}
-<div class="citation-container" data-themes="{{ paper_themes | join: ' ' }}">
+<div class="citation-container">
   <div class="citation">
     {% if include.style == "rich" %}
       <a

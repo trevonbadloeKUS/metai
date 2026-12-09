@@ -51,7 +51,10 @@
   {% if page.image contains "://" %}
     {% assign share = page.image %}
   {% else %}
-    {% assign share_file = page.image | url_decode | remove_first: "/" | file_exists %}
+    {% assign share_file = page.image | url_decode %}
+    {% assign share_first = share_file | slice: 0 %}
+    {% if share_first == "/" %}{% assign share_file = share_file | slice: 1, 999 %}{% endif %}
+    {% assign share_file = share_file | file_exists %}
     {% if share_file %}
       {% assign share = page.image | prepend: "/" | replace: "//", "/" | absolute_url %}
     {% endif %}
