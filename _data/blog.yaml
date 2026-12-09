@@ -118,16 +118,28 @@ modules:
     name_kr: 와류 빔과 궤도 각운동량
   - id: active
     layer: series
-    theme: Active and intelligent
+    theme: Active, intelligent and integrated
     label: Series
     name: Active and tunable metasurfaces
     name_kr: 능동·가변 메타표면
   - id: meta-ai
     layer: series
-    theme: Active and intelligent
+    theme: Active, intelligent and integrated
     label: Series
     name: Metaphotonics for AI
     name_kr: AI를 위한 메타포토닉스
+  - id: integrated
+    layer: series
+    theme: Active, intelligent and integrated
+    label: Series
+    name: Integrated meta-optics
+    name_kr: 집적 메타광학
+  - id: ris
+    layer: series
+    theme: Active, intelligent and integrated
+    label: Series
+    name: Reconfigurable intelligent surfaces, 6G and THz
+    name_kr: 재구성 지능형 표면, 6G와 THz
   - id: cooling
     layer: series
     theme: Energy and thermal
@@ -140,6 +152,12 @@ modules:
     label: Series
     name: Perfect absorbers
     name_kr: 완전 흡수체
+  - id: nonlinear
+    layer: series
+    theme: Emerging
+    label: Series
+    name: Nonlinear metasurfaces
+    name_kr: 비선형 메타표면
   - id: quantum
     layer: series
     theme: Emerging
