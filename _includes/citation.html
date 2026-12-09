@@ -22,6 +22,8 @@
           src="{{ citation.image | relative_url }}"
           alt="{{ citation.title | default: "citation image" }}"
           loading="lazy"
+          data-fallback-label="{{ citation.publisher | replace: "&amp;", "&" | escape }}"
+          data-fallback-year="{{ citation.date | date: "%Y" }}"
           {% include fallback.html %}
         >
       </a>
@@ -82,7 +84,8 @@
         {% endcomment %}
         {% assign journal_key = citation.publisher | replace: "&amp;", "&" | strip | downcase %}
         {% assign journal_data = nil %}
-        {% for journal in site.data.journal_details_26 %}
+        {% assign journal_table = "journal_details_" | append: site.journal-year %}
+        {% for journal in site.data[journal_table] %}
           {% assign candidate = journal.Journal | replace: "&amp;", "&" | strip | downcase %}
           {% if candidate == journal_key %}
             {% assign journal_data = journal %}

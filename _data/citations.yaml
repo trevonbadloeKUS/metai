@@ -1995,9 +1995,9 @@
   file: sources_fixed.yaml
   tags:
   - review
-  - charality
+  - chirality
   - 3D structures
-  type: review
+  type: book chapter
   image: https://media.springernature.com/w120/springer-static/cover-hires/book/978-3-030-62844-4?as=webp
 - id: doi:10.1002/adma.202005893
   title: "Revealing Structural Disorder in Hydrogenated Amorphous Silicon for a Low\u2010\

@@ -3,7 +3,7 @@
 
 <footer
   class="background"
-  style="--image: url('{{ image }}')"
+  {% if page.footer or site.footer %}style="--image: url('{{ image }}')"{% endif %}
   {% if dark == true or dark == false %}
     data-dark="{{ dark }}"
   {% endif %}

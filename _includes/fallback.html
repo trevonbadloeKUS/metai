@@ -1,1 +1,2 @@
-onerror="this.src = '{{ "images/fallback.svg" | relative_url }}'; this.onerror = null;"
+data-fallback="{{ "images/fallback.svg" | relative_url }}"
+onerror="this.onerror = null; if (window.metaiFallback) { metaiFallback(this); } else { this.src = this.dataset.fallback; }"
