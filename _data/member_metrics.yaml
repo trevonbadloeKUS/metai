@@ -2,7 +2,17 @@
 updated: '2026-12-08'
 members:
   trevon-badloe:
-    citations: 10121
-    h_index: 57
-    i10_index: 91
-    source: OpenAlex
+    citations: 10891
+    h_index: 60
+    i10_index: 90
+    source: Google Scholar
+  minsung-kang:
+    citations: 11
+    h_index: 1
+    i10_index: 1
+    source: Google Scholar
+  postdoc-placeholder:
+    citations: 10891
+    h_index: 60
+    i10_index: 90
+    source: Google Scholar
