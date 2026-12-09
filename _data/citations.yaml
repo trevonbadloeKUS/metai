@@ -16,7 +16,6 @@
   publisher: Laser &amp; Photonics Reviews
   date: '2026-10-24'
   link: https://doi.org/hcp3sp
-  page: e72114
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -132,7 +131,6 @@
   link: https://doi.org/hbx8f5
   volume: '15'
   issue: '8'
-  page: e70079
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -384,7 +382,6 @@
   link: https://doi.org/g9tdgk
   volume: '19'
   issue: '21'
-  page: e00581
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -764,7 +761,6 @@
   link: https://doi.org/gtdv3p
   volume: '10'
   issue: '1'
-  page: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -908,7 +904,6 @@
   link: https://doi.org/gt6678
   volume: '10'
   issue: '1'
-  page: '53'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -967,7 +962,6 @@
   link: https://doi.org/gtn7s4
   volume: '3'
   issue: '1'
-  page: '19'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1022,7 +1016,6 @@
   link: https://doi.org/gt6679
   volume: '12'
   issue: '1'
-  page: '289'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1103,7 +1096,6 @@
   link: https://doi.org/gsmssm
   volume: '12'
   issue: '1'
-  page: '68'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1344,7 +1336,6 @@
   link: https://doi.org/gt668r
   volume: '2'
   issue: '1'
-  page: '1'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1368,7 +1359,6 @@
   link: https://doi.org/gts8q7
   volume: '11'
   issue: '1'
-  page: '118'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1427,7 +1417,6 @@
   link: https://doi.org/gq4trx
   volume: '13'
   issue: '1'
-  page: '5920'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1629,7 +1618,6 @@
   link: https://doi.org/gt668m
   volume: '8'
   issue: '1'
-  page: '73'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1739,7 +1727,6 @@
   link: https://doi.org/grjktj
   volume: '13'
   issue: '1'
-  page: '6256'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1768,7 +1755,6 @@
   link: https://doi.org/gsrkd9
   volume: '131'
   issue: '9'
-  page: 091101
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -1949,7 +1935,6 @@
   link: https://doi.org/gjpkhf
   volume: '7'
   issue: '15'
-  page: eabe9943
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2135,7 +2120,6 @@
   link: https://doi.org/gqf5bk
   volume: '7'
   issue: '1'
-  page: '5'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2160,7 +2144,6 @@
   link: https://doi.org/gsxkf2
   volume: '12'
   issue: '1'
-  page: '3614'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2276,7 +2259,6 @@
   link: https://doi.org/gt668z
   volume: '10'
   issue: '1'
-  page: '144'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2357,7 +2339,6 @@
   link: https://doi.org/ghtz5d
   volume: '7'
   issue: '1'
-  page: '26'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2407,7 +2388,6 @@
   link: https://doi.org/gmcjhn
   volume: '9'
   issue: '1'
-  page: '139'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2527,7 +2507,6 @@
   link: https://doi.org/gt6689
   volume: '10'
   issue: '1'
-  page: '4522'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
@@ -2748,7 +2727,6 @@
   link: https://doi.org/gdthtb
   volume: '8'
   issue: '1'
-  page: '10639'
   orcid: 0000-0001-9458-6062
   plugin: sources.py
   file: sources_fixed.yaml
