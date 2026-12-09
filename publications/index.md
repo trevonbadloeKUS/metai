@@ -16,6 +16,24 @@ nav:
   link_icon="fa-brands fa-google-scholar"
 %}
 
+{% if site.data.metrics.citations %}
+{% assign cites = site.data.metrics.citations %}
+{% if cites >= 1000 %}
+  {% assign cites_k = cites | divided_by: 1000 %}
+  {% assign cites_rest = cites | modulo: 1000 | prepend: "00" | slice: -3, 3 %}
+  {% assign cites_text = cites_k | append: "," | append: cites_rest %}
+{% else %}
+  {% assign cites_text = cites %}
+{% endif %}
+<div class="metrics-strip">
+  <div class="metric"><span class="metric-num">{{ site.data.citations.size }}</span><span class="metric-label"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></span></div>
+  <div class="metric"><span class="metric-num">{{ cites_text }}</span><span class="metric-label"><span class="en">Citations</span><span class="ko" lang="ko">피인용</span></span></div>
+  <div class="metric"><span class="metric-num">{{ site.data.metrics.h_index }}</span><span class="metric-label">h-index</span></div>
+  {% if site.data.metrics.i10_index %}<div class="metric"><span class="metric-num">{{ site.data.metrics.i10_index }}</span><span class="metric-label">i10-index</span></div>{% endif %}
+</div>
+<p class="metrics-note"><span class="en">Citations, h-index and i10-index from {{ site.data.metrics.source }}, updated {{ site.data.metrics.updated | date: "%-d %b %Y" }}.</span><span class="ko" lang="ko">피인용 수, h-index, i10-index: {{ site.data.metrics.source }} 기준, {{ site.data.metrics.updated | date: "%Y년 %-m월 %-d일" }} 업데이트</span></p>
+{% endif %}
+
 {% include section.html %}
 
 {% include search-box.html %}

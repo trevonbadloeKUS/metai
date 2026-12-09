@@ -42,31 +42,6 @@
   </div>
 </div>
 
-{% assign invited_count = 0 %}
-{% for talk in site.data.talks %}
-  {% assign talk_etc = talk.etc | default: "" | downcase %}
-  {% if talk.type == "talk" or talk_etc contains "invited" %}{% assign invited_count = invited_count | plus: 1 %}{% endif %}
-{% endfor %}
-<div class="metrics-strip">
-  <div class="metric"><span class="metric-num">{{ site.data.citations.size }}</span><span class="metric-label"><span class="en">Publications</span><span class="ko" lang="ko">논문</span></span></div>
-  {% if site.data.metrics.citations %}
-  {% assign cites = site.data.metrics.citations | divided_by: 100 | times: 100 %}
-  {% if cites >= 1000 %}
-    {% assign cites_k = cites | divided_by: 1000 %}
-    {% assign cites_rest = cites | modulo: 1000 | prepend: "00" | slice: -3, 3 %}
-    {% assign cites_text = cites_k | append: "," | append: cites_rest %}
-  {% else %}
-    {% assign cites_text = cites %}
-  {% endif %}
-  <div class="metric"><span class="metric-num">{{ cites_text }}+</span><span class="metric-label"><span class="en">Citations</span><span class="ko" lang="ko">피인용</span></span></div>
-  <div class="metric"><span class="metric-num">{{ site.data.metrics.h_index }}</span><span class="metric-label">h-index</span></div>
-  {% endif %}
-  <div class="metric"><span class="metric-num">{{ invited_count }}</span><span class="metric-label"><span class="en">Invited talks</span><span class="ko" lang="ko">초청 강연</span></span></div>
-</div>
-{% if site.data.metrics.source %}
-<p class="metrics-note"><span class="en">Citations and h-index from {{ site.data.metrics.source }}, updated {{ site.data.metrics.updated | date: "%b %Y" }}.</span><span class="ko" lang="ko">피인용 수와 h-index: {{ site.data.metrics.source }} 기준, {{ site.data.metrics.updated | date: "%Y년 %-m월" }} 업데이트</span></p>
-{% endif %}
-
 <!-- section break -->
 {% include section.html %}
 
@@ -115,7 +90,7 @@
         </div>
         <div class="home-card-body">
           <span class="home-card-date">{{ post.date | date: "%d %b %Y" }}</span>
-          <h3>{{ post.title }}</h3>
+          <h3>{% if post.title_ko %}<span class="en">{{ post.title }}</span><span class="ko" lang="ko">{{ post.title_ko }}</span>{% else %}{{ post.title }}{% endif %}</h3>
         </div>
       </a>
     {% endfor %}

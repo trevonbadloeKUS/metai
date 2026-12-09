@@ -30,7 +30,7 @@
     {% endif %}
 
     <div class="post-excerpt-text">
-      <a href="{{ url | relative_url }}">{{ title }}</a>
+      <a href="{{ url | relative_url }}">{% if post.title_ko %}<span class="en">{{ title }}</span><span class="ko" lang="ko">{{ post.title_ko }}</span>{% else %}{{ title }}{% endif %}</a>
 
       {%
         include post-info.html
@@ -51,9 +51,15 @@
         | strip_newlines
         | regex_strip
       %}
-      <p data-search="{{ search }}">
-        {{ excerpt }}
-      </p>
+      {% assign excerpt_en = post.content | default: "" | regex_scan: '<p class="en">(.*?)</p>', true | default: "" | strip_html %}
+      {% assign excerpt_ko = post.content | default: "" | regex_scan: '<p class="ko">(.*?)</p>', true | default: "" | strip_html %}
+      {% if excerpt_en != "" and excerpt_ko != "" %}
+        <p data-search="{{ search }}"><span class="en">{{ excerpt_en }}</span><span class="ko" lang="ko">{{ excerpt_ko }}</span></p>
+      {% else %}
+        <p data-search="{{ search }}">
+          {{ excerpt }}
+        </p>
+      {% endif %}
     </div>
   </div>
 </div>

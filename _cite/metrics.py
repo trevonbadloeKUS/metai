@@ -37,6 +37,7 @@ def from_scholar(key):
     return {
         "citations": int(values["citations"]),
         "h_index": int(values["h_index"]),
+        "i10_index": int(values.get("i10_index", 0)),
         "source": "Google Scholar",
     }
 
@@ -46,11 +47,19 @@ def from_openalex():
     return {
         "citations": int(data["cited_by_count"]),
         "h_index": int(data["summary_stats"]["h_index"]),
+        "i10_index": int(data["summary_stats"].get("i10_index", 0)),
         "source": "OpenAlex",
     }
 
 
 def main():
+    # at most one lookup a day (keeps well inside SerpApi's free monthly quota)
+    if OUT.exists():
+        old = yaml.safe_load(OUT.read_text()) or {}
+        if str(old.get("updated", "")) == date.today().isoformat():
+            print("metrics already updated today")
+            return
+
     result = None
     key = os.environ.get("GOOGLE_SCHOLAR_API_KEY", "").strip()
     if key:
