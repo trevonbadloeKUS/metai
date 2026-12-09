@@ -47,7 +47,7 @@ Trevon은 교수님들께 자신의 연구를 5분 동안 간단히 소개하고
 During the free time, Trevon enjoyed a trip on the cable car while Changhyeon went skiing!
 {: .en}
 
-자유 시간에는 Trevon은 케이블카를 탔고, 창현이는 스키를 탔습니다!
+자유 시간에 Trevon은 케이블카를, 창현이는 스키를 탔습니다!
 {: .ko}
 
 {%

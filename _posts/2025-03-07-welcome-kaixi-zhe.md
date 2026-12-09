@@ -11,7 +11,7 @@ The first international members of our team!
 {: .en}
 
 Kaixi(付开熙)와 Zhe(徐喆)가 학부연구생으로 연구실에 합류했습니다. 환영합니다~!
-우리 연구실의 첫 외국인 구성원입니다!
+우리 연구실의 첫 외국인 학생입니다!
 {: .ko}
 
 {%

@@ -9,7 +9,7 @@ date: '2025-02-14'
 Trevon is extremely grateful to be awarded the Advanced Photonics Young Innovator Award 2024!
 {: .en}
 
-Trevon이 Advanced Photonics Young Innovator Award 2024를 수상하게 되어 매우 감사하게 생각합니다!
+Trevon이 Advanced Photonics Young Innovator Award 2024를 수상하게 되어 진심으로 감사드립니다!
 {: .ko}
 
 {%

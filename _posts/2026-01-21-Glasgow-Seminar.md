@@ -72,7 +72,7 @@ With the name of the department being the 'James Watt School of Engineering', it
 Not only James Watt, but we can also see Lord Kelvins house on campus
 {: .en}
 
-학과 이름이 'James Watt School of Engineering'인 것만 봐도 이 학교가 얼마나 중요한지 알 수 있습니다...
+공과대학 이름이 'James Watt School of Engineering'일 정도이니, 이 학교의 역사가 짐작되시죠...
 제임스 와트뿐만 아니라, 캠퍼스 안에서 켈빈 경(Lord Kelvin)의 집도 볼 수 있습니다
 {: .ko}
 

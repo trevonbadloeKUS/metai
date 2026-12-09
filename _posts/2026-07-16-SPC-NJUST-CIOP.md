@@ -76,7 +76,7 @@ and for the first time, our lab members were able to join the international conf
 **Congratulations to Minsung!** Thanks to his hard work, he was selected as a recipient of a **best poster award!!** 🎉🎉🎉
 {: .en}
 
-**민성 학생 축하합니다!** 열심한 노력 덕분에 우수 포스터상(Best Poster Award) 수상자로 선정되었습니다!! 🎉🎉🎉
+**민성 학생 축하합니다!** 열심히 노력한 덕분에 우수 포스터상(Best Poster Award) 수상자로 선정되었습니다!! 🎉🎉🎉
 {: .ko}
 
 {%
@@ -120,7 +120,7 @@ Our lab students attended the AI Photonics summmer school [see Minsung's post](h
 After the events in Hangzhou, we moved onto Nanjing, where we visited Prof Xiong at NJUST and get an invited talk at OICIA2026~
 {: .en}
 
-항저우에서의 일정을 마친 후 난징으로 이동하여 NJUST의 웅(Xiong) 교수님 연구실을 방문하고, OICIA2026에서 초청 강연을 진행했습니다~
+항저우에서의 일정을 마친 후 난징으로 이동하여 NJUST의 Xiong 교수님 연구실을 방문하고, OICIA2026에서 초청 강연을 진행했습니다~
 {: .ko}
 
 {%

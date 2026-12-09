@@ -9,7 +9,7 @@ date: '2024-08-30'
 After joining Professor Rho's lab in 2017, Trevon gave his final exit seminar to the current members and professor.
 {: .en}
 
-2017년 노준석 교수님 연구실에 합류한 Trevon이 연구실 구성원들과 교수님 앞에서 마지막 세미나를 진행했습니다.
+2017년 노준석 교수님 연구실에 합류한 Trevon이 연구실 동료들과 교수님 앞에서 마지막 세미나를 진행했습니다.
 {: .ko}
 
 Thank you to everyone who joined, I hope you enjoyed listening to my journey as a Ph.D. student and post doc. It was an amazing experience where I was able to make lots of **unforgettable memories** ("It's like a juice"..:joy: :joy:) and **lifelong friends**. 

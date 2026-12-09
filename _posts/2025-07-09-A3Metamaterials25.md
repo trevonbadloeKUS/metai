@@ -1,6 +1,6 @@
 ---
 title: The lab members participated in A3 Metamaterials Forum 2025!~
-title_ko: 연구실 구성원들이 A3 Metamaterials Forum 2025에 참가했습니다!~
+title_ko: 연구실 학생들이 A3 Metamaterials Forum 2025에 참가했습니다!~
 image: "images/news/2025/07/A3 Metamaterials 05/A3_names.jpeg"
 author: trevon-badloe
 tags: conference, invitedtalk, Korea

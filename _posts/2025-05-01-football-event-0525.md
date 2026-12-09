@@ -9,7 +9,7 @@ date: '2025-05-01'
 Our lab members participated in the football event along with Prof's 황한정, 김성훈, 천성우, 신용구, 신동훈, 한창희, 김승규, and 이현근 and their lab members~!
 {: .en}
 
-황한정, 김성훈, 천성우, 신용구, 신동훈, 한창희, 김승규, 이현근 교수님과 각 연구실 구성원들과 함께 우리 연구실도 축구 행사에 참여했습니다~!
+황한정, 김성훈, 천성우, 신용구, 신동훈, 한창희, 김승규, 이현근 교수님 연구실과 함께 축구 행사에 참여했습니다~!
 {: .ko}
 
 {%
