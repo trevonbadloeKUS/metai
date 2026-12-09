@@ -42,9 +42,9 @@
 {% assign jpg = "images/icon.jpg" | file_exists %}
 {% assign icon = png | default: jpg | relative_url %}
 
-{% assign jpg = "images/share.jpg" | file_exists %}
-{% assign png = "images/share.png" | file_exists %}
-{% assign share = jpg | default: png | absolute_url %}
+{% comment %} share-metai.jpg is the current link-preview image; a new file name makes apps like KakaoTalk fetch it again {% endcomment %}
+{% assign jpg = "images/share-metai.jpg" | file_exists | default: "images/share.jpg" %}
+{% assign share = jpg | absolute_url %}
 {% assign share_card = "summary_large_image" %}
 {% assign share_alt = site.title | append: " | " | append: site.subtitle %}
 {% if page.image and page.image != "" %}
