@@ -37,7 +37,9 @@
     {% elsif etc_lower contains "chair" %}
       <span class="talk-badge talk-badge-role"><span class="en">Session chair</span><span class="ko" lang="ko">좌장</span></span>
     {% endif %}
-    {% if etc_lower contains "committee" %}
+    {% if etc_lower contains "organizing committee" or etc_lower contains "organising committee" %}
+      <span class="talk-badge talk-badge-role"><span class="en">Organizing committee</span><span class="ko" lang="ko">조직위원</span></span>
+    {% elsif etc_lower contains "committee" %}
       <span class="talk-badge talk-badge-role"><span class="en">Academic committee</span><span class="ko" lang="ko">학술위원</span></span>
     {% endif %}
     {% if etc_lower contains "award" %}

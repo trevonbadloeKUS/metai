@@ -400,14 +400,55 @@
   type: international
   presenter: Minsung Kang
 
-- name: School of Optical and Electronic Information, Huazhong University of Science and Technology (HUST)
+- name: 2026 International Conference on the Cooperation and Integration of Industry, Education, Research and Application – Forum on Optoelectronics, Wuhan
   location: Wuhan, China
-  venue: School of Optical and Electronic Information
-  latitude: 30.5928
-  longitude: 114.3055
+  venue: Building of Optical and Electronic Information, Huazhong University of Science and Technology (HUST)
+  latitude: 30.5128
+  longitude: 114.4135
   date: "2026-11-09"
+  etc: Invited oral presentation
   website: https://light.hust.edu.cn
-  type: talk
+  type: international
+
+- name: The 24th China International Conference on International Exchange of Professionals (CIEP 2026)
+  location: Shanghai, China
+  venue: Shanghai World Expo Exhibition & Convention Center
+  latitude: 31.1878
+  longitude: 121.4898
+  date: "2026-11-11"
+  etc: Invited oral presentation
+  type: international
+
+- name: The 16th Korea-Japan Workshop on Digital Holography and Information Photonics (DHIP2026)
+  location: Sejong, South Korea
+  venue: Government Complex Sejong Convention Center
+  latitude: 36.5040
+  longitude: 127.2650
+  date: "2026-12-20"
+  etc: Invited oral presentation, Organizing committee
+  website: https://sites.google.com/view/dhip2026
+  type: international
+
+- name: The 16th Korea-Japan Workshop on Digital Holography and Information Photonics (DHIP2026)
+  location: Sejong, South Korea
+  venue: Government Complex Sejong Convention Center
+  latitude: 36.5040
+  longitude: 127.2650
+  date: "2026-12-20"
+  etc: Poster presentation
+  website: https://sites.google.com/view/dhip2026
+  type: international
+  presenter: Minsung Kang
+
+- name: OptoWin 2027
+  location: Busan, South Korea
+  venue: BEXCO
+  latitude: 35.1796
+  longitude: 129.0756
+  date: "2027-02-16"
+  etc: Invited oral presentation
+  website: https://www.osk.or.kr/conference/event/index.php?cfrid=150
+  type: domestic
 
 - name: METAMAT 2027
   location: Hangzhou, China
