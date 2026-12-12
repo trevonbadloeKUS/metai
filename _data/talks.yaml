@@ -417,6 +417,7 @@
   longitude: 121.4898
   date: "2026-11-11"
   etc: Invited oral presentation
+  website: https://cpc.people.com.cn/BIG5/n1/2026/1112/c64094-40832499.html
   type: international
 
 - name: The 16th Korea-Japan Workshop on Digital Holography and Information Photonics (DHIP2026)
@@ -425,7 +426,7 @@
   latitude: 36.5040
   longitude: 127.2650
   date: "2026-12-20"
-  etc: Invited oral presentation, Organizing committee
+  etc: Invited oral presentation, Organising committee
   website: https://sites.google.com/view/dhip2026
   type: international
 
@@ -467,5 +468,5 @@
   longitude: 127.3608
   date: "2027-04-09"
   website: https://www.piers.org/piers2027Daejeon/
-  etc: Invited oral presentation (Session Chair)
+  etc: Invited oral presentation, Session organiser
   type: international
