@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Beam Interference</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
+  --w1:#2f6fd6; --w2:#d9622b; --sum:#1d1d1f; --accent:#2f6fd6; --grid:#eeece7; --tab:#f1efea;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+    --w1:#6ea2ff; --w2:#ff9a66; --sum:#ececee; --accent:#6ea2ff; --grid:#26262a; --tab:#232327;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+  --w1:#6ea2ff; --w2:#ff9a66; --sum:#ececee; --accent:#6ea2ff; --grid:#26262a; --tab:#232327;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px 16px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0}
+.lang button{padding:3px 9px}
+.sub{color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:780px){.grid.g21{grid-template-columns:2fr 1fr}.grid.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{font-size:.8rem;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}
+canvas{width:100%;display:block}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.controls{grid-template-columns:1fr 1fr 1fr}}
+label{display:block;font-size:.9rem}
+label span.v{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text]{width:100%;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.readout{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-variant-numeric:tabular-nums}
+.readout div{min-width:120px;font-size:.9rem}
+.readout b{display:block;font-size:1.25rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.legend{display:flex;gap:14px;font-size:.82rem;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+.sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{color:var(--muted);font-size:.85rem;margin-top:12px}
+@media(min-width:700px){[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <h1 data-t="title"></h1>
+  <div class="lang"><button id="lang-en">English</button> <button id="lang-ko">한국어</button></div>
+</div>
+
+<section id="p1">
+  <p class="sub" data-t="p1sub"></p>
+  <div class="grid g21">
+    <div class="card">
+      <h2 data-t="fields"></h2>
+      <canvas id="waves" height="280"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--w1)"></i><span data-t="wave1"></span></span>
+        <span><i class="sw" style="background:var(--w2)"></i><span data-t="wave2"></span></span>
+        <span><i class="sw" style="background:var(--sum)"></i><span data-t="sum"></span></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-t="phasors"></h2>
+      <canvas id="phasor" height="280"></canvas>
+      <div class="legend"><span data-t="headtail"></span></div>
+    </div>
+  </div>
+  <div class="controls">
+    <label><span data-t="a1"></span> <span class="v" id="a1v"></span><input id="a1" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <label><span data-t="a2"></span> <span class="v" id="a2v"></span><input id="a2" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <label><span data-t="dphi"></span> <span class="v" id="dpv"></span><input id="dp" type="range" min="0" max="360" step="1" value="60"></label>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2 data-t="ivsd"></h2>
+    <canvas id="intens" height="160"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-t="itotal"></span></span><span><i class="sw" style="background:var(--muted)"></i><span data-t="idashed"></span></span></div>
+    <div class="readout">
+      <div>I₁ + I₂ <b id="isum"></b></div>
+      <div><span data-t="iterm"></span> <b id="iint"></b></div>
+      <div><span data-t="itot"></span> <b id="itot"></b></div>
+    </div>
+    <div class="btns">
+      <button data-dp="0" data-t="b0"></button>
+      <button data-dp="90" data-t="b90"></button>
+      <button data-dp="180" data-t="b180"></button>
+      <button id="play" data-t="pause"></button>
+    </div>
+  </div>
+  <p class="note" data-t="p1note"></p>
+</section>
+
+</main>
+
+<script>
+(function(){
+const T = {
+ en:{
+  title:"Two-beam interference",
+  p1sub:"Vary the amplitudes and the phase difference Δφ and observe the superposition. A detector measures only the intensity, I ∝ |Ũ₁ + Ũ₂|².",
+  fields:"FIELDS ALONG z", wave1:"Field 1", wave2:"Field 2", sum:"Superposition", phasors:"PHASORS", headtail:"Phasors add as vectors in the complex plane",
+  a1:"Amplitude A₁", a2:"Amplitude A₂", dphi:"Phase difference Δφ", ivsd:"INTENSITY VS PHASE DIFFERENCE",
+  itotal:"Total intensity", idashed:"Dashed: I₁ + I₂ (no interference)", iterm:"Interference term", itot:"Total I",
+  b0:"Δφ = 0", b90:"Δφ = π/2", b180:"Δφ = π", pause:"Pause", play:"Play",
+  p1note:"Intensities are normalised so that a single field of amplitude 1 has I = 1 (I = A²). Two equal fields with Δφ = 0 give I = 4, not 2; with Δφ = π they give I = 0. Power is conserved: in an interference pattern it is redistributed from the minima to the maxima.",
+ },
+ ko:{
+  title:"두 빔 간섭",
+  p1sub:"진폭과 위상차 Δφ를 바꾸며 두 장의 중첩을 관찰한다. 검출기는 세기 I ∝ |Ũ₁ + Ũ₂|²만 측정한다.",
+  fields:"위치 z에 따른 전기장", wave1:"장 1", wave2:"장 2", sum:"중첩", phasors:"페이저", headtail:"페이저는 복소평면에서 벡터로 더해진다",
+  a1:"진폭 A₁", a2:"진폭 A₂", dphi:"위상차 Δφ", ivsd:"위상차에 따른 세기",
+  itotal:"전체 세기", idashed:"점선: I₁ + I₂ (간섭 없음)", iterm:"간섭 항", itot:"전체 I",
+  b0:"Δφ = 0", b90:"Δφ = π/2", b180:"Δφ = π", pause:"일시정지", play:"재생",
+  p1note:"진폭 1인 장 하나의 세기가 I = 1이 되도록 정규화하였다(I = A²). 세기가 같은 두 장은 Δφ = 0에서 I = 2가 아니라 4, Δφ = π에서 0이 된다. 전력은 보존되며, 간섭무늬에서 최솟값 영역의 전력이 최댓값 영역으로 재분배된다.",
+ }
+};
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'ko' ? 'ko' : 'en';
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k] ?? k;
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('play').textContent = playing ? t('pause') : t('play');
+  $('lang-en').style.fontWeight = lang==='en' ? '700' : '400';
+  $('lang-ko').style.fontWeight = lang==='ko' ? '700' : '400';
+}
+$('lang-en').onclick = () => { lang='en'; applyLang(); };
+$('lang-ko').onclick = () => { lang='ko'; applyLang(); };
+
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function setup(c){
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
+  c.width = Math.max(1, w*dpr); c.height = h*dpr; c.style.height = h+'px';
+  const ctx = c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx,w,h};
+}
+
+/* ---------- Panel 1 ---------- */
+const a1=$('a1'), a2=$('a2'), dp=$('dp');
+let playing = true, t0 = performance.now(), tPaused = 0;
+function st(){ const A1=+a1.value, A2=+a2.value, d=(+dp.value)*Math.PI/180, I1=A1*A1, I2=A2*A2, Ii=2*A1*A2*Math.cos(d); return {A1,A2,d,I1,I2,Ii,I:I1+I2+Ii}; }
+function drawWaves(s, wt){
+  const {ctx,w,h} = setup($('waves')); const mid=h/2, sc=h/4.6; ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle=css('--grid'); ctx.lineWidth=1;
+  for (let k=-2;k<=2;k++){ ctx.beginPath(); ctx.moveTo(0,mid-k*sc); ctx.lineTo(w,mid-k*sc); ctx.stroke(); }
+  const lam=w/2.5;
+  const curve=(f,col,lw)=>{ ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); for(let x=0;x<=w;x+=2){const y=mid-sc*f(2*Math.PI*x/lam); x?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); };
+  curve(p=>s.A1*Math.cos(p-wt), css('--w1'), 1.6);
+  curve(p=>s.A2*Math.cos(p-wt+s.d), css('--w2'), 1.6);
+  curve(p=>s.A1*Math.cos(p-wt)+s.A2*Math.cos(p-wt+s.d), css('--sum'), 2.6);
+  ctx.fillStyle=css('--muted'); ctx.font='12px system-ui'; ctx.fillText('z →', w-30, h-8);
+}
+function arrow(ctx,x0,y0,x1,y1,col,lw){
+  ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+  const a=Math.atan2(y1-y0,x1-x0), L=Math.hypot(x1-x0,y1-y0); if(L<4) return; const hl=Math.min(10,L*.4);
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x1-hl*Math.cos(a-.4),y1-hl*Math.sin(a-.4)); ctx.lineTo(x1-hl*Math.cos(a+.4),y1-hl*Math.sin(a+.4)); ctx.closePath(); ctx.fill();
+}
+function drawPhasor(s, wt){
+  const {ctx,w,h}=setup($('phasor')); const cx=w/2, cy=h/2, R=Math.min(w,h)/4.4; ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle=css('--grid'); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,2*Math.PI); ctx.stroke();
+  ctx.fillStyle=css('--muted'); ctx.font='11px system-ui'; ctx.fillText('Re',w-20,cy-4); ctx.fillText('Im',cx+4,12);
+  const rot=-wt*.25, p1=[s.A1*Math.cos(rot),s.A1*Math.sin(rot)], p2=[s.A2*Math.cos(rot+s.d),s.A2*Math.sin(rot+s.d)];
+  const X=v=>cx+R*v, Y=v=>cy-R*v, sx=p1[0]+p2[0], sy=p1[1]+p2[1];
+  arrow(ctx,cx,cy,X(p1[0]),Y(p1[1]),css('--w1'),2);
+  arrow(ctx,X(p1[0]),Y(p1[1]),X(sx),Y(sy),css('--w2'),2);
+  arrow(ctx,cx,cy,X(sx),Y(sy),css('--sum'),2.8);
+}
+function drawIntensity(s){
+  const {ctx,w,h}=setup($('intens')); const pad=28, Imax=4; ctx.clearRect(0,0,w,h);
+  const X=d=>pad+(w-pad-8)*d/(2*Math.PI), Y=I=>h-18-(h-30)*I/Imax;
+  ctx.strokeStyle=css('--grid'); ctx.lineWidth=1; ctx.fillStyle=css('--muted'); ctx.font='11px system-ui';
+  for(let I=0;I<=4;I++){ ctx.beginPath(); ctx.moveTo(pad,Y(I)); ctx.lineTo(w-8,Y(I)); ctx.stroke(); ctx.fillText(I,8,Y(I)+4); }
+  [['0',0],['π',Math.PI],['2π',2*Math.PI]].forEach(([l,d])=>ctx.fillText(l,X(d)-4,h-4));
+  ctx.setLineDash([4,4]); ctx.strokeStyle=css('--muted'); ctx.beginPath(); ctx.moveTo(pad,Y(s.I1+s.I2)); ctx.lineTo(w-8,Y(s.I1+s.I2)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle=css('--accent'); ctx.lineWidth=2; ctx.beginPath();
+  for(let i=0;i<=200;i++){ const d=2*Math.PI*i/200, I=s.I1+s.I2+2*s.A1*s.A2*Math.cos(d); i?ctx.lineTo(X(d),Y(I)):ctx.moveTo(X(d),Y(I)); }
+  ctx.stroke(); ctx.fillStyle=css('--ink'); ctx.beginPath(); ctx.arc(X(s.d),Y(s.I),5,0,2*Math.PI); ctx.fill();
+}
+function labels(s){
+  $('a1v').textContent=s.A1.toFixed(2); $('a2v').textContent=s.A2.toFixed(2);
+  $('dpv').textContent=(+dp.value)+'°  ('+(s.d/Math.PI).toFixed(2)+'π)';
+  $('isum').textContent=(s.I1+s.I2).toFixed(2); $('iint').textContent=(s.Ii>=0?'+':'')+s.Ii.toFixed(2); $('itot').textContent=s.I.toFixed(2);
+}
+document.querySelectorAll('button[data-dp]').forEach(b=>b.addEventListener('click',()=>{ dp.value=b.dataset.dp; }));
+$('play').addEventListener('click',()=>{
+  if(playing){ tPaused=(performance.now()-t0)/1000; playing=false; } else { t0=performance.now()-tPaused*1000; playing=true; }
+  $('play').textContent = playing ? t('pause') : t('play');
+});
+
+/* ---------- loop ---------- */
+function frame(now){
+  const tt = playing ? (now-t0)/1000 : tPaused, wt=2*Math.PI*0.4*tt, s=st();
+  labels(s); drawWaves(s,wt); drawPhasor(s,wt); drawIntensity(s);
+  requestAnimationFrame(frame);
+}
+applyLang();
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* report content height to an embedding page */
+(function(){function post(){try{parent.postMessage({simHeight:Math.ceil(document.querySelector("main").getBoundingClientRect().bottom+window.scrollY+8)},"*")}catch(e){}}
+window.addEventListener("load",post);if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}})();
+</script>
+</body>
+</html>
