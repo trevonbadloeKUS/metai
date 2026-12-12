@@ -713,3 +713,101 @@ a.blog-badge:hover {
   text-transform: uppercase;
   color: var(--primary);
 }
+
+/* keep short inline formulas (|U|^2, e^(-i w t), I_max = ...) on one line */
+.math-inline {
+  white-space: nowrap;
+}
+
+/* numbered, boxed display equations: <div class="equation" markdown="1"> $$ ... $$ </div> */
+.blog-post-body > .en,
+.blog-post-body > .ko {
+  counter-reset: equation figure;
+}
+
+.equation {
+  counter-increment: equation;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 4px 16px;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--rounded);
+  background: none;
+}
+
+.equation > * {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.equation::after {
+  content: "(" counter(equation) ")";
+  flex-shrink: 0;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+
+/* interactive figures and simulations */
+.blog-figure {
+  counter-increment: figure;
+  margin: 24px 0;
+  padding: 12px;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--rounded);
+  background: var(--background-alt);
+}
+
+.blog-figure iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--rounded);
+}
+
+.blog-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: var(--dark-gray);
+  line-height: 1.5;
+}
+
+.blog-figure figcaption::before {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.blog-post-body .en .blog-figure figcaption::before {
+  content: "Figure " counter(figure) ". ";
+}
+
+.blog-post-body .ko .blog-figure figcaption::before {
+  content: "그림 " counter(figure) ". ";
+}
+
+/* let the reading column shrink on phones so wide equations scroll inside their box instead of widening the page */
+.blog-post-grid > * {
+  min-width: 0;
+}
+
+/* worked examples, answers, explore prompts */
+.blog-post-body details > summary { cursor: pointer; font-weight: 600; }
+.worked-example { margin: 20px 0; border: 1px solid var(--light-gray); border-left: 4px solid var(--gray); border-radius: var(--rounded); background: var(--background-alt); }
+.worked-example > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+.worked-example > summary::-webkit-details-marker { display: none; }
+.worked-example > summary::after { content: "▸"; margin-left: auto; color: var(--gray); transition: transform 0.2s; }
+.worked-example[open] > summary::after { transform: rotate(90deg); }
+.we-tag { font-size: 0.75em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--background); background: var(--dark-gray); padding: 2px 8px; border-radius: 999px; }
+.we-body { padding: 0 16px 14px; border-top: 1px solid var(--light-gray); }
+.we-body p { margin: 12px 0; }
+.we-steps, .answer-steps { counter-reset: step; list-style: none; padding-left: 0; margin: 12px 0; }
+.we-steps > li, .answer-steps > li { counter-increment: step; position: relative; padding-left: 34px; margin: 10px 0; line-height: 1.6; }
+.we-steps > li::before, .answer-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.1em; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8em; font-weight: 700; color: var(--background); background: var(--gray); }
+.answer-steps > li::before { background: var(--color, var(--gray)); }
+.we-result { padding-top: 10px; border-top: 1px dashed var(--light-gray); }
+.blog-figure figcaption .explore { display: block; margin-top: 6px; }
+.blog-figure figcaption .explore strong { color: var(--text); }
+.step-eq { display: block; margin-top: 2px; }

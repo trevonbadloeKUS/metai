@@ -83,7 +83,7 @@ layout: default
       <h2 id="glossary" class="blog-h2"><span class="en">Glossary</span><span class="ko" lang="ko">용어집</span></h2>
       <div class="blog-table-wrap">
         <table class="blog-glossary">
-          <thead><tr><th scope="col">English</th><th scope="col">한국어</th><th scope="col"><span class="en">Plain meaning</span><span class="ko" lang="ko">쉬운 설명</span></th></tr></thead>
+          <thead><tr><th scope="col">English</th><th scope="col">한국어</th><th scope="col"><span class="en">Definition</span><span class="ko" lang="ko">정의</span></th></tr></thead>
           <tbody>
             {% for term in page.glossary %}
               <tr><th scope="row">{{ term.en }}</th><td>{{ term.kr }}</td><td>{% if term.plain_kr %}<span class="en">{{ term.plain }}</span><span class="ko" lang="ko">{{ term.plain_kr }}</span>{% else %}{{ term.plain }}{% endif %}</td></tr>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase Delay in a Slab</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e3e1dc;--ref:#8a8a8f;--acc:#2f6fd6;--slab:rgba(47,111,214,.10);--mark:#d9622b;--grid:#e9e7e2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141416;--panel:#1c1c1f;--ink:#ececee;--muted:#9a9aa2;--line:#2e2e33;--ref:#9a9aa2;--acc:#6ea2ff;--slab:rgba(110,162,255,.14);--mark:#ff9a66;--grid:#2a2a2e}}
+:root[data-theme="dark"]{--bg:#141416;--panel:#1c1c1f;--ink:#ececee;--muted:#9a9aa2;--line:#2e2e33;--ref:#9a9aa2;--acc:#6ea2ff;--slab:rgba(110,162,255,.14);--mark:#ff9a66;--grid:#2a2a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px 16px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1.15rem;margin:0}
+.sub{color:var(--muted);margin:4px 0 12px;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+canvas{width:100%;display:block}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:640px){.controls{grid-template-columns:1fr 1fr auto;align-items:end}}
+label{display:block;font-size:.9rem}
+label span.v{float:right;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+button:hover{border-color:var(--acc)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+.note{color:var(--muted);font-size:.85rem;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1 data-t="title"></h1><div><button id="len">English</button> <button id="lko">한국어</button></div></div>
+<p class="sub" data-t="sub"></p>
+<div class="card">
+  <canvas id="cv" height="360"></canvas>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--mark)"></i><span data-t="legMark"></span></span>
+    <span><i class="sw" style="background:var(--acc)"></i><span data-t="legProbe"></span></span>
+  </div>
+</div>
+<div class="controls">
+  <label><span data-t="nlab"></span> <span class="v" id="nv"></span><input id="n" type="range" min="1" max="3.5" step="0.05" value="1.5"></label>
+  <label><span data-t="speed"></span> <span class="v" id="sv"></span><input id="sp" type="range" min="0.2" max="1.5" step="0.05" value="0.6"></label>
+  <div><button id="play"></button> <button id="reset" data-t="reset"></button></div>
+</div>
+<p class="note" data-t="note"></p>
+</main>
+<script>
+(function(){
+const T={en:{title:"Phase delay in a dielectric slab",
+ sub:"Both fields oscillate at the same frequency ν everywhere. Inside the slab the phase velocity drops to c/n, so the wavelength shortens to λ₀/n and the field leaves the slab with a phase delay.",
+ ref:"Reference: free space, n = 1", thr:"Same distance through a slab of index n", slab:"slab, index n",
+ legMark:"Point of constant phase (moves at the phase velocity)", legProbe:"Local field at fixed positions: same oscillation frequency before, inside, and after the slab",
+ nlab:"Refractive index n", speed:"Animation speed", play:"Play", pause:"Pause", reset:"Reset",
+ vfree:"v = c", vslab:"v = c/n", delay:"Δφ = 2π(n − 1)d/λ₀ =", nu:"frequency ν unchanged",
+ note:"Frequency is fixed by the source and is continuous across the interfaces; wavelength and phase velocity are properties of the medium. Drawn with d = 3λ₀."},
+ ko:{title:"유전체 슬랩에서의 위상 지연",
+ sub:"두 장은 모든 위치에서 같은 진동수 ν로 진동한다. 슬랩 내부에서는 위상 속도가 c/n으로 줄어 파장이 λ₀/n으로 짧아지고, 슬랩을 나온 장은 위상 지연을 갖는다.",
+ ref:"기준: 자유 공간, n = 1", thr:"같은 거리, 굴절률 n인 슬랩 통과", slab:"슬랩, 굴절률 n",
+ legMark:"위상이 일정한 점 (위상 속도로 이동)", legProbe:"고정된 위치에서의 국소 장: 슬랩 앞, 내부, 뒤에서 진동수가 같다",
+ nlab:"굴절률 n", speed:"애니메이션 속도", play:"재생", pause:"일시정지", reset:"처음으로",
+ vfree:"v = c", vslab:"v = c/n", delay:"Δφ = 2π(n − 1)d/λ₀ =", nu:"진동수 ν 불변",
+ note:"진동수는 광원이 정하며 경계면에서 연속이다. 파장과 위상 속도는 매질의 성질이다. d = 3λ₀로 그렸다."}};
+const q=new URLSearchParams(location.search); let lang=q.get('lang')==='ko'?'ko':'en';
+const $=id=>document.getElementById(id), t=k=>T[lang][k];
+let playing=true, time=0, last=performance.now();
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('play').textContent=playing?t('pause'):t('play');$('len').style.fontWeight=lang==='en'?700:400;$('lko').style.fontWeight=lang==='ko'?700:400;}
+$('len').onclick=()=>{lang='en';applyLang()}; $('lko').onclick=()=>{lang='ko';applyLang()};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?t('pause'):t('play')};
+$('reset').onclick=()=>{time=0};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(playing) time+=dt*(+$('sp').value);
+  const n=+$('n').value; $('nv').textContent=n.toFixed(2); $('sv').textContent=(+$('sp').value).toFixed(2)+'×';
+  const c=$('cv'), dpr=window.devicePixelRatio||1, W=c.clientWidth, H=+c.getAttribute('height');
+  c.width=W*dpr; c.height=H*dpr; c.style.height=H+'px'; const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  // geometry in units of λ0: 12 λ0 across, slab from 4 to 7
+  const nar=W<560, L=nar?9:12, x0=16, x1=W-16, sx=(x1-x0)/L, s0=nar?3:4, s1=nar?6:7, amp=Math.min(26,H/12), rowA=92, rowB=222;
+  const X=u=>x0+u*sx;
+  const w=2*Math.PI; // ω in units where ν = 1 per time unit
+  const phiA=u=>w*u, phiB=u=>u<s0?w*u:(u<s1?w*(s0+n*(u-s0)):w*(s0+n*(s1-s0)+(u-s1)));
+  g.font=(W<560?'11px':'12px')+' system-ui, sans-serif'; g.textBaseline='alphabetic';
+  // slab
+  g.fillStyle=css('--slab'); g.fillRect(X(s0),rowB-amp-34,X(s1)-X(s0),2*amp+56);
+  g.strokeStyle=css('--acc'); g.lineWidth=1; g.strokeRect(X(s0)+.5,rowB-amp-34+.5,X(s1)-X(s0)-1,2*amp+56-1);
+  g.setLineDash([4,4]); g.strokeStyle=css('--grid'); [s0,s1].forEach(u=>{g.beginPath();g.moveTo(X(u),rowA-amp-14);g.lineTo(X(u),rowB+amp+22);g.stroke();}); g.setLineDash([]);
+  // labels
+  g.fillStyle=css('--ink'); g.fillText(t('ref'),x0,rowA-amp-22); g.fillText(t('thr'),x0,rowB-amp-42);
+  g.fillStyle=css('--muted'); g.textAlign='center'; g.fillText(t('slab'),(X(s0)+X(s1))/2,rowB+amp+16); g.textAlign='left';
+  // waves
+  const draw=(phi,row,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let px=0;px<=W-32;px+=2){const u=px/sx;const y=row-amp*Math.cos(phi(u)-w*time);px?g.lineTo(x0+px,y):g.moveTo(x0,y);}g.stroke();};
+  draw(phiA,rowA,css('--ref'),1.6); draw(phiB,rowB,css('--acc'),2);
+  // constant-phase markers: launched together every 2 periods from u=0
+  g.fillStyle=css('--mark');
+  const period=2, born=Math.floor(time/period);
+  for(let j=born;j>born-8 && j>=0;j--){
+    const age=time-j*period; // time since launch; phase velocity 1 λ0 per period in free space
+    const ua=age; if(ua<=L){ g.beginPath(); g.arc(X(ua),rowA-amp,4,0,2*Math.PI); g.fill(); }
+    // slab path: free until s0, speed 1/n inside, 1 after
+    let ub; if(age<=s0) ub=age; else if(age<=s0+n*(s1-s0)) ub=s0+(age-s0)/n; else ub=s1+(age-s0-n*(s1-s0));
+    if(ub<=L){ g.beginPath(); g.arc(X(ub),rowB-amp,4,0,2*Math.PI); g.fill(); }
+  }
+  // speed labels
+  g.fillStyle=css('--muted'); g.textAlign='center';
+  g.fillText(t('vfree'),X(s0/2),rowB+amp+16); g.fillText(t('vslab'),(X(s0)+X(s1))/2,rowB-amp-14); g.fillText(t('vfree'),X((s1+L)/2),rowB+amp+16);
+  // probes: fixed positions, field value as a vertical bar
+  const probes=[s0/2,(s0+s1)/2,(s1+L)/2];
+  g.strokeStyle=css('--acc'); g.fillStyle=css('--acc');
+  probes.forEach(u=>{const e=Math.cos(phiB(u)-w*time); const y0=rowB+amp+48; g.globalAlpha=.25; g.fillRect(X(u)-3,y0-18,6,36); g.globalAlpha=1; g.fillRect(X(u)-3,y0,6,-18*e);});
+  g.fillStyle=css('--muted'); g.fillText(t('nu'),X((s0+s1)/2),rowB+amp+84);
+  // delay readout
+  const d=(n-1)*(s1-s0); g.textAlign='right'; g.fillStyle=css('--ink');
+  g.fillText(`${t('delay')} ${(2*d).toFixed(2)}π`, x1, W<560 ? rowA-amp-42 : rowA-amp-22); g.textAlign='left';
+  requestAnimationFrame(frame);
+}
+applyLang(); requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* report content height to an embedding page */
+(function(){function post(){try{parent.postMessage({simHeight:Math.ceil(document.querySelector("main").getBoundingClientRect().bottom+window.scrollY+8)},"*")}catch(e){}}
+window.addEventListener("load",post);if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}})();
+</script>
+</body>
+</html>
