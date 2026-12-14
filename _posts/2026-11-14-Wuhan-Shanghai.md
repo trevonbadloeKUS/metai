@@ -40,13 +40,25 @@ It was a small workshop, but with really nice talks, and it was very interesting
 
 {%
   include figure.html
-  image="/images/news/2026/11/Wuhan-Shanghai/prof-zhang.jpg"
+  image="/images/news/2026/11/Wuhan-Shanghai/forum-stage-group.jpg"
+  width="1200px"
+%}
+
+Trevon's talk was followed by a really nice discussion, with some really interesting questions from the audience!
+{: .en}
+
+강연 후에는 청중의 정말 흥미로운 질문들과 함께 즐거운 토론이 이어졌습니다!
+{: .ko}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/talk-1.jpg"
   width="1200px"
 %}
 
 {%
   include figure.html
-  image="/images/news/2026/11/Wuhan-Shanghai/group.jpg"
+  image="/images/news/2026/11/Wuhan-Shanghai/talk-2.jpg"
   width="1200px"
 %}
 
@@ -58,8 +70,14 @@ With Prof. Zhang at the School of Optical and Electronic Information, and then w
 
 {%
   include figure.html
-  image="/images/news/2026/11/Wuhan-Shanghai/tie.jpg"
-  width="800px"
+  image="/images/news/2026/11/Wuhan-Shanghai/prof-zhang.jpg"
+  width="1200px"
+%}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/group.jpg"
+  width="1200px"
 %}
 
 The speaker's gift was a HUST tie... a much more interesting gift than the usual power bank~ haha
@@ -67,6 +85,12 @@ The speaker's gift was a HUST tie... a much more interesting gift than the usual
 
 연사 기념품은 HUST 넥타이였습니다... 흔한 보조배터리보다 훨씬 흥미로운 선물이었네요~ ㅎㅎ
 {: .ko}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/tie.jpg"
+  width="800px"
+%}
 
 ## Shanghai: CIEP 2026
 {: .en}
@@ -104,6 +128,18 @@ On 11 November, Trevon gave an invited talk at [the 24th Conference on Internati
   width="1200px"
 %}
 
+And here is the whole team from HUST!
+{: .en}
+
+그리고 HUST 팀 전체와 함께!
+{: .ko}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/ciep-hust-team.jpg"
+  width="1200px"
+%}
+
 The opening session featured talks from Nobel laureates. A really amazing lineup!!
 {: .en}
 
@@ -119,6 +155,18 @@ The opening session featured talks from Nobel laureates. A really amazing lineup
 {%
   include figure.html
   image="/images/news/2026/11/Wuhan-Shanghai/ciep-opening-2.jpg"
+  width="1200px"
+%}
+
+Between the sessions, there was plenty of time for discussion over coffee with researchers from all over the world.
+{: .en}
+
+세션 사이에는 세계 각지에서 온 연구자들과 커피를 마시며 이야기를 나눌 시간도 충분했습니다.
+{: .ko}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/ciep-coffee.jpg"
   width="1200px"
 %}
 
@@ -139,3 +187,21 @@ It was a super interesting trip, from a small workshop to a huge event. Thank yo
 
 작은 워크숍부터 초대형 행사까지, 정말 흥미로운 출장이었습니다. Zhang 교수님, Tianzhang, HUST 관계자분들, 그리고 이번 출장을 영감과 자극이 가득한 시간으로 만들어 주신 다양한 분야의 훌륭한 교수님들께 진심으로 감사드립니다!
 {: .ko}
+
+P.S. As a bonus, AI is still not quite the right tool for photo editing... 🤣🤣🤣
+{: .en}
+
+P.S. 보너스로, AI는 아직 사진 편집에 딱 맞는 도구는 아닌 것 같습니다... 🤣🤣🤣
+{: .ko}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/hust-group-original.jpg"
+  width="1200px"
+%}
+
+{%
+  include figure.html
+  image="/images/news/2026/11/Wuhan-Shanghai/hust-group-ai.jpg"
+  width="1200px"
+%}
