@@ -188,10 +188,10 @@ It was a super interesting trip, from a small workshop to a huge event. Thank yo
 작은 워크숍부터 초대형 행사까지, 정말 흥미로운 출장이었습니다. Zhang 교수님, Tianzhang, HUST 관계자분들, 그리고 이번 출장을 영감과 자극이 가득한 시간으로 만들어 주신 다양한 분야의 훌륭한 교수님들께 진심으로 감사드립니다!
 {: .ko}
 
-P.S. As a bonus, AI is still not quite the right tool for photo editing... 🤣🤣🤣
+P.S. As a bonus, AI is still not quite the right tool for photo editing... Click to compare the before and after... good effort, ChatGPT 🤣🤣🤣🤣
 {: .en}
 
-P.S. 보너스로, AI는 아직 사진 편집에 딱 맞는 도구는 아닌 것 같습니다... 🤣🤣🤣
+P.S. 보너스로, AI는 아직 사진 편집에 딱 맞는 도구는 아닌 것 같습니다... 클릭해서 전후를 비교해 보세요... 수고했어, ChatGPT 🤣🤣🤣🤣
 {: .ko}
 
 {%
