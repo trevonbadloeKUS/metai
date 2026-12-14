@@ -17,7 +17,7 @@
 {% if etc_lower contains " x4" %}{% assign repeat = " ×4" %}{% endif %}
 
 <li class="bio-info-etc talk-item">
-  <a href="{{ talks.website }}">{{ talks.name }}</a>,
+  {% if talks.website %}<a href="{{ talks.website | relative_url }}">{{ talks.name }}</a>{% else %}{{ talks.name }}{% endif %},
   {{ talks.location }}, {{ talks.date | date: "%b %Y" }}
 
   <span class="talk-badges">

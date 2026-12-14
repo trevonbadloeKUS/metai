@@ -54,6 +54,8 @@ jobs:
             --exclude "linkedin\\.com"
             --exclude "scholar\\.google\\.com/citations\\?"
             --exclude "silverchair-cdn\\.com"
+            --exclude "researching\\.cn"
+            --exclude "brightsurf\\.com"
             "site/**/*.html"
 
       - name: Explain the report

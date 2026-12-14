@@ -27,7 +27,7 @@
   longitude: 127.3608
   date: '2025-07-08'
   etc: Invited oral presentation
-  website: https://a3meta.net/2025/main.htm
+  website: /2025/07/09/A3Metamaterials25.html
   type: international
 
 - name: The 45th Photonics and Electromagnetics Research Symposium (PIERS-2024)
@@ -37,7 +37,7 @@
   longitude: 104.0668
   date: '2024-04-25'
   etc: Invited oral presentation x2
-  website: http://www.piers.org/piers2024Chengdu/
+  website: https://cd2024.piers.org/
   type: international
 
 - name: The 9th International Conference on Surface Plasmon Photonics (SPP9)
@@ -67,7 +67,7 @@
   longitude: -157.8412
   date: "2022-05-08"
   etc: Oral presentation
-  website: https://www.mrs.org/meetings-events/spring-meetings-exhibits
+  website: https://mrs.org/meetings-events/annual-meetings/archive/meeting/2022-mrs-spring-meeting
   type: international
 
 - name: Materials Research Society (MRS) Fall Meeting
@@ -77,7 +77,7 @@
   longitude: -71.0875
   date: "2021-11-28"
   etc: Oral presentation *Best presentation award*
-  website: https://www.mrs.org/meetings-events/fall-meetings-exhibits
+  website: https://mrs.org/meetings-events/annual-meetings/archive/meeting/symposium-sessions/2021-mrs-fall-meeting
   type: international
 
 - name: The 12th International Conference on Metamaterials, Photonic Crystals, and Plasmonics (META'21)
@@ -97,7 +97,6 @@
   longitude: 129.3235
   date: "2018-10-30"
   etc: Poster
-  website: https://a3metamaterials.org
   type: international
 
 - name: The 8th International Conference on Metamaterials, Photonic Crystals, and Plasmonics (META'17)
