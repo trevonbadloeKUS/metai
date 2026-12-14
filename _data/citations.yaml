@@ -22,6 +22,8 @@
   tags:
   - weak measurement
   - metasurface characterisation
+  - metasurface
+  - polarisation
   type: research
   highlight: A weak measurement technique is developed alongside AI for characterizing
     effective Jones matrices of phase gradient metasurfaces, enabling precise analysis
@@ -51,6 +53,9 @@
   tags:
   - radiative cooling
   - inverse design
+  - deep learning
+  - structural colour
+  - polarisation
   type: research
   highlight: A deep learning framework is developed for the on-demand inverse design
     of daytime radiative coolers with dual-polarization color control, enabling efficient
@@ -113,6 +118,8 @@
   tags:
   - radiative cooling
   - review
+  - thermal emitter
+  - fabrication
   type: review
   highlight: A comprehensive review of recent advances in radiative cooling, covering
     fundamental principles, materials, and commercial applications for energy-efficient
@@ -167,7 +174,7 @@
   - Sunae So+
   - Trevon Badloe+
   publisher: Opto-Electronic Advances
-  date: '2026-04-01'
+  date: '2026-03-04'
   link: https://doi.org/hbvgp2
   volume: '9'
   issue: '4'
@@ -219,7 +226,7 @@
   - Trevon Badloe+
   - Junsuk Rho+
   publisher: 'Light: Advanced Manufacturing'
-  date: '2026-04-01'
+  date: '2026-07-29'
   link: https://doi.org/hbvgp3
   volume: '7'
   issue: '3'
@@ -239,6 +246,10 @@
   news:
   - name: EurekAlert!
     link: https://www.eurekalert.org/news-releases/1142201
+  - name: Newswise
+    link: https://www.newswise.com/articles/dual-functional-metasurfaces-enabling-high-efficiency-holography-and-triple-color-printing
+  - name: 24-7 Press Release
+    link: https://www.24-7pressrelease.com/press-release/537622/dual-functional-metasurfaces-enabling-high-efficiency-holography-and-triple-color-printing
 - id: doi:10.1109/JSEN.2026.3753384
   title: 'EVSpectroscopy: Computational spectroscopy with event vision sensor for
     data-efficient spectral acquisition'
@@ -364,6 +375,8 @@
     link: https://www.eurekalert.org/news-releases/1118070
   - name: BrightSurf
     link: https://www.brightsurf.com/news/LMJGD0EL/millisecond-switchable-flat-lens-that-sees-depth-and-detail-on-demand.html
+  - name: Mirage News
+    link: https://www.miragenews.com/flat-lens-switches-in-milliseconds-for-depth-1628228/
 - id: doi:10.29026/OEA.2026.250306
   title: Parallel bright-field and multi-order edge imaging via wide field-of-view
     trichannel metalens
@@ -408,6 +421,8 @@
   news:
   - name: AlphaGalileo
     link: https://www.alphagalileo.org/en-gb/Item-Display/ItemId/275936
+  - name: EurekAlert!
+    link: https://www.eurekalert.org/news-releases/1137622
 - id: doi:10.1002/lpor.202500581
   title: Topological Vortex Transition Induced by Spin Hall Effect of Light for Tunable
     Humidity Sensing and Imaging
