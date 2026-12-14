@@ -50,10 +50,10 @@ It was a small workshop, but with really nice talks, and it was very interesting
   width="1200px"
 %}
 
-With Prof. Zhang at the School of Optical and Electronic Information, and then with his students. A really big thank you to Tianzhang, who took Trevon everywhere: to Shanghai, and even to the airport at 1 am!
+With Prof. Zhang at the School of Optical and Electronic Information, and then with his students. A really big thank you to Tianzhang, who guided Trevon everywhere: to Shanghai, and even to the airport at 1am! Thank you so much!
 {: .en}
 
-광학·전자정보학원 앞에서 Zhang 교수님과, 그리고 교수님 연구실 학생들과 함께! 상하이까지, 심지어 새벽 1시에 공항까지 어디든 데려다준 Tianzhang에게 정말 큰 감사를 전합니다!
+광학·전자정보학원 앞에서 Zhang 교수님과, 그리고 교수님 연구실 학생들과 함께! 상하이까지, 심지어 새벽 1시에 공항까지 어디든 안내해 준 Tianzhang에게 정말 큰 감사를 전합니다! 정말 고마워요!
 {: .ko}
 
 {%
@@ -74,10 +74,10 @@ The speaker's gift was a HUST tie... a much more interesting gift than the usual
 ## 상하이: CIEP 2026
 {: .ko}
 
-Next came the long journey from Wuhan to Shanghai: 5? or 6?? hours on the bullet train...! The view from the window in Shanghai made up for it, and so did the hotpot with Tianzhang afterwards (a cute couple date after a long journey 😅).
+Next came the long journey from Wuhan to Shanghai: 5? or 6?? hours on the bullet train...! The view from the window in Shanghai made up for it, and so did the traditional Beijing copper-pot hotpot with Tianzhang afterwards (a cute couple date after a long journey 😅).
 {: .en}
 
-다음은 우한에서 상하이까지의 긴 여정이었습니다. 고속열차로 5시간? 아니 6시간??...! 그래도 상하이 숙소 창밖 풍경이 그 피로를 날려주었고, 이어서 Tianzhang과 함께한 훠궈도 최고였습니다 (긴 여정 끝의 귀여운 커플 데이트 😅).
+다음은 우한에서 상하이까지의 긴 여정이었습니다. 고속열차로 5시간? 아니 6시간??...! 그래도 상하이 숙소 창밖 풍경이 그 피로를 날려주었고, 이어서 Tianzhang과 함께한 전통 베이징식 구리 냄비 훠궈(铜锅涮肉)도 최고였습니다 (긴 여정 끝의 귀여운 커플 데이트 😅).
 {: .ko}
 
 {%
@@ -122,10 +122,10 @@ The opening session featured talks from Nobel laureates. A really amazing lineup
   width="1200px"
 %}
 
-And this is the agenda... just to show the scale and the ridiculous number of things going on at the same time!
+And this is the agenda... the scale and number of things going on at the same time was crazy!
 {: .en}
 
-그리고 이것이 전체 일정표입니다... 동시에 진행되는 행사가 얼마나 많았는지, 그 규모를 보여드리고 싶었습니다!
+그리고 이것이 전체 일정표입니다... 행사의 규모도, 동시에 진행되는 일정의 수도 정말 엄청났습니다!
 {: .ko}
 
 {%
@@ -134,8 +134,8 @@ And this is the agenda... just to show the scale and the ridiculous number of th
   width="1200px"
 %}
 
-It was a super interesting trip, from a small workshop to a huge event. Thank you to Prof. Zhang, Tianzhang, the HUST staff, and everyone who helped everything run so smoothly!
+It was a super interesting trip, from a small workshop to a huge event. Thank you to Prof. Zhang, Tianzhang, the HUST staff, and the amazing professors from all different fields who helped to make the trip so inspiring and stimulating!
 {: .en}
 
-작은 워크숍부터 초대형 행사까지, 정말 흥미로운 출장이었습니다. Zhang 교수님, Tianzhang, HUST 관계자분들, 그리고 모든 일정이 순조롭게 진행되도록 도와주신 모든 분께 진심으로 감사드립니다!
+작은 워크숍부터 초대형 행사까지, 정말 흥미로운 출장이었습니다. Zhang 교수님, Tianzhang, HUST 관계자분들, 그리고 이번 출장을 영감과 자극이 가득한 시간으로 만들어 주신 다양한 분야의 훌륭한 교수님들께 진심으로 감사드립니다!
 {: .ko}
