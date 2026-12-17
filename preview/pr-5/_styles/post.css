@@ -1,0 +1,102 @@
+/* ---------- news post reading layout ---------- */
+/* one comfortable reading column after the crimson banner */
+.layout-post main > section:not(:first-of-type) {
+  padding-left: max(24px, (100% - 720px) / 2);
+  padding-right: max(24px, (100% - 720px) / 2);
+  background: var(--background);
+}
+
+/* section breaks inside a post become a thin divider instead of a colour band */
+.layout-post main > section:not(:first-of-type) + section {
+  border-top: 1px solid var(--light-gray);
+}
+
+.layout-post main > section:not(:first-of-type) p,
+.layout-post main > section:not(:first-of-type) li {
+  font-size: 1.04rem;
+  line-height: 1.8;
+  text-align: left !important;
+}
+
+.layout-post main > section:not(:first-of-type) p {
+  margin: 0 0 18px;
+}
+
+/* single photos: natural shape, never taller than the screen comfortably allows */
+.layout-post .figure {
+  margin: 10px 0 26px;
+}
+
+.layout-post .figure img,
+.layout-post .figure video {
+  width: auto !important;
+  max-width: 100%;
+  max-height: 560px;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+
+/* runs of photos become a tidy grid */
+.post-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 26px;
+}
+
+.post-gallery[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.post-gallery .figure {
+  margin: 0;
+}
+
+.post-gallery .figure img,
+.post-gallery .figure video {
+  width: 100% !important;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/* an odd photo out at the end spans the full width */
+.post-gallery[data-count="5"] .figure:last-child,
+.post-gallery[data-count="7"] .figure:last-child {
+  grid-column: 1/-1;
+}
+
+.post-gallery[data-count="5"] .figure:last-child img,
+.post-gallery[data-count="7"] .figure:last-child img {
+  aspect-ratio: 16/7;
+}
+
+@media (max-width: 600px) {
+  .post-gallery[data-count="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .post-gallery[data-count="3"] .figure:last-child {
+    grid-column: 1/-1;
+  }
+}
+/* click a photo to see it large */
+.post-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 10, 10, 0.88);
+  cursor: zoom-out;
+}
+
+.post-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/*# sourceMappingURL=post.css.map */

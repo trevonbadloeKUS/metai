@@ -1,0 +1,37 @@
+.tags {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  margin: 20px 0;
+}
+
+.tag {
+  max-width: 100%;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8em;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--primary);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
+  border: 1px solid transparent;
+}
+
+.tag:hover {
+  background: var(--primary-fill);
+  color: var(--background);
+}
+
+.tag[data-active] {
+  background: var(--primary-fill);
+  color: var(--background);
+}
+
+/*# sourceMappingURL=tags.css.map */
