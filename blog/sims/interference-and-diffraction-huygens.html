@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huygens wavelets behind a grating</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
+  --w1:#2f6fd6; --w2:#d9622b; --accent:#2f6fd6; --grid:#eeece7; --screen:#3a3a3f; --hl:#b8860b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+    --w1:#6ea2ff; --w2:#ff9a66; --accent:#6ea2ff; --grid:#26262a; --screen:#c9c9cf; --hl:#f2c879;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+  --w1:#6ea2ff; --w2:#ff9a66; --accent:#6ea2ff; --grid:#26262a; --screen:#c9c9cf; --hl:#f2c879;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px 16px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0}
+.lang button{padding:3px 9px}
+.sub{color:var(--muted);margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{font-size:.8rem;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}
+canvas{width:100%;display:block;border-radius:6px}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.controls{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.9rem}
+label span.v{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.9rem}
+.checks label{display:flex;align-items:center;gap:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.legend{display:flex;gap:14px;font-size:.82rem;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.sw{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{color:var(--muted);font-size:.85rem;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <h1 data-t="title"></h1>
+  <div class="lang"><button id="lang-en">English</button> <button id="lang-ko">한국어</button></div>
+</div>
+<p class="sub" data-t="sub"></p>
+<div class="card">
+  <h2 data-t="field"></h2>
+  <canvas id="field"></canvas>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--w1)"></i><span data-t="pos"></span></span>
+    <span><i class="sw" style="background:var(--w2)"></i><span data-t="neg"></span></span>
+    <span><i class="sw" style="background:var(--hl)"></i><span data-t="pd"></span></span>
+  </div>
+</div>
+<div class="controls">
+  <label><span data-t="n"></span> <span class="v" id="nv"></span><input id="n" type="range" min="1" max="15" step="1" value="6"></label>
+  <label><span data-t="per"></span> <span class="v" id="pv"></span><input id="per" type="range" min="1.2" max="5" step="0.1" value="2.5"></label>
+</div>
+<div class="checks">
+  <label><input type="checkbox" id="orders" checked> <span data-t="showOrders"></span></label>
+  <label><input type="checkbox" id="path" checked> <span data-t="showPath"></span></label>
+</div>
+<div class="btns"><button id="play" data-t="pause"></button></div>
+<p class="note" data-t="note"></p>
+</main>
+
+<script>
+(function(){
+const T = {
+ en:{
+  title:"Huygens wavelets behind a grating",
+  sub:"A monochromatic plane wave (wavelength λ) is incident from below on an opaque screen with N narrow slits of spacing Λ. Each slit radiates a secondary wavelet; their coherent superposition is shown above the screen.",
+  field:"INSTANTANEOUS FIELD (SCALAR, TWO-DIMENSIONAL)", pos:"Field > 0", neg:"Field < 0", pd:"Path difference Λ sin θ₁",
+  n:"Number of slits N", per:"Slit spacing Λ / λ",
+  showOrders:"Show order directions (sin θₘ = mλ/Λ)", showPath:"Show path difference for m = 1",
+  pause:"Pause", play:"Play",
+  note:"Close to the slits the wavelets form a complicated near field. Farther away they combine into plane waves travelling only along the directions θₘ of the grating equation; increasing N makes these beams better defined. With N = 1 a single cylindrical wave is radiated in all directions.",
+  inset:"Magnified: adjacent slits",
+  m:"m"
+ },
+ ko:{
+  title:"회절격자 뒤의 호이겐스 요소파",
+  sub:"파장 λ인 단색 평면파가 아래에서 간격 Λ인 좁은 슬릿 N개가 있는 불투명한 막에 입사한다. 각 슬릿은 요소파를 방사하며, 막 위쪽에는 이 요소파들의 결맞는 중첩이 표시된다.",
+  field:"순간 장 분포 (스칼라, 2차원)", pos:"장 > 0", neg:"장 < 0", pd:"경로차 Λ sin θ₁",
+  n:"슬릿 수 N", per:"슬릿 간격 Λ / λ",
+  showOrders:"회절 차수 방향 표시 (sin θₘ = mλ/Λ)", showPath:"m = 1의 경로차 표시",
+  pause:"일시정지", play:"재생",
+  note:"슬릿 가까이에서는 요소파들이 복잡한 근접장을 이룬다. 멀어질수록 이 요소파들은 회절격자 방정식이 정하는 방향 θₘ으로만 진행하는 평면파로 합쳐지며, N이 클수록 이 빔들이 더 뚜렷해진다. N = 1이면 원통파 하나가 모든 방향으로 방사된다.",
+  inset:"확대: 이웃한 두 슬릿",
+  m:"m"
+ }
+};
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'ko' ? 'ko' : 'en';
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k] ?? k;
+let playing = true;
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('play').textContent = playing ? t('pause') : t('play');
+  $('lang-en').style.fontWeight = lang==='en' ? '700' : '400';
+  $('lang-ko').style.fontWeight = lang==='ko' ? '700' : '400';
+}
+$('lang-en').onclick = () => { lang='en'; applyLang(); };
+$('lang-ko').onclick = () => { lang='ko'; applyLang(); };
+
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function rgb(c){
+  const ctx=document.createElement('canvas').getContext('2d'); ctx.fillStyle=c; const s=ctx.fillStyle;
+  if(s[0]==='#'){ return [parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)]; }
+  const m=s.match(/\d+/g); return m? m.slice(0,3).map(Number):[0,0,0];
+}
+
+const cv=$('field'), off=document.createElement('canvas');
+let geo=null, amp=null, pha=null, dirty=true;
+function layout(){
+  const w=cv.clientWidth, narrow=w<560;
+  const h=Math.round(w*(narrow?1.05:0.56));
+  const dpr=window.devicePixelRatio||1;
+  cv.width=Math.max(1,Math.round(w*dpr)); cv.height=Math.round(h*dpr); cv.style.height=h+'px';
+  const Wl = narrow? 30 : 48;              // domain width in wavelengths
+  const Hl = Wl*h/w;                         // domain height in wavelengths
+  const yb = Hl*0.1;                        // part below the screen
+  const gw = Math.min(400, Math.max(240, Math.round(w/(narrow?1.4:2)))), gh=Math.round(gw*h/w);
+  off.width=gw; off.height=gh;
+  geo={w,h,dpr,Wl,Hl,yb,gw,gh}; dirty=true;
+}
+function compute(){
+  const N=+$('n').value, P=+$('per').value, {Wl,Hl,yb,gw,gh}=geo, k=2*Math.PI;
+  amp=new Float32Array(gw*gh); pha=new Float32Array(gw*gh);
+  const xs=[]; for(let j=0;j<N;j++) xs.push((j-(N-1)/2)*P);
+  let s2=0, cnt=0;
+  for(let iy=0;iy<gh;iy++){
+    const y=(Hl-yb)-(iy+0.5)*Hl/gh;          // y in wavelengths, screen at y = 0
+    for(let ix=0;ix<gw;ix++){
+      const x=-Wl/2+(ix+0.5)*Wl/gw, i=iy*gw+ix;
+      if(y<0){ amp[i]=-1; pha[i]=k*y; continue; }  // incident plane wave, flagged
+      let re=0, im=0;
+      for(const xj of xs){ const r=Math.hypot(x-xj,y)+0.15, a=1/Math.sqrt(r); re+=a*Math.cos(k*r); im+=a*Math.sin(k*r); }
+      const A=Math.hypot(re,im); amp[i]=A; pha[i]=Math.atan2(im,re);
+      if(y>Hl*0.35){ s2+=A*A; cnt++; }
+    }
+  }
+  geo.rms=Math.sqrt(s2/Math.max(1,cnt))||1; geo.N=N; geo.P=P; dirty=false;
+}
+function frame(now){
+  if(dirty) compute();
+  const wt = playing ? (now/1000)*2*Math.PI*0.5 : (geo.wt||0); geo.wt=wt;
+  const {gw,gh,w,h,dpr,Wl,Hl,yb,N,P}=geo;
+  const c1=rgb(css('--w1')), c2=rgb(css('--w2')), cb=rgb(css('--panel'));
+  const ox=off.getContext('2d'), img=ox.createImageData(gw,gh), d=img.data;
+  const g=1.2/geo.rms;
+  for(let i=0;i<gw*gh;i++){
+    let v = amp[i]<0 ? 0.8*Math.cos(pha[i]-wt) : Math.tanh(g*amp[i]*Math.cos(pha[i]-wt));
+    const c = v>=0? c1 : c2, a=Math.min(1,Math.abs(v));
+    d[4*i]=cb[0]+(c[0]-cb[0])*a; d[4*i+1]=cb[1]+(c[1]-cb[1])*a; d[4*i+2]=cb[2]+(c[2]-cb[2])*a; d[4*i+3]=255;
+  }
+  ox.putImageData(img,0,0);
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.drawImage(off,0,0,w,h);
+  const X=x=>(x+Wl/2)/Wl*w, Y=y=>((Hl-yb)-y)/Hl*h, s=w/Wl;
+  // screen with slits
+  ctx.fillStyle=css('--screen'); const y0=Y(0), th=Math.max(3,s*0.12);
+  const xs=[]; for(let j=0;j<N;j++) xs.push((j-(N-1)/2)*P);
+  const gap=Math.max(3,s*0.18);
+  let xa=0;
+  for(const xj of xs){ const xb=X(xj)-gap/2; ctx.fillRect(xa,y0-th/2,Math.max(0,xb-xa),th); xa=X(xj)+gap/2; }
+  ctx.fillRect(xa,y0-th/2,w-xa,th);
+  // order directions
+  const ink=css('--ink'), hl=css('--hl');
+  if($('orders').checked && N>1){
+    ctx.save(); ctx.setLineDash([5,5]); ctx.strokeStyle=ink; ctx.lineWidth=1.2; ctx.fillStyle=ink; ctx.font='12px system-ui';
+    const L=(Hl-yb)*0.92;
+    for(let m=-Math.floor(P); m<=Math.floor(P); m++){
+      const sn=m/P; if(Math.abs(sn)>1) continue; const cs=Math.sqrt(1-sn*sn);
+      let ex=L*sn, ey=L*cs; // direction vector scaled
+      const sc=Math.min((Wl/2*0.98)/Math.max(Math.abs(ex),1e-6), (Hl-yb)*0.98/Math.max(ey,1e-6));
+      ex*=sc; ey*=sc;
+      ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(ex),Y(ey)); ctx.stroke();
+      const lbl=t('m')+' = '+(m>0?'+':'')+m;
+      const lx=X(0.6*ex), ly=Y(0.6*ey); const tx=Math.min(w-56,Math.max(4,lx+(sn>0?8:(sn<0?-58:6)))), ty=Math.max(14,Math.min(Y(0)-8,ly));
+      const tw=ctx.measureText(lbl).width; ctx.save(); ctx.globalAlpha=0.85; ctx.fillStyle=css('--panel'); ctx.fillRect(tx-3,ty-12,tw+6,16); ctx.restore(); ctx.fillText(lbl,tx,ty);
+    }
+    ctx.restore();
+  }
+  // magnified inset: path difference between adjacent slits for m = 1
+  if($('path').checked && N>1 && P>1){
+    const sn=1/P, cs=Math.sqrt(1-sn*sn), bw=Math.min(210,w*0.44), bh=bw*0.68, bx=8, by=8;
+    ctx.save(); ctx.globalAlpha=0.93; ctx.fillStyle=css('--panel'); ctx.fillRect(bx,by,bw,bh); ctx.restore();
+    ctx.strokeStyle=css('--line'); ctx.lineWidth=1; ctx.strokeRect(bx,by,bw,bh);
+    const sc=(bw*0.42), ax=bx+bw*0.18, ay=by+bh-24, bxx=ax+sc;     // slit A and slit B, separation = Λ
+    ctx.fillStyle=css('--screen'); ctx.fillRect(bx+6,ay-2,ax-bx-10,4); ctx.fillRect(ax+4,ay-2,sc-8,4); ctx.fillRect(bxx+4,ay-2,bx+bw-bxx-10,4);
+    const L=bh*0.75, dx=sn, dy=-cs; // direction of the m = 1 order (to the right)
+    ctx.strokeStyle=hl; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ax+L*dx,ay+L*dy); ctx.moveTo(bxx,ay); ctx.lineTo(bxx+L*dx*0.55,ay+L*dy*0.55); ctx.stroke();
+    const proj=sc*sn, fx=ax+proj*dx, fy=ay+proj*dy;                  // foot of the perpendicular from B onto ray A
+    ctx.setLineDash([3,3]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(bxx,ay); ctx.lineTo(fx,fy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(fx,fy); ctx.stroke();
+    ctx.strokeStyle=css('--muted'); ctx.lineWidth=1; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ax,ay-L*0.8); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(ax,ay,22,-Math.PI/2,-Math.PI/2+Math.asin(sn)); ctx.stroke();
+    ctx.fillStyle=ink; ctx.font='12px system-ui';
+    ctx.fillText('θ₁',ax+4+26*Math.sin(Math.asin(sn)/2),ay-26*Math.cos(Math.asin(sn)/2));
+    ctx.fillText('Λ',(ax+bxx)/2-4,ay+16);
+    ctx.fillStyle=hl; ctx.font='bold 12px system-ui'; ctx.fillText('Λ sin θ₁', Math.max(bx+4,fx-66), fy+2);
+    ctx.fillStyle=css('--muted'); ctx.font='11px system-ui'; ctx.fillText(t('inset'), bx+6, by+14);
+  }
+  requestAnimationFrame(frame);
+}
+function labels(){ $('nv').textContent=$('n').value; $('pv').textContent=(+$('per').value).toFixed(1); }
+['n','per'].forEach(id=>$(id).addEventListener('input',()=>{ labels(); dirty=true; }));
+$('play').addEventListener('click',()=>{ playing=!playing; $('play').textContent = playing ? t('pause') : t('play'); });
+let rT=null; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(layout,120); });
+applyLang(); labels(); layout(); requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* report content height to an embedding page */
+(function(){function post(){try{parent.postMessage({simHeight:Math.ceil(document.querySelector("main").getBoundingClientRect().bottom+window.scrollY+8)},"*")}catch(e){}}
+window.addEventListener("load",post);if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}})();
+</script>
+</body>
+</html>

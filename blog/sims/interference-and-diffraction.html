@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grating equation and N-slit interference</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
+  --w1:#2f6fd6; --w2:#d9622b; --accent:#2f6fd6; --grid:#eeece7; --ev:#a8a8ae;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+    --w1:#6ea2ff; --w2:#ff9a66; --accent:#6ea2ff; --grid:#26262a; --ev:#5d5d64;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141416; --panel:#1c1c1f; --ink:#ececee; --muted:#9a9aa2; --line:#2e2e33;
+  --w1:#6ea2ff; --w2:#ff9a66; --accent:#6ea2ff; --grid:#26262a; --ev:#5d5d64;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px 16px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0}
+.lang button{padding:3px 9px}
+.sub{color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:780px){.grid.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.card h2{font-size:.8rem;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}
+canvas{width:100%;display:block}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.controls{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.9rem}
+label span.v{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.readout{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-variant-numeric:tabular-nums}
+.readout div{min-width:130px;font-size:.9rem}
+.readout b{display:block;font-size:1.2rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.legend{display:flex;gap:14px;font-size:.82rem;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+.sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.tw{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+td:last-child,th:last-child{text-align:left}
+tr.ev td{color:var(--ev)}
+.note{color:var(--muted);font-size:.85rem;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <h1 data-t="title"></h1>
+  <div class="lang"><button id="lang-en">English</button> <button id="lang-ko">한국어</button></div>
+</div>
+<p class="sub" data-t="sub"></p>
+
+<div class="controls">
+  <label><span data-t="lam"></span> <span class="v" id="lamv"></span><input id="lam" type="range" min="380" max="800" step="1" value="633"></label>
+  <label><span data-t="per"></span> <span class="v" id="perv"></span><input id="per" type="range" min="200" max="5000" step="10" value="1600"></label>
+  <label><span data-t="inc"></span> <span class="v" id="incv"></span><input id="inc" type="range" min="-60" max="60" step="1" value="0"></label>
+  <label><span data-t="n"></span> <span class="v" id="nv"></span><input id="n" type="range" min="2" max="40" step="1" value="5"></label>
+</div>
+<div class="btns">
+  <button id="pre1" data-t="pre1"></button>
+  <button id="pre2" data-t="pre2"></button>
+</div>
+
+<div class="grid g2" style="margin-top:14px">
+  <div class="card">
+    <h2 data-t="orders"></h2>
+    <canvas id="geom" height="250"></canvas>
+    <div class="legend"><span><i class="sw" style="background:var(--w2)"></i><span data-t="incident"></span></span><span><i class="sw" style="background:var(--w1)"></i><span data-t="diffr"></span></span></div>
+  </div>
+  <div class="card">
+    <h2 data-t="table"></h2>
+    <div class="tw"><table id="tbl"></table></div>
+  </div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h2 data-t="ff"></h2>
+  <canvas id="ffc" height="190"></canvas>
+  <div class="legend"><span><i class="sw" style="background:var(--accent)"></i><span data-t="ffl"></span></span><span><i class="sw" style="background:var(--muted)"></i><span data-t="mk"></span></span></div>
+  <div class="readout">
+    <div><span data-t="nprop"></span> <b id="np"></b></div>
+    <div><span data-t="hw"></span> <b id="hw"></b></div>
+  </div>
+</div>
+<p class="note" data-t="note"></p>
+</main>
+
+<script>
+(function(){
+const T = {
+ en:{
+  title:"Grating equation and N-slit interference",
+  sub:"A plane wave of vacuum wavelength λ₀ is incident at angle θᵢ on N narrow slits of period Λ, in air (n₁ = n₂ = 1). The grating equation sin θₘ = sin θᵢ + mλ₀/Λ fixes the directions of the transmitted orders; N sets their angular width.",
+  lam:"Wavelength λ₀", per:"Period Λ", inc:"Angle of incidence θᵢ", n:"Number of slits N",
+  pre1:"λ₀ = 633 nm, Λ = 1.6 µm, θᵢ = 0", pre2:"λ₀ = 633 nm, Λ = 500 nm, θᵢ = 0",
+  orders:"TRANSMITTED ORDERS", incident:"Incident wave", diffr:"Propagating orders",
+  table:"ORDERS", colM:"m", colS:"sin θₘ", colT:"θₘ", colStat:"",
+  prop:"propagating", evan:"evanescent",
+  ff:"FAR-FIELD INTENSITY I(θ) / (N² I₁)", ffl:"Eq. (4), point-like slits", mk:"Dashed: angles from the grating equation",
+  nprop:"Propagating orders", hw:"Half-width Δ(sin θ) = λ₀/(NΛ)",
+  note:"Angles are measured from the grating normal, positive to the right, for both the incident and the diffracted waves. Orders with |sin θₘ| > 1 are evanescent: they decay away from the grating and carry no power to the far field. The slits are treated as point sources, so all orders have equal height; a finite slit width would add an envelope that shares the power unequally.",
+  theta:"θ"
+ },
+ ko:{
+  title:"회절격자 방정식과 N개 슬릿의 간섭",
+  sub:"진공 파장 λ₀인 평면파가 주기 Λ인 좁은 슬릿 N개에 입사각 θᵢ로 입사한다(공기 중, n₁ = n₂ = 1). 회절격자 방정식 sin θₘ = sin θᵢ + mλ₀/Λ가 투과 회절 차수의 방향을 정하고, N은 각 차수의 각도 폭을 정한다.",
+  lam:"파장 λ₀", per:"주기 Λ", inc:"입사각 θᵢ", n:"슬릿 수 N",
+  pre1:"λ₀ = 633 nm, Λ = 1.6 µm, θᵢ = 0", pre2:"λ₀ = 633 nm, Λ = 500 nm, θᵢ = 0",
+  orders:"투과 회절 차수", incident:"입사파", diffr:"전파하는 차수",
+  table:"회절 차수", colM:"m", colS:"sin θₘ", colT:"θₘ", colStat:"",
+  prop:"전파", evan:"소멸파",
+  ff:"원거리장 세기 I(θ) / (N² I₁)", ffl:"식 (4), 점 슬릿 근사", mk:"점선: 회절격자 방정식으로 구한 각도",
+  nprop:"전파하는 차수의 수", hw:"반폭 Δ(sin θ) = λ₀/(NΛ)",
+  note:"입사파와 회절파의 각도는 모두 격자 법선으로부터 오른쪽을 양으로 측정한다. |sin θₘ| > 1인 차수는 소멸파로, 격자에서 멀어질수록 감쇠하며 원거리장으로 전력을 전달하지 않는다. 슬릿을 점 광원으로 다루었으므로 모든 차수의 높이가 같다. 슬릿 폭이 유한하면 포락선이 곱해져 차수 사이에 전력이 불균등하게 분배된다.",
+  theta:"θ"
+ }
+};
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'ko' ? 'ko' : 'en';
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k] ?? k;
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('lang-en').style.fontWeight = lang==='en' ? '700' : '400';
+  $('lang-ko').style.fontWeight = lang==='ko' ? '700' : '400';
+  draw();
+}
+$('lang-en').onclick = () => { lang='en'; applyLang(); };
+$('lang-ko').onclick = () => { lang='ko'; applyLang(); };
+
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function setup(c){
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
+  c.width = Math.max(1, w*dpr); c.height = h*dpr; c.style.height = h+'px';
+  const ctx = c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx,w,h};
+}
+const deg = r => r*180/Math.PI, rad = d => d*Math.PI/180;
+function st(){
+  const lam=+$('lam').value, P=+$('per').value, ti=rad(+$('inc').value), N=+$('n').value, si=Math.sin(ti), r=lam/P;
+  const mlo=Math.ceil((-1-si)/r), mhi=Math.floor((1-si)/r);
+  const ords=[]; for(let m=mlo-1;m<=mhi+1;m++){ const s=si+m*r; ords.push({m,s,prop:Math.abs(s)<=1}); }
+  return {lam,P,ti,si,N,r,ords,np:mhi-mlo+1};
+}
+function arrow(ctx,x0,y0,x1,y1,col,lw){
+  ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+  const a=Math.atan2(y1-y0,x1-x0), hl=9;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x1-hl*Math.cos(a-.4),y1-hl*Math.sin(a-.4)); ctx.lineTo(x1-hl*Math.cos(a+.4),y1-hl*Math.sin(a+.4)); ctx.closePath(); ctx.fill();
+}
+function drawGeom(s){
+  const {ctx,w,h}=setup($('geom')); ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h-70, R=Math.min(w/2-30, cy-18);
+  ctx.strokeStyle=css('--grid'); ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,R,Math.PI,2*Math.PI); ctx.stroke();
+  ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(cx,cy+60); ctx.lineTo(cx,cy-R); ctx.stroke(); ctx.setLineDash([]);
+  // grating
+  ctx.strokeStyle=css('--ink'); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke();
+  for(let i=-6;i<=6;i++){ ctx.clearRect(cx+i*R/7-1.5,cy-2,3,4); }
+  // incident from below
+  const Li=56, sx=Math.sin(s.ti), cz=Math.cos(s.ti);
+  arrow(ctx,cx-Li*sx,cy+Li*cz,cx-3*sx,cy+3*cz,css('--w2'),2);
+  ctx.fillStyle=css('--muted'); ctx.font='11px system-ui';
+  ctx.fillText('θᵢ = '+Math.round(deg(s.ti))+'°', cx+8, cy+50);
+  ctx.font='12px system-ui';
+  s.ords.filter(o=>o.prop).forEach(o=>{
+    const th=Math.asin(o.s), x1=cx+R*Math.sin(th), y1=cy-R*Math.cos(th);
+    arrow(ctx,cx,cy,x1,y1,css('--w1'),o.m===0?2.4:1.8);
+    const lx=cx+(R+12)*Math.sin(th), ly=cy-(R+12)*Math.cos(th);
+    ctx.fillStyle=css('--ink'); ctx.textAlign='center';
+    ctx.fillText((o.m>0?'+':'')+o.m, Math.min(w-10,Math.max(10,lx)), Math.max(12,Math.min(cy-4,ly+4)));
+  });
+  ctx.textAlign='left';
+  ctx.fillStyle=css('--muted'); ctx.font='11px system-ui'; ctx.fillText('Λ = '+s.P+' nm', 6, cy+16);
+}
+function drawTable(s){
+  let html='<tr><th>'+t('colM')+'</th><th>'+t('colS')+'</th><th>'+t('colT')+'</th><th></th></tr>';
+  s.ords.forEach(o=>{
+    const th = o.prop ? deg(Math.asin(o.s)).toFixed(1)+'°' : '—';
+    html+='<tr class="'+(o.prop?'':'ev')+'"><td>'+(o.m>0?'+':'')+o.m+'</td><td>'+o.s.toFixed(3)+'</td><td>'+th+'</td><td>'+(o.prop?t('prop'):t('evan'))+'</td></tr>';
+  });
+  $('tbl').innerHTML=html;
+}
+function drawFF(s){
+  const {ctx,w,h}=setup($('ffc')); ctx.clearRect(0,0,w,h);
+  const pl=30, pr=10, pt=10, pb=22, X=th=>pl+(w-pl-pr)*(th+90)/180, Y=v=>h-pb-(h-pt-pb)*v;
+  ctx.strokeStyle=css('--grid'); ctx.lineWidth=1; ctx.fillStyle=css('--muted'); ctx.font='11px system-ui';
+  [0,0.5,1].forEach(v=>{ ctx.beginPath(); ctx.moveTo(pl,Y(v)); ctx.lineTo(w-pr,Y(v)); ctx.stroke(); ctx.fillText(v.toFixed(1),2,Y(v)+4); });
+  const step = (w<420)?45:30;
+  for(let a=-90;a<=90;a+=step){ ctx.beginPath(); ctx.moveTo(X(a),pt); ctx.lineTo(X(a),h-pb); ctx.stroke(); ctx.textAlign='center'; ctx.fillText(a+'°',X(a),h-6); }
+  ctx.textAlign='left';
+  ctx.setLineDash([4,4]); ctx.strokeStyle=css('--muted');
+  s.ords.filter(o=>o.prop).forEach(o=>{ const a=deg(Math.asin(o.s)); ctx.beginPath(); ctx.moveTo(X(a),pt); ctx.lineTo(X(a),h-pb); ctx.stroke(); });
+  ctx.setLineDash([]);
+  ctx.strokeStyle=css('--accent'); ctx.lineWidth=1.6; ctx.beginPath();
+  const M=Math.max(1200, Math.round((w-pl-pr)*4));
+  for(let i=0;i<=M;i++){
+    const a=-90+180*i/M, dphi=2*Math.PI/s.r*(Math.sin(rad(a))-s.si);
+    const den=Math.sin(dphi/2); let v = Math.abs(den)<1e-9 ? 1 : Math.pow(Math.sin(s.N*dphi/2)/(s.N*den),2);
+    i?ctx.lineTo(X(a),Y(v)):ctx.moveTo(X(a),Y(v));
+  }
+  ctx.stroke();
+}
+function labels(s){
+  $('lamv').textContent=s.lam+' nm'; $('perv').textContent=(s.P>=1000? (s.P/1000).toFixed(2)+' µm' : s.P+' nm');
+  $('incv').textContent=Math.round(deg(s.ti))+'°'; $('nv').textContent=s.N;
+  $('np').textContent=s.np; $('hw').textContent=(s.r/s.N).toFixed(4);
+}
+function draw(){ const s=st(); labels(s); drawGeom(s); drawTable(s); drawFF(s); }
+['lam','per','inc','n'].forEach(id=>$(id).addEventListener('input',draw));
+$('pre1').onclick=()=>{ $('lam').value=633; $('per').value=1600; $('inc').value=0; draw(); };
+$('pre2').onclick=()=>{ $('lam').value=633; $('per').value=500; $('inc').value=0; draw(); };
+let rT=null; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(draw,100); });
+if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+applyLang();
+})();
+</script>
+<script>
+/* report content height to an embedding page */
+(function(){function post(){try{parent.postMessage({simHeight:Math.ceil(document.querySelector("main").getBoundingClientRect().bottom+window.scrollY+8)},"*")}catch(e){}}
+window.addEventListener("load",post);if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}})();
+</script>
+</body>
+</html>
