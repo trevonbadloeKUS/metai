@@ -18,10 +18,10 @@
   link: https://doi.org/hcxkkc
   volume: '52'
   issue: '1'
-  page: 25–28
+  page: "25\u201328"
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
   type: research
   tags:
   - event-based vision sensor
@@ -39,8 +39,8 @@
   volume: '1'
   issue: '4'
   orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  file: orcid_PI.yaml
+  plugin: sources.py
+  file: sources_fixed.yaml
   page: '202621'
   type: review
   tags:
