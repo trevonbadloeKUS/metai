@@ -1,5 +1,41 @@
 # DO NOT EDIT, GENERATED AUTOMATICALLY
 
+- id: doi:10.1364/OL.618300
+  title: High-speed laser-induced breakdown spectroscopy using an event-based vision
+    sensor
+  authors:
+  - Gookseon Jeon
+  - Hasung Kim
+  - Woonkyeong Jung
+  - Minji Kim
+  - Sejin Yoon
+  - Seongjin Hong
+  - Trevon Badloe
+  - Hyunkeun Lee
+  - Janghee Choi
+  publisher: Optics Letters
+  date: '2026-12-16'
+  link: https://doi.org/hcxkkc
+  volume: '52'
+  issue: '1'
+  page: '25'
+  orcid: 0000-0001-9458-6062
+  plugin: orcid.py
+  file: orcid_PI.yaml
+- id: doi:10.70401/lma.2026.0023
+  title: Meta-optics for advanced computational imaging
+  authors:
+  - Minsung Kang
+  - Myung Chan Sung
+  - Trevon Badloe
+  publisher: Light Manipulation and Applications
+  date: '2026-12-14'
+  link: https://doi.org/hcxkkd
+  volume: '1'
+  issue: '4'
+  orcid: 0000-0001-9458-6062
+  plugin: orcid.py
+  file: orcid_PI.yaml
 - id: doi:10.1002/lpor.72114
   title: Weak Measurement for Characterizing Effective Jones Matrices of Phase Gradient
     Metasurfaces
