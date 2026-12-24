@@ -469,3 +469,25 @@
   website: https://www.piers.org/piers2027Daejeon/
   etc: Invited oral presentation, Session organiser
   type: international
+
+- name: The 49th Photonics and Electromagnetics Research Symposium (PIERS-2027)
+  location: Daejeon, South Korea
+  venue: Daejeon Convention Center (DCC)
+  latitude: 36.3729
+  longitude: 127.3608
+  date: "2027-05-09"
+  website: https://www.piers.org/piers2027Daejeon/
+  etc: Oral presentation
+  type: international
+  presenter: Minsung Kang
+
+- name: The 49th Photonics and Electromagnetics Research Symposium (PIERS-2027)
+  location: Daejeon, South Korea
+  venue: Daejeon Convention Center (DCC)
+  latitude: 36.3729
+  longitude: 127.3608
+  date: "2027-05-09"
+  website: https://www.piers.org/piers2027Daejeon/
+  etc: Oral presentation
+  type: international
+  presenter: Minhyeok Choi
