@@ -1,0 +1,4 @@
+{%- comment -%} shows include.t in English, and its Korean version from _data/ko_terms.yaml when the site is in Korean {%- endcomment -%}
+{%- assign kt_en = include.t | strip -%}
+{%- assign kt_ko = site.data.ko_terms[kt_en] -%}
+{%- if kt_ko -%}<span class="en">{{ kt_en }}</span><span class="ko" lang="ko">{{ kt_ko }}</span>{%- else -%}{{ kt_en }}{%- endif -%}

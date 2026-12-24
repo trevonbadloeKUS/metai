@@ -55,7 +55,7 @@ nav:
   <ul>
     {% for member in alumni_sorted %}
       {% if member.current[0] %}
-        <li>{{ member.name }} - {{ member.current[0].position }} ({{ member.current[0].date }})</li>
+        <li>{{ member.name }} - {% assign al_cur = member.current[0] %}{% include ko-term.html t=al_cur.position %} ({{ member.current[0].date }})</li>
       {% endif %}
     {% endfor %}
   </ul>

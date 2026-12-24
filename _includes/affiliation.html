@@ -1,0 +1,4 @@
+{%- comment -%} "Department, School" in English; school first in Korean, as is usual {%- endcomment -%}
+{%- assign af_dep = site.data.ko_terms[include.department] | default: include.department -%}
+{%- assign af_sch = site.data.ko_terms[include.school] | default: include.school -%}
+<span class="en"><a href="{{ include.link }}">{{ include.department }}</a>, {{ include.school }}</span><span class="ko" lang="ko">{{ af_sch }} <a href="{{ include.link }}">{{ af_dep }}</a></span>
