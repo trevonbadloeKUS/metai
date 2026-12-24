@@ -255,6 +255,12 @@
   color: var(--primary);
 }
 
+/* book chapters have no impact factor, so they get their own label (deep teal from the logo's spectrum) */
+.badge-book {
+  background: #1f6b5e;
+  color: #ffffff;
+}
+
 .badge-cited {
   background: var(--light-gray);
   color: var(--dark-gray);
