@@ -25,9 +25,9 @@
 - id: doi:10.70401/lma.2026.0023
   title: Meta-optics for advanced computational imaging
   authors:
-  - Minsung Kang
-  - Myung Chan Sung
-  - Trevon Badloe
+  - Minsung Kang*
+  - Myung Chan Sung*
+  - Trevon Badloe+
   publisher: Light Manipulation and Applications
   date: '2026-12-14'
   link: https://doi.org/hcxkkd
@@ -36,6 +36,8 @@
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  page: '202621'
+  type: review
 - id: doi:10.1002/lpor.72114
   title: Weak Measurement for Characterizing Effective Jones Matrices of Phase Gradient
     Metasurfaces
@@ -337,9 +339,9 @@
   - Qi Zheng
   - Jinhui Shi
   - Young-Ki Kim
-  - Yuchuan Shao
-  - Trevon Badloe
-  - Junsuk Rho
+  - Yuchuan Shao+
+  - Trevon Badloe+
+  - Junsuk Rho+
   publisher: Opto-Electronic Science
   date: '2026-09-17'
   link: https://doi.org/hcp3sq
@@ -432,8 +434,8 @@
   - Xiaodong Cai
   - Jinhui Shi
   - Yong-Sang Ryu
-  - Trevon Badloe
-  - Junsuk Rho
+  - Trevon Badloe+
+  - Junsuk Rho+
   publisher: Opto-Electronic Advances
   date: '2026-04-20'
   link: https://doi.org/hcp3sr
