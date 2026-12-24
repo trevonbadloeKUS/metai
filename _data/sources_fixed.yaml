@@ -833,7 +833,6 @@
   plugin: orcid.py
   publisher: Integrated Nanophotonics
   tags:
-  - book chapter
   - active photonics
   title: Active, Tunable, and Reconfigurable Nanophotonics
   type: book chapter
@@ -921,24 +920,6 @@
   title: "Humidity\u2010Responsive RGB\u2010Pixels via Swelling of 3D Nanoimprinted\
     \ Polyvinyl Alcohol"
   type: research
-
-- id: doi:10.1016/b978-0-323-85796-3.00001-9
-  authors:
-  - Jaebum Noh
-  - Trevon Badloe
-  - Chihun Lee
-  - Jooyeong Yun
-  - Sunae So
-  - Junsuk Rho
-  date: '2023-01-01'
-  file: orcid_PI.yaml
-  link: https://doi.org/gt668d
-  orcid: 0000-0001-9458-6062
-  plugin: orcid.py
-  publisher: Intelligent Nanotechnology
-  remove: true
-  title: 'Inverse design meets nanophotonics: From computational optimization to artificial
-    neural network'
 
 - id: doi:10.1002/adma.202208520
   authors:
@@ -1314,13 +1295,14 @@
 
 - id: doi:10.1016/B978-0-323-85796-3.00001-9
   authors:
-  - Jaebum Noh
-  - Trevon Badloe
-  - Chihun Lee
-  - Jooyeong Yun
-  - Sunae So
-  - Junsuk Rho
+  - Jaebum Noh*
+  - Trevon Badloe*
+  - Chihun Lee*
+  - Jooyeong Yun*
+  - Sunae So*
+  - Junsuk Rho+
   date: '2023-01-01'
+  page: 3–32
   file: orcid_PI.yaml
   image: https://ars.els-cdn.com/content/image/3-s2.0-C20200030409-cov200h.gif
   link: https://doi.org/gt668d
@@ -1328,7 +1310,6 @@
   plugin: orcid.py
   publisher: Intelligent Nanotechnology
   tags:
-  - book chapter
   - inverse design
   - optimisation
   - machine learning

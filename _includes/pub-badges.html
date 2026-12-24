@@ -48,8 +48,11 @@
         {% if np_tags contains "front-cover" %}{% assign cover_post = news_post %}{% endif %}
       {% endif %}
 
-      {% if journal_data or cited_by > 0 or news_post %}
+      {% if journal_data or cited_by > 0 or news_post or pb_c.type == "book chapter" %}
         <div class="citation-badges">
+          {% if pb_c.type == "book chapter" %}
+            <span class="badge badge-book"><i class="fa-solid fa-book-open" aria-hidden="true"></i> <span class="en">Book chapter</span><span class="ko" lang="ko">북챕터</span></span>
+          {% endif %}
           {% if journal_data %}
             <span class="badge badge-if" data-tooltip="Journal Impact Factor (Clarivate JCR)">IF {{ journal_data.IF }}</span>
             {% if journal_data.etc != '' %}

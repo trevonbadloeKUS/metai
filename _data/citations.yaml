@@ -1053,8 +1053,30 @@
   file: sources_fixed.yaml
   image: https://onlinelibrary.wiley.com/cms/asset/90176a3a-43bb-45a2-a1ec-66eb03adce4d/9783527833030.cover.gif
   tags:
-  - book chapter
   - active photonics
+  type: book chapter
+- id: doi:10.1016/B978-0-323-85796-3.00001-9
+  title: 'Inverse design meets nanophotonics: From computational optimization to artificial
+    neural network'
+  authors:
+  - Jaebum Noh*
+  - Trevon Badloe*
+  - Chihun Lee*
+  - Jooyeong Yun*
+  - Sunae So*
+  - Junsuk Rho+
+  publisher: Intelligent Nanotechnology
+  date: '2023-01-01'
+  link: https://doi.org/gt668d
+  page: 3–32
+  orcid: 0000-0001-9458-6062
+  plugin: sources.py
+  file: sources_fixed.yaml
+  image: https://ars.els-cdn.com/content/image/3-s2.0-C20200030409-cov200h.gif
+  tags:
+  - inverse design
+  - optimisation
+  - machine learning
   type: book chapter
 - id: doi:10.1186/s43593-023-00052-4
   title: Arbitrarily structured quantum emission with a multifunctional metalens
