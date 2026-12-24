@@ -28,7 +28,7 @@
     {% elsif etc_lower contains "invited lecture" %}
       <span class="talk-badge talk-badge-invited"><span class="en">Invited lecture</span><span class="ko" lang="ko">초청 강의</span></span>
     {% elsif etc_lower contains "oral" %}
-      <span class="talk-badge"><span class="en">Oral{{ repeat }}</span><span class="ko" lang="ko">구두발표{{ repeat }}</span></span>
+      <span class="talk-badge talk-badge-oral"><span class="en">Oral{{ repeat }}</span><span class="ko" lang="ko">구두발표{{ repeat }}</span></span>
     {% elsif etc_lower contains "poster" %}
       <span class="talk-badge"><span class="en">Poster</span><span class="ko" lang="ko">포스터</span></span>
     {% endif %}
