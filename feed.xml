@@ -1,4 +1,142 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://metai.korea.ac.kr/feed.xml" rel="self" type="application/atom+xml" /><link href="https://metai.korea.ac.kr/" rel="alternate" type="text/html" /><updated>2026-12-14T17:05:34+00:00</updated><id>https://metai.korea.ac.kr/feed.xml</id><title type="html">MetAI Lab</title><subtitle>Metamaterials and AI research at Korea University Sejong Campus</subtitle><entry><title type="html">Photonics Conference 2026 (PC2026) Recap</title><link href="https://metai.korea.ac.kr/2026/11/27/Photonics-Conference-26.html" rel="alternate" type="text/html" title="Photonics Conference 2026 (PC2026) Recap" /><published>2026-11-27T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/11/27/Photonics-Conference-26</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/11/27/Photonics-Conference-26.html"><![CDATA[<!-- section break -->
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://metai.korea.ac.kr/feed.xml" rel="self" type="application/atom+xml" /><link href="https://metai.korea.ac.kr/" rel="alternate" type="text/html" /><updated>2026-12-24T08:33:15+00:00</updated><id>https://metai.korea.ac.kr/feed.xml</id><title type="html">MetAI Lab</title><subtitle>Metamaterials and AI research at Korea University Sejong Campus</subtitle><entry><title type="html">3MT in KUS Recap</title><link href="https://metai.korea.ac.kr/2026/12/23/3MT-KUS.html" rel="alternate" type="text/html" title="3MT in KUS Recap" /><published>2026-12-23T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/12/23/3MT-KUS</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/12/23/3MT-KUS.html"><![CDATA[<!-- section break -->
+<!--
+  background: ;
+  dark: ;
+  size: ;
+-->
+
+<p class="ko">3MT(Three Minute Thesis)는 대학원생이 자신의 연구를 <strong>3분 안에, 슬라이드 한 장으로</strong> 소개하는 발표 대회입니다. 2008년 호주 퀸즐랜드 대학교에서 시작되어 지금은 전 세계 여러 대학에서 열리고 있으며, 전공 지식이 없는 사람도 이해할 수 있게 설명하는 것이 핵심입니다. 아래 링크 첨부해두었으니, 궁금하신 분들은 한 번 봐보셔도 좋을 것 같습니다 :)</p>
+
+<p class="en">3MT (Three Minute Thesis) is a competition in which graduate students present their research in <strong>three minutes, using a single slide</strong>. It began at the University of Queensland, Australia, in 2008 and is now held at universities around the world. The key is to explain your work so that anyone can follow it, even without a background in the field. I’ve included a link below, so feel free to have a look if you’re curious :)</p>
+
+<div style="margin: 10px 0 26px;">
+  <iframe src="https://www.youtube-nocookie.com/embed/YrkUMrUvxUE" title="Stanford's inaugural 3-Minute Thesis Competition" style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px;" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen=""></iframe>
+</div>
+
+<p class="ko">올해 9월 저는 교내에서 열린 3MT in KUS Competition 본선에 올라 <strong>장려상</strong>을 받았습니다 ㅎㅎ. 사실 3MT가 어떤 대회인지 잘 몰랐는데, 연구 이야기를 비전공자에게 쉽게 풀어서 들려준다는 취지에 끌려 참가하게 되었습니다. 대회는 아래 순서로 진행되어, 저 같은 새내기 대학원생도 차근차근 준비할 수 있었습니다.</p>
+
+<p class="en">This September, I reached the final of our own 3MT in KUS Competition and received an <strong>Encouragement Award (장려상)</strong>, haha. I didn’t really know what 3MT was, but I liked the idea of telling people outside the field about research in plain language, so I decided to take part. The competition ran in the steps below, which gave even a brand-new graduate student like me time to prepare properly.</p>
+
+<p class="ko"><strong>사전 특강 → 예선(비대면 영상) → 본선</strong></p>
+
+<p class="en"><strong>Training lectures → Preliminary round (online video) → Final</strong></p>
+
+<h2 class="ko" id="사전-특강">사전 특강</h2>
+
+<h2 class="en" id="training-lectures">Training lectures</h2>
+
+<p class="ko">사전 특강에서는 전문가분들께 발표의 기본기를 배웠습니다. 아나운서분께는 딕션과 발표의 흐름을 잡는 법을, 크리에이터분들께는 슬라이드를 한눈에 들어오게 만드는 법을 배웠습니다.</p>
+
+<p class="en">The training lectures covered the basics of a good talk. A professional announcer taught us about diction and pacing, and content creators showed us how to design a slide that people can take in at a glance.</p>
+
+<h2 class="ko" id="비대면-예선">비대면 예선</h2>
+
+<h2 class="en" id="preliminary-round">Preliminary round</h2>
+
+<p class="ko">예선은 발표 영상으로 진행되었습니다. 하고 싶은 이야기를 슬라이드 한 장에 모두 담는 것도, 메타표면을 처음 들어보는 분들께 설명하는 것도 생각보다 훨씬 어색하고 어려웠습니다.</p>
+
+<p class="en">The preliminary round was done by video. Fitting everything I wanted to say onto one slide, and explaining metasurfaces to people who had never heard of them, turned out to be much more awkward and difficult than I had expected.</p>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/preliminary-video.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>
+
+<p class="ko">다행히 노력이 통했는지 예선을 통과했습니다! 본선을 앞두고는 특강을 해주셨던 전문가분들께서 피드백을 주셨습니다. 저는 이야기의 흐름은 좋지만 슬라이드에 정보가 너무 많고 전문용어 설명이 부족하다는 평을 받았고, 덕분에 발표를 한 번 더 다듬을 수 있었습니다.</p>
+
+<p class="en">Luckily, the effort paid off and I made it through! Before the final, the experts from the lectures gave us feedback. Mine was that the story flowed well, but the slide was too crowded and the technical terms needed more explanation, which helped me polish the talk once more.</p>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/judging-comments.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>
+
+<h2 class="ko" id="본선">본선</h2>
+
+<h2 class="en" id="the-final">The final</h2>
+
+<p class="ko">본선은 RA/TA 오리엔테이션에 앞서 열렸습니다. 평소 긴장을 잘 안 하는 편인데도, 많은 대학원생분들 앞에 선다고 생각하니 꽤 떨렸습니다.</p>
+
+<p class="en">The final took place just before the RA/TA orientation. I don’t usually get nervous, but the thought of standing in front of so many graduate students definitely got to me.</p>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/final.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>
+
+<p class="ko">그래도 준비한 만큼 열심히 발표하고 내려왔습니다! 제가 무대에 올라가자마자 동료 대학원생분들이 웃으셔서, 사실 웃음을 참는 게 제일 힘들었습니다 ㅎㅎ</p>
+
+<p class="en">Still, I gave it everything I had prepared! My fellow graduate students started laughing the moment I walked on stage, so honestly the hardest part was keeping a straight face, haha.</p>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/final-stage-1.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/final-stage-2.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>
+
+<p class="ko">결과는 장려상! 다른 분들의 발표가 워낙 훌륭해서 좋은 자극을 많이 받았습니다. 최우수상을 받으면 국내는 물론 해외에서도 발표할 기회가 있다고 하니, 연차가 조금 쌓여 긴장도 능청스럽게 넘길 수 있을 때쯤 다시 도전해 보려고 합니다.</p>
+
+<p class="en">The result was an Encouragement Award! The other talks were so good that I came away really motivated. The grand prize brings the chance to present elsewhere in Korea and even abroad, so I plan to try again once I have a bit more experience and can shrug off the nerves.</p>
+
+<p class="ko">마지막은 12월 23일 BK21 대학원혁신 성과공유회에서 상을 받은 사진입니다. 대학원생을 위한 좋은 프로그램이 많아서, 내년에도 부지런히 참여해 볼 생각입니다. 다음엔 꼭! 최우수상으로 돌아오겠습니다 ㅎㅎ</p>
+
+<p class="en">I’ll finish with photos from the BK21 graduate school innovation showcase on 23 December, where I received the award. There are so many good programmes for graduate students that I plan to keep joining them next year. Next time, I’ll be back with the grand prize, haha!</p>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/award-handshake.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>
+
+<figure class="figure">
+  <a class="figure-image">
+    
+      <!-- It's a standard image (jpg, png, webp) -->
+      <img src="/images/news/2026/12/3MT-KUS/award-group.jpg" style="width: 1200px;" alt="" loading="lazy" />
+    
+  </a>
+  
+  
+</figure>]]></content><author><name>minsung-kang</name></author><category term="competition," /><category term="award," /><category term="KUS" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/12/3MT-KUS/final.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/12/3MT-KUS/final.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Photonics Conference 2026 (PC2026) Recap</title><link href="https://metai.korea.ac.kr/2026/11/27/Photonics-Conference-26.html" rel="alternate" type="text/html" title="Photonics Conference 2026 (PC2026) Recap" /><published>2026-11-27T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/11/27/Photonics-Conference-26</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/11/27/Photonics-Conference-26.html"><![CDATA[<!-- section break -->
 <!--
   background: ;
   dark: ;
@@ -118,7 +256,7 @@
   </a>
   
   
-</figure>]]></content><author><name>minsung-kang</name></author><category term="conference," /><category term="여수," /><category term="Korea," /><category term="OSK" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/11/Photonics-Conference-26/5.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/11/Photonics-Conference-26/5.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon gave invited talks in Wuhan and Shanghai: from a small workshop to a huge event!</title><link href="https://metai.korea.ac.kr/2026/11/14/Wuhan-Shanghai.html" rel="alternate" type="text/html" title="Trevon gave invited talks in Wuhan and Shanghai: from a small workshop to a huge event!" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/11/14/Wuhan-Shanghai</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/11/14/Wuhan-Shanghai.html"><![CDATA[<!-- section break -->
+</figure>]]></content><author><name>minsung-kang</name></author><category term="conference," /><category term="여수," /><category term="Korea," /><category term="OSK" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/11/Photonics-Conference-26/5.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/11/Photonics-Conference-26/5.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon gave invited talks in Wuhan and Shanghai: from a small workshop to a huge event!</title><link href="https://metai.korea.ac.kr/2026/11/14/Wuhan-Shanghai.html" rel="alternate" type="text/html" title="Trevon gave invited talks in Wuhan and Shanghai: from a small workshop to a huge event!" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/11/14/Wuhan-Shanghai</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/11/14/Wuhan-Shanghai.html"><![CDATA[<!-- section break -->
 <!--
   background: ;
   dark: ;
@@ -374,7 +512,7 @@
   </a>
   
   
-</figure>]]></content><author><name>trevon-badloe</name></author><category term="conference," /><category term="invited-talk," /><category term="China" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/11/Wuhan-Shanghai/group.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/11/Wuhan-Shanghai/group.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Our paper is featured on the Front Cover of Opto-Electronic Science~!</title><link href="https://metai.korea.ac.kr/2026/10/02/OES-Cover.html" rel="alternate" type="text/html" title="Our paper is featured on the Front Cover of Opto-Electronic Science~!" /><published>2026-10-02T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/10/02/OES-Cover</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/10/02/OES-Cover.html"><![CDATA[<!-- section break -->
+</figure>]]></content><author><name>trevon-badloe</name></author><category term="conference," /><category term="invited-talk," /><category term="China" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/11/Wuhan-Shanghai/group.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/11/Wuhan-Shanghai/group.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Our paper is featured on the Front Cover of Opto-Electronic Science~!</title><link href="https://metai.korea.ac.kr/2026/10/02/OES-Cover.html" rel="alternate" type="text/html" title="Our paper is featured on the Front Cover of Opto-Electronic Science~!" /><published>2026-10-02T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/10/02/OES-Cover</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/10/02/OES-Cover.html"><![CDATA[<!-- section break -->
 <!--
   background: ;
   dark: ;
@@ -446,7 +584,7 @@
 
   <p>이 연구는 포항공과대학교 노준석 교수님 연구팀  <a href="https://photonics.postech.ac.kr">https://photonics.postech.ac.kr</a>, 중국과학원 상하이광학정밀기계연구소의 Yuchuan Shao 교수님 연구팀 <a href="http://www.siom-shao.com">http://www.siom-shao.com</a> 및 공동연구진과 함께 수행되었습니다.</p>
 
-</div>]]></content><author><name>trevon-badloe</name></author><category term="paper," /><category term="opto-electronic-science," /><category term="front-cover" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/10/OES/OES-cover.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/10/OES/OES-cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Huiyue and Haoran join MetAI Lab as undergraduate student researchers!~</title><link href="https://metai.korea.ac.kr/2026/10/01/welcome-undergraduate-researchers.html" rel="alternate" type="text/html" title="Huiyue and Haoran join MetAI Lab as undergraduate student researchers!~" /><published>2026-10-01T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/10/01/welcome-undergraduate-researchers</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/10/01/welcome-undergraduate-researchers.html"><![CDATA[<p class="en">Welcome Huiyue and Haoran to the lab as undergraduate student researchers~!</p>
+</div>]]></content><author><name>trevon-badloe</name></author><category term="paper," /><category term="opto-electronic-science," /><category term="front-cover" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/10/OES/OES-cover.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/10/OES/OES-cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Huiyue and Haoran join MetAI Lab as undergraduate student researchers!~</title><link href="https://metai.korea.ac.kr/2026/10/01/welcome-undergraduate-researchers.html" rel="alternate" type="text/html" title="Huiyue and Haoran join MetAI Lab as undergraduate student researchers!~" /><published>2026-10-01T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/10/01/welcome-undergraduate-researchers</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/10/01/welcome-undergraduate-researchers.html"><![CDATA[<p class="en">Welcome Huiyue and Haoran to the lab as undergraduate student researchers~!</p>
 
 <p class="ko">Huiyue와 Haoran이 학부연구생으로 연구실에 합류했습니다. 환영합니다~!</p>
 
@@ -482,7 +620,7 @@
 
 <p class="en">Let’s do some great research together!!~</p>
 
-<p class="ko">앞으로 함께 멋진 연구를 해봐요!!~</p>]]></content><author><name>huiyue-yu</name></author><category term="welcome," /><category term="undergraduate-researcher" /><summary type="html"><![CDATA[Welcome Huiyue and Haoran to the lab as undergraduate student researchers~!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/team/photos/undergraduate/huiyue-yu.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/team/photos/undergraduate/huiyue-yu.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Chae Eun, Minseok, Hyun Gyu, and Jinwoo join MetAI Lab as undergraduate student researchers!~</title><link href="https://metai.korea.ac.kr/2026/09/01/welcome-undergraduate-researchers.html" rel="alternate" type="text/html" title="Chae Eun, Minseok, Hyun Gyu, and Jinwoo join MetAI Lab as undergraduate student researchers!~" /><published>2026-09-01T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/09/01/welcome-undergraduate-researchers</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/09/01/welcome-undergraduate-researchers.html"><![CDATA[<p class="en">Welcome Chae Eun, Minseok, Hyun Gyu, and Jinwoo to the lab as undergraduate student researchers~!
+<p class="ko">앞으로 함께 멋진 연구를 해봐요!!~</p>]]></content><author><name>huiyue-yu</name></author><category term="welcome," /><category term="undergraduate-researcher" /><summary type="html"><![CDATA[Welcome Huiyue and Haoran to the lab as undergraduate student researchers~!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/team/photos/undergraduate/huiyue-yu.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/team/photos/undergraduate/huiyue-yu.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Chae Eun, Minseok, Hyun Gyu, and Jinwoo join MetAI Lab as undergraduate student researchers!~</title><link href="https://metai.korea.ac.kr/2026/09/01/welcome-undergraduate-researchers.html" rel="alternate" type="text/html" title="Chae Eun, Minseok, Hyun Gyu, and Jinwoo join MetAI Lab as undergraduate student researchers!~" /><published>2026-09-01T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/09/01/welcome-undergraduate-researchers</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/09/01/welcome-undergraduate-researchers.html"><![CDATA[<p class="en">Welcome Chae Eun, Minseok, Hyun Gyu, and Jinwoo to the lab as undergraduate student researchers~!
 Also welcome Minhyuk back as an intern~!</p>
 
 <p class="ko">채은, 민석, 현규, 진우가 학부연구생으로 연구실에 합류했습니다. 환영합니다~!
@@ -565,7 +703,7 @@ Also welcome Minhyuk back as an intern~!</p>
 
 <p class="en">Let’s do some great research together!!~</p>
 
-<p class="ko">앞으로 함께 멋진 연구를 해봐요!!~</p>]]></content><author><name>chae-eun-kim</name></author><category term="welcome," /><category term="undergraduate-researcher" /><summary type="html"><![CDATA[Welcome Chae Eun, Minseok, Hyun Gyu, and Jinwoo to the lab as undergraduate student researchers~! Also welcome Minhyuk back as an intern~!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/team/photos/undergraduate/chae-eun-kim.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/team/photos/undergraduate/chae-eun-kim.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap</title><link href="https://metai.korea.ac.kr/2026/07/26/BISS.html" rel="alternate" type="text/html" title="BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap" /><published>2026-07-26T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/07/26/BISS</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/07/26/BISS.html"><![CDATA[<!-- section break -->
+<p class="ko">앞으로 함께 멋진 연구를 해봐요!!~</p>]]></content><author><name>chae-eun-kim</name></author><category term="welcome," /><category term="undergraduate-researcher" /><summary type="html"><![CDATA[Welcome Chae Eun, Minseok, Hyun Gyu, and Jinwoo to the lab as undergraduate student researchers~! Also welcome Minhyuk back as an intern~!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/team/photos/undergraduate/chae-eun-kim.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/team/photos/undergraduate/chae-eun-kim.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap</title><link href="https://metai.korea.ac.kr/2026/07/26/BISS.html" rel="alternate" type="text/html" title="BISS (Beihang International Summer School) / SPC (Sustainable Photonics Conference) Recap" /><published>2026-07-26T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/07/26/BISS</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/07/26/BISS.html"><![CDATA[<!-- section break -->
 <!--
   background: ;
   dark: ;
@@ -752,7 +890,7 @@ Also welcome Minhyuk back as an intern~!</p>
 
 <p class="ko">+++  SPC에서 포스터 세션 상도 받았습니다! ㅎㅎ.</p>
 
-<p class="en">+++ And to top it all off, I even won an award at the SPC poster session!</p>]]></content><author><name>minsung-kang</name></author><category term="Summer-school," /><category term="conference" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/07/BISS/cover.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/07/BISS/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon attended conferences in Hangzhou and Nanjing, and got to meet the ‘father of metamaterials’</title><link href="https://metai.korea.ac.kr/2026/07/16/SPC-NJUST-CIOP.html" rel="alternate" type="text/html" title="Trevon attended conferences in Hangzhou and Nanjing, and got to meet the ‘father of metamaterials’" /><published>2026-07-16T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/07/16/SPC-NJUST-CIOP</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/07/16/SPC-NJUST-CIOP.html"><![CDATA[<!-- section break -->
+<p class="en">+++ And to top it all off, I even won an award at the SPC poster session!</p>]]></content><author><name>minsung-kang</name></author><category term="Summer-school," /><category term="conference" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/07/BISS/cover.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/07/BISS/cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon attended conferences in Hangzhou and Nanjing, and got to meet the ‘father of metamaterials’</title><link href="https://metai.korea.ac.kr/2026/07/16/SPC-NJUST-CIOP.html" rel="alternate" type="text/html" title="Trevon attended conferences in Hangzhou and Nanjing, and got to meet the ‘father of metamaterials’" /><published>2026-07-16T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/07/16/SPC-NJUST-CIOP</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/07/16/SPC-NJUST-CIOP.html"><![CDATA[<!-- section break -->
 <!--
   background: ;
   dark: ;
@@ -1166,7 +1304,7 @@ Also welcome Minhyuk back as an intern~!</p>
   </a>
   
   
-</figure>]]></content><author><name>trevon-badloe</name></author><category term="conference," /><category term="summer-school," /><category term="invited-talk," /><category term="China" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/07/SPC-NJUST-CIOP/cover.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/07/SPC-NJUST-CIOP/cover.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon gave an invited talk at AIPS2026, Wuhan, China!~</title><link href="https://metai.korea.ac.kr/2026/05/19/AIPhotonics-conference-26.html" rel="alternate" type="text/html" title="Trevon gave an invited talk at AIPS2026, Wuhan, China!~" /><published>2026-05-19T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/05/19/AIPhotonics-conference-26</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/05/19/AIPhotonics-conference-26.html"><![CDATA[<p class="en">Trevon had the honour of giving an invited talk at The 5th AI Photonics Technology Symposium (AIPS2026), Wuhan, China, and serve as an academic committee member!</p>
+</figure>]]></content><author><name>trevon-badloe</name></author><category term="conference," /><category term="summer-school," /><category term="invited-talk," /><category term="China" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/07/SPC-NJUST-CIOP/cover.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/07/SPC-NJUST-CIOP/cover.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon gave an invited talk at AIPS2026, Wuhan, China!~</title><link href="https://metai.korea.ac.kr/2026/05/19/AIPhotonics-conference-26.html" rel="alternate" type="text/html" title="Trevon gave an invited talk at AIPS2026, Wuhan, China!~" /><published>2026-05-19T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/05/19/AIPhotonics-conference-26</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/05/19/AIPhotonics-conference-26.html"><![CDATA[<p class="en">Trevon had the honour of giving an invited talk at The 5th AI Photonics Technology Symposium (AIPS2026), Wuhan, China, and serve as an academic committee member!</p>
 
 <p class="ko">Trevon이 중국 우한에서 열린 제5회 AI Photonics Technology Symposium(AIPS2026)에서 초청 강연을 하고 학술위원으로도 활동하는 영광을 누렸습니다!</p>
 
@@ -1306,7 +1444,7 @@ Also welcome Minhyuk back as an intern~!</p>
 
 <p class="en">Thanks again for the invitaton! p.s. I hope there are some usable parts from my interview… 谢谢</p>
 
-<p class="ko">다시 한번 초대해 주셔서 감사합니다! 추신: 제 인터뷰에서 쓸 만한 부분이 좀 있었으면 좋겠네요… 谢谢</p>]]></content><author><name>trevon-badloe</name></author><category term="conference," /><category term="invitedtalk," /><category term="China" /><summary type="html"><![CDATA[Trevon had the honour of giving an invited talk at The 5th AI Photonics Technology Symposium (AIPS2026), Wuhan, China, and serve as an academic committee member!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/05/AIPhotonics/AIPhotonics1.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/05/AIPhotonics/AIPhotonics1.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Our paper is featured on the Front Cover of Nanophotonics~!</title><link href="https://metai.korea.ac.kr/2026/05/13/Nanophotonics-Cover.html" rel="alternate" type="text/html" title="Our paper is featured on the Front Cover of Nanophotonics~!" /><published>2026-05-13T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/05/13/Nanophotonics-Cover</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/05/13/Nanophotonics-Cover.html"><![CDATA[<!-- section break -->
+<p class="ko">다시 한번 초대해 주셔서 감사합니다! 추신: 제 인터뷰에서 쓸 만한 부분이 좀 있었으면 좋겠네요… 谢谢</p>]]></content><author><name>trevon-badloe</name></author><category term="conference," /><category term="invitedtalk," /><category term="China" /><summary type="html"><![CDATA[Trevon had the honour of giving an invited talk at The 5th AI Photonics Technology Symposium (AIPS2026), Wuhan, China, and serve as an academic committee member!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/05/AIPhotonics/AIPhotonics1.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/05/AIPhotonics/AIPhotonics1.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Our paper is featured on the Front Cover of Nanophotonics~!</title><link href="https://metai.korea.ac.kr/2026/05/13/Nanophotonics-Cover.html" rel="alternate" type="text/html" title="Our paper is featured on the Front Cover of Nanophotonics~!" /><published>2026-05-13T00:00:00+00:00</published><updated>2026-12-24T08:30:13+00:00</updated><id>https://metai.korea.ac.kr/2026/05/13/Nanophotonics-Cover</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/05/13/Nanophotonics-Cover.html"><![CDATA[<!-- section break -->
 <!--
   background: ;
   dark: ;
@@ -1362,84 +1500,4 @@ Also welcome Minhyuk back as an intern~!</p>
 
   <p>이 논문은 고려대학교 세종캠퍼스 CICS 연구실의 이현근 교수님 연구팀과의 공동 연구입니다: <a href="https://cics.korea.ac.kr">https://cics.korea.ac.kr</a></p>
 
-</div>]]></content><author><name>trevon-badloe</name></author><category term="paper," /><category term="nanophotonics," /><category term="front-cover" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/05/Nanophotonics/nanophotonics-cover.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/05/Nanophotonics/nanophotonics-cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Trevon visited NJUST, Nanjing in China!~~</title><link href="https://metai.korea.ac.kr/2026/04/15/NJUST-26.html" rel="alternate" type="text/html" title="Trevon visited NJUST, Nanjing in China!~~" /><published>2026-04-15T00:00:00+00:00</published><updated>2026-12-14T16:55:50+00:00</updated><id>https://metai.korea.ac.kr/2026/04/15/NJUST-26</id><content type="html" xml:base="https://metai.korea.ac.kr/2026/04/15/NJUST-26.html"><![CDATA[<p class="en">Trevon was hosted by Profs. Xuefeng Liu and Jichuan Xiong from the School of Electronic Engineering and Optoelectronics Technology at Nanjing University of Science and Technology (NJUST), China for research discussions and participation in the International Symposium on Nanomaterials and Optoelectronic Technology Applications~</p>
-
-<p class="ko">Trevon은 난징이공대학교(NJUST) 전자공학 및 광전자기술학원의 Xuefeng Liu 교수님과 Jichuan Xiong 교수님의 초청으로 연구 논의를 하고, 국제 나노소재 및 광전자기술 응용 심포지엄에 참가했습니다~</p>
-
-<figure class="figure">
-  <a class="figure-image">
-    
-      <!-- It's a standard image (jpg, png, webp) -->
-      <img src="/images/news/2026/04/NJUST/NJUST0.jpeg" style="width: 400px;" alt="" loading="lazy" />
-    
-  </a>
-  
-  
-</figure>
-
-<figure class="figure">
-  <a class="figure-image">
-    
-      <!-- It's a standard image (jpg, png, webp) -->
-      <img src="/images/news/2026/04/NJUST/NJUST1.jpeg" style="width: 400px;" alt="" loading="lazy" />
-    
-  </a>
-  
-  
-</figure>
-
-<p class="en">The campus was extremely beautiful at the end of spring, with some remnants of Orychophragmus violaceus (Chinese violet cress) left!</p>
-
-<p class="ko">늦봄의 캠퍼스는 정말 아름다웠고, 소래풀(Orychophragmus violaceus)도 아직 조금 남아 있었습니다!</p>
-
-<figure class="figure">
-  <a class="figure-image">
-    
-      <!-- It's a standard image (jpg, png, webp) -->
-      <img src="/images/news/2026/04/NJUST/NJUST2.jpeg" style="width: 400px;" alt="" loading="lazy" />
-    
-  </a>
-  
-  
-</figure>
-
-<p class="en">Luckily it wasn’t &gt;35 degrees this time!!</p>
-
-<p class="ko">다행히 이번에는 35도를 넘지 않았습니다!!</p>
-
-<figure class="figure">
-  <a class="figure-image">
-    
-      <!-- It's a standard image (jpg, png, webp) -->
-      <img src="/images/news/2026/04/NJUST/NJUST3.jpeg" style="width: 400px;" alt="" loading="lazy" />
-    
-  </a>
-  
-  
-</figure>
-
-<figure class="figure">
-  <a class="figure-image">
-    
-      <!-- It's a standard image (jpg, png, webp) -->
-      <img src="/images/news/2026/04/NJUST/NJUST4.jpeg" style="width: 400px;" alt="" loading="lazy" />
-    
-  </a>
-  
-  
-</figure>
-
-<p class="en">Some fruitful discussions were held and delcious food was shared with researchers based in China, UK, Korea…</p>
-
-<p class="ko">중국, 영국, 한국 등에서 온 연구자들과 유익한 논의를 하고 맛있는 음식도 함께 나눴습니다…</p>
-
-<figure class="figure">
-  <a class="figure-image">
-    
-      <!-- It's a standard image (jpg, png, webp) -->
-      <img src="/images/news/2026/04/NJUST/NJUST5.jpeg" style="width: 400px;" alt="" loading="lazy" />
-    
-  </a>
-  
-  
-</figure>]]></content><author><name>trevon-badloe</name></author><category term="symposium," /><category term="research," /><category term="China" /><summary type="html"><![CDATA[Trevon was hosted by Profs. Xuefeng Liu and Jichuan Xiong from the School of Electronic Engineering and Optoelectronics Technology at Nanjing University of Science and Technology (NJUST), China for research discussions and participation in the International Symposium on Nanomaterials and Optoelectronic Technology Applications~]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/04/NJUST/NJUST0.jpeg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/04/NJUST/NJUST0.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+</div>]]></content><author><name>trevon-badloe</name></author><category term="paper," /><category term="nanophotonics," /><category term="front-cover" /><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://metai.korea.ac.kr/images/news/2026/05/Nanophotonics/nanophotonics-cover.jpg" /><media:content medium="image" url="https://metai.korea.ac.kr/images/news/2026/05/Nanophotonics/nanophotonics-cover.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
