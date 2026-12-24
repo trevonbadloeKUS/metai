@@ -1,6 +1,7 @@
 # Korean versions of the positions, departments, etc. on the team pages.
 # Left: the text exactly as written in _team/*.md. Right: what shows when the site is in Korean.
 # Anything not listed here is shown in English in both languages.
+# Research interests stay in English on purpose.
 
 # positions
 Assistant Professor: 조교수
@@ -35,7 +36,3 @@ MPhys. (hons): 석사 (MPhys, Hons)
 # notes and advisors
 Undergraduate researcher at MetAI lab 25/03-26/02: MetAI Lab 학부연구생 25/03-26/02
 Junsuk Rho: 노준석
-
-# research interests
-Computational optics: 계산광학
-Spin Hall effect of light: 빛의 스핀 홀 효과
