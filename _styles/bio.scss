@@ -104,9 +104,27 @@
 }
 
 .member-pub {
-  margin: 0 0 18px;
-  padding-left: 4px;
+  margin: 0;
+  padding: 18px 0 18px 4px;
   text-align: left;
+}
+
+.member-pub:first-child {
+  padding-top: 0;
+}
+
+.member-pub + .member-pub {
+  border-top: 1px solid var(--light-gray);
+}
+
+/* even spacing between the badge row and the press row */
+.member-pub .citation-badges,
+.member-pub .citation-press {
+  margin-top: 10px;
+}
+
+.member-pub .citation-press {
+  line-height: 1.5;
 }
 
 .member-pub::marker {
@@ -127,7 +145,7 @@
 }
 
 .member-pub-authors {
-  margin-top: 3px;
+  margin-top: 4px;
   font-size: 0.86em;
   line-height: 1.55;
   color: var(--dark-gray);
@@ -141,7 +159,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 4px 0 6px;
+  margin: 4px 0 0;
 }
 
 .member-talks {
