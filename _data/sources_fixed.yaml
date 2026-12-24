@@ -2726,3 +2726,26 @@
   date: '2026-12-14'
   page: '202621'
   type: review
+  tags:
+  - metasurface
+  - computational imaging
+  - review
+
+- id: doi:10.1364/OL.618300
+  authors:
+  - Gookseon Jeon*
+  - Hasung Kim*
+  - Woonkyeong Jung
+  - Minji Kim
+  - Sejin Yoon
+  - Seongjin Hong
+  - Trevon Badloe
+  - Hyunkeun Lee+
+  - Janghee Choi+
+  date: '2026-12-16'
+  page: 25–28
+  type: research
+  tags:
+  - event-based vision sensor
+  - spectroscopy
+  - imaging

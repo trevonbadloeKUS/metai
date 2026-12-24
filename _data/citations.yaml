@@ -4,24 +4,29 @@
   title: High-speed laser-induced breakdown spectroscopy using an event-based vision
     sensor
   authors:
-  - Gookseon Jeon
-  - Hasung Kim
+  - Gookseon Jeon*
+  - Hasung Kim*
   - Woonkyeong Jung
   - Minji Kim
   - Sejin Yoon
   - Seongjin Hong
   - Trevon Badloe
-  - Hyunkeun Lee
-  - Janghee Choi
+  - Hyunkeun Lee+
+  - Janghee Choi+
   publisher: Optics Letters
   date: '2026-12-16'
   link: https://doi.org/hcxkkc
   volume: '52'
   issue: '1'
-  page: '25'
+  page: 25–28
   orcid: 0000-0001-9458-6062
   plugin: orcid.py
   file: orcid_PI.yaml
+  type: research
+  tags:
+  - event-based vision sensor
+  - spectroscopy
+  - imaging
 - id: doi:10.70401/lma.2026.0023
   title: Meta-optics for advanced computational imaging
   authors:
@@ -38,6 +43,10 @@
   file: orcid_PI.yaml
   page: '202621'
   type: review
+  tags:
+  - metasurface
+  - computational imaging
+  - review
 - id: doi:10.1002/lpor.72114
   title: Weak Measurement for Characterizing Effective Jones Matrices of Phase Gradient
     Metasurfaces
